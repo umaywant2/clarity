@@ -1,1 +1,214 @@
+name: Deploy Production
 
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch, tag, or commit SHA to deploy"
+        required: true
+        default: "main"
+        type: string
+
+      confirmation:
+        description: "Type DEPLOY-PRODUCTION to authorize deployment"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    name: Authorize production deployment
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Verify production confirmation
+        env:
+          PRODUCTION_CONFIRMATION: ${{ inputs.confirmation }}
+        run: |
+          if [ "$PRODUCTION_CONFIRMATION" != "DEPLOY-PRODUCTION" ]; then
+            echo "Production deployment was not authorized."
+            echo "Enter DEPLOY-PRODUCTION exactly to continue."
+            exit 1
+          fi
+
+      - name: Authorization summary
+        run: |
+          echo "## NIMMS / SAI production authorization" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Requested ref: \`${{ inputs.ref }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Requested by: \`${{ github.actor }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Confirmation: accepted" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Deployment: not yet performed" >> "$GITHUB_STEP_SUMMARY"
+
+
+  validate:
+    name: Validate production candidate
+    needs:
+      - authorize
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout production candidate
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+
+      - name: Record candidate commit
+        id: candidate
+        run: |
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "short_sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # -------------------------------------------------------
+      # Production receives the complete validation sequence.
+      # No credential-bearing deployment job begins unless all
+      # structural, runtime, and model-free checks succeed.
+      # -------------------------------------------------------
+
+      - name: TypeScript type check
+        run: npx tsc --noEmit
+
+      - name: Run complete test suite
+        run: npx vitest run
+
+      - name: Validate schemas
+        run: npm run validate:schemas
+
+      - name: Validate registries
+        run: npm run validate:registries
+
+      - name: Check lineage
+        run: npm run check:lineage
+
+      - name: Verify model-free core
+        run: npm run test:model-free
+
+      - name: Run Worker integration tests
+        run: npx vitest run tests/integration/worker
+
+      - name: Wrangler production dry run
+        run: npx wrangler deploy --dry-run
+
+      - name: Candidate validation summary
+        if: success()
+        run: |
+          echo "## Production candidate validated" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Requested ref: \`${{ inputs.ref }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Resolved commit: \`${{ steps.candidate.outputs.sha }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Tests: passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Schemas: valid" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Registries: valid" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Lineage: checked" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Model-free core: passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Worker integration: passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Wrangler dry run: passed" >> "$GITHUB_STEP_SUMMARY"
+
+
+  deploy:
+    name: Deploy NIMMS / SAI production
+    needs:
+      - validate
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    # Configure the GitHub "production" environment with:
+    #
+    # - required reviewers;
+    # - production-only Cloudflare secrets;
+    # - deployment branch/tag protection;
+    # - optional wait timer.
+    #
+    # The reviewing boundary occurs before this job can access
+    # environment-level Cloudflare credentials.
+    environment:
+      name: production
+      url: https://ai.nimms.com
+
+    steps:
+      - name: Checkout authorized production candidate
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+
+      - name: Resolve production commit
+        id: production
+        run: |
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "short_sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Re-run the dry build after the protected environment gate.
+      # This catches any checkout or dependency inconsistency before
+      # the credential-bearing deployment step.
+      - name: Final production dry run
+        run: npx wrangler deploy --dry-run
+
+      # -------------------------------------------------------
+      # Consequence boundary
+      #
+      # Production credentials are available only inside this
+      # protected environment job.
+      # -------------------------------------------------------
+
+      - name: Deploy production Worker
+        id: deploy
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+
+      - name: Production deployment summary
+        if: success()
+        run: |
+          echo "## NIMMS / SAI production deployment" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Environment: production" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Requested ref: \`${{ inputs.ref }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Deployed commit: \`${{ steps.production.outputs.sha }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Authorized by: \`${{ github.actor }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Protected environment review: passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Model-free core: passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Cloudflare deployment: completed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Service: https://ai.nimms.com" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Production deployment failure summary
+        if: failure()
+        run: |
+          echo "## NIMMS / SAI production deployment" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "**Deployment failed.**" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Requested ref: \`${{ inputs.ref }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Actor: \`${{ github.actor }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- No successful production state is declared by this run." >> "$GITHUB_STEP_SUMMARY"
