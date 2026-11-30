@@ -1,1 +1,141 @@
+name: Deploy Staging
 
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "schemas/**"
+      - "migrations/**"
+      - "wrangler.toml"
+      - "wrangler.staging.toml"
+      - "worker-configuration.d.ts"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/deploy-staging.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Pre-deployment validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # -------------------------------------------------------
+      # Nothing reaches staging unless the repository satisfies
+      # the same structural gates required by the SAI core.
+      # -------------------------------------------------------
+
+      - name: TypeScript type check
+        run: npx tsc --noEmit
+
+      - name: Run tests
+        run: npx vitest run
+
+      - name: Validate schemas
+        run: npm run validate:schemas
+
+      - name: Validate registries
+        run: npm run validate:registries
+
+      - name: Check lineage
+        run: npm run check:lineage
+
+      - name: Verify model-free core
+        run: npm run test:model-free
+
+      - name: Wrangler dry-run build
+        run: npx wrangler deploy --dry-run
+
+
+  deploy:
+    name: Deploy NIMMS / SAI staging
+    needs:
+      - validate
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    # GitHub Environment boundary.
+    #
+    # Configure the "staging" environment in repository settings.
+    # Environment-level secrets should contain the Cloudflare
+    # credentials used by staging.
+    environment:
+      name: staging
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # -------------------------------------------------------
+      # Deployment is the first consequential operation.
+      #
+      # The Cloudflare credentials exist only in this job and
+      # should be stored in the GitHub "staging" environment.
+      # -------------------------------------------------------
+
+      - name: Deploy staging Worker
+        id: deploy
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --env staging
+
+      # -------------------------------------------------------
+      # Deployment summary
+      # -------------------------------------------------------
+
+      - name: Staging deployment summary
+        if: success()
+        run: |
+          echo "## NIMMS / SAI staging deployment" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Environment: staging" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Commit: \`${GITHUB_SHA}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Validation: passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Schema validation: passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Lineage check: passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Model-free core: passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Cloudflare deployment: completed" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Staging deployment failure summary
+        if: failure()
+        run: |
+          echo "## NIMMS / SAI staging deployment" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "**Deployment failed.**" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "No successful staging state has been declared for this commit." >> "$GITHUB_STEP_SUMMARY"
