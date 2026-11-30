@@ -1,1 +1,108 @@
+name: Test Worker
 
+on:
+  push:
+    paths:
+      - "src/**"
+      - "tests/integration/worker/**"
+      - "wrangler.toml"
+      - "wrangler.staging.toml"
+      - "worker-configuration.d.ts"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/test-worker.yml"
+
+  pull_request:
+    paths:
+      - "src/**"
+      - "tests/integration/worker/**"
+      - "wrangler.toml"
+      - "wrangler.staging.toml"
+      - "worker-configuration.d.ts"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/test-worker.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-worker-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  worker:
+    name: Worker Runtime
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # -------------------------------------------------------
+      # Type safety
+      # -------------------------------------------------------
+
+      - name: TypeScript type check
+        run: npx tsc --noEmit
+
+      # -------------------------------------------------------
+      # Worker integration tests
+      # -------------------------------------------------------
+
+      - name: Run Worker integration tests
+        run: >
+          npx vitest run
+          tests/integration/worker
+
+      # -------------------------------------------------------
+      # Verify that the SAI core remains model-independent
+      # -------------------------------------------------------
+
+      - name: Test model-free Worker
+        run: npm run test:model-free
+
+      # -------------------------------------------------------
+      # Build the Worker exactly far enough to catch Wrangler
+      # configuration, binding, import, and bundling failures.
+      #
+      # No Cloudflare credentials are supplied because this job
+      # must never deploy anything.
+      # -------------------------------------------------------
+
+      - name: Wrangler dry-run build
+        run: npx wrangler deploy --dry-run
+
+      # -------------------------------------------------------
+      # Preserve the architectural boundary:
+      #
+      # Worker
+      #   -> application
+      #   -> OpenLoop
+      #   -> SAI
+      #
+      # Model bindings remain optional.
+      # -------------------------------------------------------
+
+      - name: Worker test summary
+        if: always()
+        run: |
+          echo "## NIMMS / SAI Worker" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- TypeScript: checked" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Worker integration tests: executed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Model-free core: tested" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Wrangler build: dry run only" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Deployment: disabled" >> "$GITHUB_STEP_SUMMARY"
