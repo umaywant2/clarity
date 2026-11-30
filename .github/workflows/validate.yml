@@ -1,1 +1,53 @@
+name: Validate
 
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate clarity / SAI
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript type check
+        run: npx tsc --noEmit
+
+      - name: Run tests
+        run: npx vitest run
+
+      - name: Validate schemas
+        run: npm run validate:schemas
+
+      - name: Validate registries
+        run: npm run validate:registries
+
+      - name: Check lineage
+        run: npm run check:lineage
+
+      - name: Verify model-free core
+        run: npm run test:model-free
+
+      - name: Build Worker
+        run: npx wrangler deploy --dry-run
