@@ -1,1 +1,347 @@
-. 
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.nimms.com/relation.schema.json",
+  "title": "NIMMS Relation Record",
+  "description": "Canonical schema for an explicit directed NIMMS relation record. Validation establishes structural conformance only. It does not establish that a relation is true, proven, causal, symmetric in storage, transitively closed, authorized, trusted, or semantically equivalent to another relation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "status",
+    "kind",
+    "source",
+    "target",
+    "name",
+    "description",
+    "rationale",
+    "symmetric",
+    "transitive",
+    "qualifiers",
+    "tags",
+    "evidenceIds",
+    "assumptionIds",
+    "unknowns",
+    "conflicts",
+    "attribution",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "type": {
+      "const": "nimms-relation-record"
+    },
+    "status": {
+      "$ref": "#/$defs/relationStatus"
+    },
+    "kind": {
+      "$ref": "#/$defs/relationKind"
+    },
+    "customKind": {
+      "$ref": "#/$defs/structuralName"
+    },
+    "source": {
+      "$ref": "#/$defs/relationEntityReference"
+    },
+    "target": {
+      "$ref": "#/$defs/relationEntityReference"
+    },
+    "name": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "description": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "rationale": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "symmetric": {
+      "type": "boolean"
+    },
+    "transitive": {
+      "type": "boolean"
+    },
+    "inverseKind": {
+      "$ref": "#/$defs/structuralName"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "qualifiers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationQualifier"
+      }
+    },
+    "validFrom": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "validUntil": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "tags": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "evidenceIds": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "assumptionIds": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "unknowns": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "conflicts": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "attribution": {
+      "$ref": "#/$defs/reasoningAttribution"
+    },
+    "createdAt": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "updatedAt": {
+      "$ref": "#/$defs/timestamp"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "custom"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "customKind"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "customKind"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "unknown"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "unknowns": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": ".*\\S.*"
+    },
+    "structuralName": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "uniqueStringArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      },
+      "uniqueItems": true
+    },
+    "relationStatus": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "retired",
+        "historical"
+      ]
+    },
+    "relationKind": {
+      "type": "string",
+      "enum": [
+        "associated-with",
+        "depends-on",
+        "supports",
+        "conflicts-with",
+        "derived-from",
+        "references",
+        "contains",
+        "contained-by",
+        "precedes",
+        "follows",
+        "causal-claim",
+        "equivalence-claim",
+        "identity-claim",
+        "custom",
+        "unknown"
+      ]
+    },
+    "relationEntityKind": {
+      "type": "string",
+      "enum": [
+        "observation",
+        "relation",
+        "state",
+        "decision",
+        "lineage",
+        "memory-entry",
+        "reasoning-result",
+        "evaluation-result",
+        "artifact",
+        "person",
+        "agent",
+        "system",
+        "project",
+        "event",
+        "concept",
+        "external",
+        "custom",
+        "unknown"
+      ]
+    },
+    "relationEntityReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "kind": {
+          "$ref": "#/$defs/relationEntityKind"
+        },
+        "customKind": {
+          "$ref": "#/$defs/structuralName"
+        },
+        "label": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "custom"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "customKind"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "customKind"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "relationQualifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "value"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "value": {
+          "$ref": "#/$defs/portableValue"
+        }
+      }
+    },
+    "portableValue": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/portableValue"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/portableValue"
+          }
+        }
+      ]
+    },
+    "reasoningAttribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observerContextId"
+      ],
+      "properties": {
+        "observerContextId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "operationId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "contextId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reasonerId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reasonerVersion": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    }
+  }
+}
