@@ -1,1 +1,536 @@
-. 
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.nimms.com/decision.schema.json",
+  "title": "NIMMS Decision Record",
+  "description": "Canonical schema for an explicit attributed NIMMS decision record. Validation establishes structural conformance only. It does not establish that a decision is correct, justified, authorized, optimal, implemented, effective, or externally approved.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "status",
+    "kind",
+    "subject",
+    "authority",
+    "scope",
+    "title",
+    "description",
+    "rationale",
+    "options",
+    "predecessorDecisionIds",
+    "supersedesDecisionIds",
+    "observationIds",
+    "stateIds",
+    "constraintIds",
+    "decidedAt",
+    "tags",
+    "evidenceIds",
+    "assumptionIds",
+    "unknowns",
+    "conflicts",
+    "attribution",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "type": {
+      "const": "nimms-decision-record"
+    },
+    "status": {
+      "$ref": "#/$defs/decisionStatus"
+    },
+    "kind": {
+      "$ref": "#/$defs/decisionKind"
+    },
+    "customKind": {
+      "$ref": "#/$defs/structuralName"
+    },
+    "subject": {
+      "$ref": "#/$defs/decisionSubject"
+    },
+    "authority": {
+      "$ref": "#/$defs/decisionAuthority"
+    },
+    "scope": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "title": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "description": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "rationale": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "options": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/decisionOption"
+      }
+    },
+    "selectedOptionId": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "predecessorDecisionIds": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "supersedesDecisionIds": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "observationIds": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "stateIds": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "constraintIds": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "decidedAt": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "effectiveFrom": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "effectiveUntil": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "tags": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "evidenceIds": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "assumptionIds": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "unknowns": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "conflicts": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "attribution": {
+      "$ref": "#/$defs/reasoningAttribution"
+    },
+    "createdAt": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "updatedAt": {
+      "$ref": "#/$defs/timestamp"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "custom"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "customKind"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "customKind"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "unknown"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "unknowns": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "unknown"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "unknowns": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "accepted",
+              "implemented"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "selectedOptionId"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "effectiveUntil"
+        ]
+      },
+      "then": {
+        "required": [
+          "effectiveFrom"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": ".*\\S.*"
+    },
+    "structuralName": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "uniqueStringArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      },
+      "uniqueItems": true
+    },
+    "decisionStatus": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "pending",
+        "accepted",
+        "rejected",
+        "deferred",
+        "implemented",
+        "superseded",
+        "withdrawn",
+        "historical",
+        "unknown"
+      ]
+    },
+    "decisionKind": {
+      "type": "string",
+      "enum": [
+        "selection",
+        "approval",
+        "rejection",
+        "authorization",
+        "prioritization",
+        "configuration",
+        "policy",
+        "routing",
+        "scheduling",
+        "escalation",
+        "custom",
+        "unknown"
+      ]
+    },
+    "decisionSubjectKind": {
+      "type": "string",
+      "enum": [
+        "user",
+        "person",
+        "agent",
+        "system",
+        "service",
+        "project",
+        "artifact",
+        "event",
+        "concept",
+        "external",
+        "custom",
+        "unknown"
+      ]
+    },
+    "decisionAuthorityKind": {
+      "type": "string",
+      "enum": [
+        "user",
+        "person",
+        "agent",
+        "system",
+        "organization",
+        "policy",
+        "process",
+        "external",
+        "custom",
+        "unknown"
+      ]
+    },
+    "decisionSubject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "kind": {
+          "$ref": "#/$defs/decisionSubjectKind"
+        },
+        "customKind": {
+          "$ref": "#/$defs/structuralName"
+        },
+        "label": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "custom"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "customKind"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "customKind"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "decisionAuthority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "unknowns"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "kind": {
+          "$ref": "#/$defs/decisionAuthorityKind"
+        },
+        "customKind": {
+          "$ref": "#/$defs/structuralName"
+        },
+        "label": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "authorityReference": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "unknowns": {
+          "$ref": "#/$defs/uniqueStringArray"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "custom"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "customKind"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "customKind"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unknowns": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "decisionOption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "description",
+        "value",
+        "advantages",
+        "disadvantages",
+        "constraintIds",
+        "evidenceIds",
+        "assumptionIds",
+        "unknowns",
+        "conflicts"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "label": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "value": {
+          "$ref": "#/$defs/portableValue"
+        },
+        "advantages": {
+          "$ref": "#/$defs/uniqueStringArray"
+        },
+        "disadvantages": {
+          "$ref": "#/$defs/uniqueStringArray"
+        },
+        "constraintIds": {
+          "$ref": "#/$defs/uniqueStringArray"
+        },
+        "evidenceIds": {
+          "$ref": "#/$defs/uniqueStringArray"
+        },
+        "assumptionIds": {
+          "$ref": "#/$defs/uniqueStringArray"
+        },
+        "unknowns": {
+          "$ref": "#/$defs/uniqueStringArray"
+        },
+        "conflicts": {
+          "$ref": "#/$defs/uniqueStringArray"
+        }
+      }
+    },
+    "portableValue": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/portableValue"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/portableValue"
+          }
+        }
+      ]
+    },
+    "reasoningAttribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observerContextId"
+      ],
+      "properties": {
+        "observerContextId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "operationId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "contextId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reasonerId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reasonerVersion": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    }
+  }
+}
