@@ -1,1 +1,343 @@
-. 
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.nimms.com/state.schema.json",
+  "title": "NIMMS State Record",
+  "description": "Canonical schema for an explicit NIMMS state record. A state record describes one observed, asserted, derived, imported, or otherwise supplied value for one subject and state key. Validation establishes structural conformance only. It does not establish that the state is true, verified, current, complete, authoritative, causally explained, or mutually exclusive with another state record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "status",
+    "subject",
+    "key",
+    "value",
+    "description",
+    "source",
+    "observedAt",
+    "tags",
+    "evidenceIds",
+    "assumptionIds",
+    "unknowns",
+    "conflicts",
+    "attribution",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "type": {
+      "const": "nimms-state-record"
+    },
+    "status": {
+      "$ref": "#/$defs/stateStatus"
+    },
+    "subject": {
+      "$ref": "#/$defs/stateSubject"
+    },
+    "key": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "value": {
+      "$ref": "#/$defs/stateValue"
+    },
+    "description": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "rationale": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "source": {
+      "$ref": "#/$defs/stateSource"
+    },
+    "observedAt": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "validFrom": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "validUntil": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "tags": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "evidenceIds": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "assumptionIds": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "unknowns": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "conflicts": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "attribution": {
+      "$ref": "#/$defs/reasoningAttribution"
+    },
+    "createdAt": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "updatedAt": {
+      "$ref": "#/$defs/timestamp"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "subject": {
+            "properties": {
+              "kind": {
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          }
+        },
+        "required": [
+          "subject"
+        ]
+      },
+      "then": {
+        "properties": {
+          "unknowns": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "properties": {
+              "kind": {
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "then": {
+        "properties": {
+          "unknowns": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": ".*\\S.*"
+    },
+    "structuralName": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "uniqueStringArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      },
+      "uniqueItems": true
+    },
+    "stateStatus": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "superseded",
+        "retired",
+        "historical"
+      ]
+    },
+    "stateSubjectKind": {
+      "type": "string",
+      "enum": [
+        "observation",
+        "relation",
+        "state",
+        "decision",
+        "lineage",
+        "memory-entry",
+        "reasoning-result",
+        "evaluation-result",
+        "artifact",
+        "person",
+        "agent",
+        "system",
+        "project",
+        "event",
+        "concept",
+        "external",
+        "custom",
+        "unknown"
+      ]
+    },
+    "stateSourceKind": {
+      "type": "string",
+      "enum": [
+        "user",
+        "system",
+        "sensor",
+        "document",
+        "message",
+        "service",
+        "reasoning",
+        "evaluation",
+        "external",
+        "import",
+        "unknown"
+      ]
+    },
+    "stateSubject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "kind": {
+          "$ref": "#/$defs/stateSubjectKind"
+        },
+        "customKind": {
+          "$ref": "#/$defs/structuralName"
+        },
+        "label": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "custom"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "customKind"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "customKind"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "stateSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/stateSourceKind"
+        },
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "providerReference": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "operationReference": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "stateValue": {
+      "$ref": "#/$defs/portableValue"
+    },
+    "portableValue": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/portableValue"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/portableValue"
+          }
+        }
+      ]
+    },
+    "reasoningAttribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observerContextId"
+      ],
+      "properties": {
+        "observerContextId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "operationId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "contextId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reasonerId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reasonerVersion": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    }
+  }
+}
