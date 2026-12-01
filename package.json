@@ -3,18 +3,27 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev":    "wrangler dev",
+    "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "types":  "wrangler types"
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "validate:schemas": "tsx scripts/validate-schemas.ts",
+    "validate:registries": "tsx scripts/validate-registries.ts",
+    "check:lineage": "tsx scripts/check-lineage.ts",
+    "generate:types": "tsx scripts/generate-types.ts",
+    "smoke": "tsx scripts/smoke-test.ts",
+    "validate": "npm run validate:schemas && npm run validate:registries && npm run check:lineage && npm run smoke && npm run typecheck",
+    "check": "npm run validate"
   },
   "dependencies": {
     "@cloudflare/workers-oauth-provider": "^0.0.5",
-    "@modelcontextprotocol/sdk":          "^1.4.0",
-    "zod":                                "^3.23.8"
+    "@modelcontextprotocol/sdk": "^1.4.0",
+    "zod": "^3.23.8"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20241127.0",
-    "typescript":                "^5.5.2",
-    "wrangler":                  "^3.86.1"
+    "tsx": "^4.19.2",
+    "typescript": "^5.5.2",
+    "wrangler": "^3.86.1"
   }
 }
