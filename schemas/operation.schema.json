@@ -1,1 +1,456 @@
-. 
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.nimms.com/operation.schema.json",
+  "title": "NIMMS Operation Record",
+  "description": "Canonical schema for an explicit NIMMS operation record. An operation record describes one bounded requested, running, completed, failed, cancelled, rejected, or otherwise recorded unit of activity. Validation establishes structural conformance only. It does not establish that an operation was authorized, correctly executed, successful in the external world, causally responsible for an effect, or semantically valid.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "status",
+    "kind",
+    "name",
+    "description",
+    "input",
+    "attributes",
+    "evidenceIds",
+    "assumptionIds",
+    "unknowns",
+    "conflicts",
+    "attribution",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "type": {
+      "const": "nimms-operation-record"
+    },
+    "status": {
+      "$ref": "#/$defs/operationStatus"
+    },
+    "kind": {
+      "$ref": "#/$defs/structuralName"
+    },
+    "name": {
+      "$ref": "#/$defs/structuralName"
+    },
+    "description": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "actor": {
+      "$ref": "#/$defs/operationActor"
+    },
+    "target": {
+      "$ref": "#/$defs/operationTarget"
+    },
+    "input": {
+      "$ref": "#/$defs/portableValue"
+    },
+    "output": {
+      "$ref": "#/$defs/portableValue"
+    },
+    "attributes": {
+      "$ref": "#/$defs/portableObject"
+    },
+    "correlationId": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "causationId": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "parentOperationId": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "requestedAt": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "startedAt": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "completedAt": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "durationMilliseconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "evidenceIds": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "assumptionIds": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "unknowns": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "conflicts": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "attribution": {
+      "$ref": "#/$defs/reasoningAttribution"
+    },
+    "createdAt": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "updatedAt": {
+      "$ref": "#/$defs/timestamp"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "unknown"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "unknowns": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "running"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "startedAt"
+        ],
+        "not": {
+          "required": [
+            "completedAt"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "succeeded",
+              "failed",
+              "cancelled",
+              "rejected"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "completedAt"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "durationMilliseconds"
+        ]
+      },
+      "then": {
+        "required": [
+          "startedAt",
+          "completedAt"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "completedAt"
+        ]
+      },
+      "then": {
+        "required": [
+          "startedAt"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": ".*\\S.*"
+    },
+    "structuralName": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "uniqueStringArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      },
+      "uniqueItems": true
+    },
+    "operationStatus": {
+      "type": "string",
+      "enum": [
+        "requested",
+        "pending",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "rejected",
+        "unknown"
+      ]
+    },
+    "operationEntityKind": {
+      "type": "string",
+      "enum": [
+        "user",
+        "person",
+        "principal",
+        "agent",
+        "system",
+        "service",
+        "worker",
+        "process",
+        "tool",
+        "model",
+        "message",
+        "observation",
+        "relation",
+        "state",
+        "decision",
+        "lineage",
+        "artifact",
+        "resource",
+        "repository",
+        "session",
+        "external",
+        "custom",
+        "unknown"
+      ]
+    },
+    "operationActor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "unknowns"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "kind": {
+          "$ref": "#/$defs/operationEntityKind"
+        },
+        "customKind": {
+          "$ref": "#/$defs/structuralName"
+        },
+        "label": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "unknowns": {
+          "$ref": "#/$defs/uniqueStringArray"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "custom"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "customKind"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "customKind"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unknowns": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "operationTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "unknowns"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "kind": {
+          "$ref": "#/$defs/operationEntityKind"
+        },
+        "customKind": {
+          "$ref": "#/$defs/structuralName"
+        },
+        "label": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "unknowns": {
+          "$ref": "#/$defs/uniqueStringArray"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "custom"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "customKind"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "customKind"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unknowns": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "portableObject": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/portableValue"
+      }
+    },
+    "portableValue": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/portableValue"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/portableValue"
+          }
+        }
+      ]
+    },
+    "reasoningAttribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observerContextId"
+      ],
+      "properties": {
+        "observerContextId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "operationId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "contextId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reasonerId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reasonerVersion": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    }
+  }
+}
