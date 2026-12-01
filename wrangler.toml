@@ -1,47 +1,95 @@
-name       = "triadicframeworks-mcp"
-main       = "src/index.ts"
-compatibility_date  = "2025-09-01"
-compatibility_flags = ["nodejs_compat"]
+# NIMMS / Cloudflare Worker
+# Production deployment configuration.
+#
+# This file declares deployment bindings and routes.
+#
+# It does not:
+#
+#   - create the KV namespace;
+#   - populate secrets;
+#   - authenticate requests;
+#   - authorize MCP operations;
+#   - validate runtime bindings;
+#   - grant telemetry consent.
+#
+# Core invariants:
+#
+#   binding declared       != resource created
+#   route configured       != request authorized
+#   secret referenced      != secret populated
+#   observability enabled  != unrestricted collection
 
+
+name = "triadicframeworks-mcp"
+main = "src/index.ts"
+
+compatibility_date = "2025-09-01"
+compatibility_flags = [
+  "nodejs_compat",
+]
+
+# Production traffic is served through the explicit custom-domain routes
+# below rather than a workers.dev subdomain.
+workers_dev = false
+
+
+# OAuth state/session storage.
+#
+# Replace the placeholder before deployment:
+#
+#   npx wrangler kv namespace create OAUTH_KV
+#
+# Then copy the returned namespace ID into this binding.
 [[kv_namespaces]]
 binding = "OAUTH_KV"
-id      = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
-# wrangler kv namespace create OAUTH_KV
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
 
+
+# Non-secret deployment variables.
+#
+# Secrets must not be stored in this file. Add them separately with
+# Wrangler, for example:
+#
+#   npx wrangler secret put CSRF_SECRET
 [vars]
 BASE_URL = "https://triadicframeworks.com"
-# wrangler secret put CSRF_SECRET  (openssl rand -hex 32)
 
-# Explicit routes — ensures /.well-known/* reaches the Worker,
-# not origin. Without these, Cloudflare may bypass the Worker
-# for paths not previously seen.
+
+# Explicit production routes ensure the Worker receives OAuth discovery,
+# OAuth flow, MCP, and human-readable authentication documentation paths.
+
 [[routes]]
-pattern   = "triadicframeworks.com/.well-known/oauth-protected-resource"
+pattern = "triadicframeworks.com/.well-known/oauth-protected-resource"
 zone_name = "triadicframeworks.com"
 
 [[routes]]
-pattern   = "triadicframeworks.com/.well-known/oauth-authorization-server"
+pattern = "triadicframeworks.com/.well-known/oauth-authorization-server"
 zone_name = "triadicframeworks.com"
 
 [[routes]]
-pattern   = "triadicframeworks.com/authorize*"
+pattern = "triadicframeworks.com/authorize*"
 zone_name = "triadicframeworks.com"
 
 [[routes]]
-pattern   = "triadicframeworks.com/token"
+pattern = "triadicframeworks.com/token"
 zone_name = "triadicframeworks.com"
 
 [[routes]]
-pattern   = "triadicframeworks.com/register*"
+pattern = "triadicframeworks.com/register*"
 zone_name = "triadicframeworks.com"
 
 [[routes]]
-pattern   = "triadicframeworks.com/mcp*"
+pattern = "triadicframeworks.com/mcp*"
 zone_name = "triadicframeworks.com"
 
 [[routes]]
-pattern   = "triadicframeworks.com/auth.md"
+pattern = "triadicframeworks.com/auth.md"
 zone_name = "triadicframeworks.com"
 
+
+# Enable Cloudflare Worker observability.
+#
+# Application telemetry must still apply its own privacy, redaction, and
+# data-minimization policy.
 [observability]
 enabled = true
