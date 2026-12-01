@@ -1,0 +1,134 @@
+# NIMMS / Cloudflare Worker
+# Staging deployment configuration.
+#
+# This configuration intentionally mirrors the production Worker's
+# application-facing binding names while pointing them at isolated
+# staging resources.
+#
+# It preserves:
+#
+#   - the same Worker entry point as production;
+#   - the same compatibility boundary as production;
+#   - the same application-facing binding names;
+#   - staging-specific resource identities;
+#   - staging-specific public routes;
+#   - explicit observability.
+#
+# It does NOT:
+#
+#   - reuse production state;
+#   - grant production authority;
+#   - create secrets automatically;
+#   - authenticate requests;
+#   - authorize MCP operations;
+#   - prove staging/production behavioral equivalence.
+#
+# Core invariants:
+#
+#   staging configuration   != production configuration
+#   same source             != same deployed environment
+#   same binding name       != same bound resource
+#   staging success         != production success
+#   route configured        != request authorized
+#   observability enabled   != tracking consent
+
+
+name = "triadicframeworks-mcp-staging"
+main = "src/index.ts"
+
+# Keep staging on the same compatibility boundary as production so
+# staging tests application behavior rather than an unrelated runtime
+# compatibility change.
+compatibility_date = "2025-09-01"
+
+compatibility_flags = [
+  "nodejs_compat",
+]
+
+# Staging is exposed only through its explicit staging routes.
+workers_dev = false
+
+
+# OAuth state/session storage.
+#
+# Staging MUST use a separate namespace from production.
+#
+# Create or identify the staging namespace, then replace this placeholder
+# with its actual namespace ID.
+[[kv_namespaces]]
+binding = "OAUTH_KV"
+id = "REPLACE_WITH_YOUR_STAGING_KV_NAMESPACE_ID"
+
+
+# Non-secret staging configuration.
+#
+# This assumes staging will use:
+#
+#   staging.triadicframeworks.com
+#
+# If you choose another hostname, change BASE_URL and every route below
+# together.
+[vars]
+BASE_URL = "https://staging.triadicframeworks.com"
+
+
+# Secrets are intentionally not committed here.
+#
+# Populate them against this configuration/environment before deployment.
+#
+# Example:
+#
+#   npx wrangler secret put CSRF_SECRET --config wrangler.staging.toml
+#
+# Staging secrets should remain distinct from production secrets.
+
+
+# OAuth protected-resource metadata.
+[[routes]]
+pattern = "staging.triadicframeworks.com/.well-known/oauth-protected-resource"
+zone_name = "triadicframeworks.com"
+
+
+# OAuth authorization-server metadata.
+[[routes]]
+pattern = "staging.triadicframeworks.com/.well-known/oauth-authorization-server"
+zone_name = "triadicframeworks.com"
+
+
+# Authorization endpoint.
+[[routes]]
+pattern = "staging.triadicframeworks.com/authorize*"
+zone_name = "triadicframeworks.com"
+
+
+# Token endpoint.
+[[routes]]
+pattern = "staging.triadicframeworks.com/token"
+zone_name = "triadicframeworks.com"
+
+
+# Dynamic client-registration surface.
+[[routes]]
+pattern = "staging.triadicframeworks.com/register*"
+zone_name = "triadicframeworks.com"
+
+
+# MCP endpoint surface.
+[[routes]]
+pattern = "staging.triadicframeworks.com/mcp*"
+zone_name = "triadicframeworks.com"
+
+
+# Human-readable authentication documentation.
+[[routes]]
+pattern = "staging.triadicframeworks.com/auth.md"
+zone_name = "triadicframeworks.com"
+
+
+# Keep observability available in staging so deployment behavior can be
+# inspected before production release.
+#
+# Application telemetry remains responsible for privacy, redaction,
+# sampling policy, and data minimization.
+[observability]
+enabled = true
