@@ -1,1 +1,507 @@
-. 
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.nimms.com/model-observation.schema.json",
+  "title": "NIMMS Model Observation",
+  "description": "Canonical schema for an explicit observation produced or reported by a model. A model observation preserves model identity, request provenance, portable observed content, confidence metadata, evidence references, assumptions, unknowns, conflicts, and reasoning attribution. Structural validation does not establish that the model output is true, verified, authoritative, causally explanatory, or suitable for canonical state without further evaluation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "model",
+    "request",
+    "kind",
+    "subject",
+    "key",
+    "value",
+    "description",
+    "observedAt",
+    "evidenceIds",
+    "assumptionIds",
+    "unknowns",
+    "conflicts",
+    "attribution",
+    "createdAt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "type": {
+      "const": "nimms-model-observation"
+    },
+    "model": {
+      "$ref": "#/$defs/modelReference"
+    },
+    "request": {
+      "$ref": "#/$defs/modelRequestReference"
+    },
+    "kind": {
+      "$ref": "#/$defs/modelObservationKind"
+    },
+    "customKind": {
+      "$ref": "#/$defs/structuralName"
+    },
+    "subject": {
+      "$ref": "#/$defs/modelObservationSubject"
+    },
+    "key": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "value": {
+      "$ref": "#/$defs/portableValue"
+    },
+    "description": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "confidenceKind": {
+      "$ref": "#/$defs/confidenceKind"
+    },
+    "sourceReferences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/modelSourceReference"
+      },
+      "uniqueItems": true
+    },
+    "observedAt": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "evidenceIds": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "assumptionIds": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "unknowns": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "conflicts": {
+      "$ref": "#/$defs/uniqueStringArray"
+    },
+    "attribution": {
+      "$ref": "#/$defs/reasoningAttribution"
+    },
+    "createdAt": {
+      "$ref": "#/$defs/timestamp"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "custom"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "customKind"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "customKind"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "unknown"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "unknowns": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "confidence"
+        ]
+      },
+      "then": {
+        "required": [
+          "confidenceKind"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "confidenceKind": {
+            "const": "unknown"
+          }
+        },
+        "required": [
+          "confidenceKind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "unknowns": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": ".*\\S.*"
+    },
+    "structuralName": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "uniqueStringArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      },
+      "uniqueItems": true
+    },
+    "modelObservationKind": {
+      "type": "string",
+      "enum": [
+        "statement",
+        "classification",
+        "extraction",
+        "summary",
+        "estimate",
+        "prediction",
+        "recommendation",
+        "interpretation",
+        "reference",
+        "tool-proposal",
+        "custom",
+        "unknown"
+      ]
+    },
+    "confidenceKind": {
+      "type": "string",
+      "enum": [
+        "model-reported",
+        "provider-reported",
+        "derived",
+        "external",
+        "unknown"
+      ]
+    },
+    "modelReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "provider": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "model": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "adapterId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "routeId": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "modelRequestReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "operationId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "correlationId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "causationId": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "modelObservationSubjectKind": {
+      "type": "string",
+      "enum": [
+        "user",
+        "person",
+        "agent",
+        "system",
+        "service",
+        "project",
+        "artifact",
+        "event",
+        "concept",
+        "observation",
+        "relation",
+        "state",
+        "decision",
+        "lineage",
+        "resource",
+        "external",
+        "custom",
+        "unknown"
+      ]
+    },
+    "modelObservationSubject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "unknowns"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "kind": {
+          "$ref": "#/$defs/modelObservationSubjectKind"
+        },
+        "customKind": {
+          "$ref": "#/$defs/structuralName"
+        },
+        "label": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "unknowns": {
+          "$ref": "#/$defs/uniqueStringArray"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "custom"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "customKind"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "customKind"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unknowns": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "modelSourceReferenceKind": {
+      "type": "string",
+      "enum": [
+        "observation",
+        "document",
+        "message",
+        "resource",
+        "tool-result",
+        "model-result",
+        "external",
+        "custom",
+        "unknown"
+      ]
+    },
+    "modelSourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "unknowns"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/modelSourceReferenceKind"
+        },
+        "customKind": {
+          "$ref": "#/$defs/structuralName"
+        },
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "uri": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "label": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "unknowns": {
+          "$ref": "#/$defs/uniqueStringArray"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "custom"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "customKind"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "customKind"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unknowns": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "portableObject": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/portableValue"
+      }
+    },
+    "portableValue": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/portableValue"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/portableValue"
+          }
+        }
+      ]
+    },
+    "reasoningAttribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observerContextId"
+      ],
+      "properties": {
+        "observerContextId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "operationId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "contextId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reasonerId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reasonerVersion": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    }
+  }
+}
