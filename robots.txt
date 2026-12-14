@@ -1,7 +1,7 @@
 # ═══════════════════════════════════════════════════════════════
 # TriadicFrameworks — robots.txt
 # Canonical AI‑Ready Crawl Policy
-# Last updated: 2026-10-03
+# Last updated: 2026-12-14
 # ═══════════════════════════════════════════════════════════════
 
 # Content Signals — AI Use Preferences
@@ -18,20 +18,23 @@ Allow: /
 Sitemap: https://triadicframeworks.com/sitemap_main.xml
 
 # === Explicit AI Crawlers (training + retrieval allowed) ===
+User-agent: Meta-ExternalAgent
+Disallow: /
+
 User-agent: GPTBot
-Allow: /
+Disallow: /
 
 User-agent: OAI-SearchBot
-Allow: /
+Disallow: /
 
 User-agent: ChatGPT-User
-Allow: /
+Disallow: /
 
 User-agent: ClaudeBot
-Allow: /
+Disallow: /
 
 User-agent: anthropic-ai
-Allow: /
+Disallow: /
 
 User-agent: PerplexityBot
 Allow: /
