@@ -929,12 +929,10 @@ describe(
         ).toBeDefined();
 
         const original =
-          created.lineage
-            as LineageRecord;
+          created.lineage as LineageRecord;
 
         const originalVersion =
-          created.version
-            as string;
+          created.version as string;
 
         const replaced =
           await repository.replace(
