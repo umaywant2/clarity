@@ -840,9 +840,8 @@ describe(
           firstRead.lineage,
         ).toBeDefined();
 
-        const firstLineage =
-          firstRead.lineage
-            as LineageRecord;
+      const firstLineage =
+        firstRead.lineage as LineageRecord;
 
         expect(
           Reflect.set(
