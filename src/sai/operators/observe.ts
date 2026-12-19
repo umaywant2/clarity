@@ -71,7 +71,6 @@ import {
   createOperatorOutputRecord,
   createSaiOperator,
   rejectOperatorResult,
-  SaiOperatorError,
 } from "./operator";
 
 
@@ -984,6 +983,26 @@ function correctedObservationIds(
   );
 }
 
+
+/**
+ * Validate the configured maximum metadata depth.
+ */
+function validateMaximumMetadataDepth(
+  value: number,
+): void {
+  if (
+    !Number.isSafeInteger(value)
+    || value < 1
+  ) {
+    throw new ObserveOperatorError({
+      code: "INVALID_OBSERVE_VALUE",
+      message:
+        "maximumMetadataDepth must be a positive safe integer.",
+      path:
+        "options.maximumMetadataDepth",
+    });
+  }
+}
 
 /**
  * Validate bounded metadata depth.

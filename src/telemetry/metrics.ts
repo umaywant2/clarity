@@ -54,14 +54,6 @@ import type {
 } from "../reasoning/reasoner";
 
 import type {
-  ToolValue,
-} from "../tools/tool";
-
-import {
-  isToolValue,
-} from "../tools/tool";
-
-import type {
   TelemetryEvent,
   TelemetryEventId,
   TelemetryEventRuntime,
@@ -793,11 +785,10 @@ export function createMetricSnapshot(
     options.dimensions !== undefined
       ? observations.filter(
           observation =>
-            dimensionsEqual(
-              observation.dimensions,
-              options.dimensions
-                as MetricDimensions,
-            ),
+      dimensionsEqual(
+        observation.dimensions,
+        options.dimensions as MetricDimensions,
+      ),
         )
       : [...observations];
 
@@ -1611,11 +1602,13 @@ function createHistogramBuckets(
           value <= boundary,
       );
 
-    directCounts[
+    const bucketIndex =
       index === -1
         ? boundaries.length
-        : index
-    ] += 1;
+        : index;
+
+    directCounts[bucketIndex] =
+      (directCounts[bucketIndex] ?? 0) + 1;
   }
 
   let cumulativeCount =
@@ -2308,11 +2301,11 @@ function createRuntime(
 
     createId:
       input?.createId
-      ?? (
-        prefix =>
-          `${prefix}_${crypto.randomUUID()}`
+        ?? (
+          (prefix: string): string =>
+            `${prefix}_${crypto.randomUUID()}`
       ),
-  });
+   });
 }
 
 

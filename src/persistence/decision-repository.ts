@@ -1208,8 +1208,10 @@ export function createDecisionRepository(
             operation:
               "create",
             decisionId,
-            currentVersion:
-              result.currentVersion,
+            ...(result.currentVersion !== undefined
+              ? { currentVersion: result.currentVersion }
+              : {}),
+
             message:
               "Decision creation encountered a repository conflict.",
             attribution,
@@ -1357,8 +1359,10 @@ export function createDecisionRepository(
               "replace",
             decisionId:
               input.id,
-            currentVersion:
-              result.currentVersion,
+            ...(result.currentVersion !== undefined
+              ? { currentVersion: result.currentVersion }
+              : {}),
+
             message:
               "Decision changed before replacement completed.",
             attribution,
@@ -1490,8 +1494,10 @@ export function createDecisionRepository(
             operation:
               "delete",
             decisionId,
-            currentVersion:
-              result.currentVersion,
+            ...(result.currentVersion !== undefined
+              ? { currentVersion: result.currentVersion }
+              : {}),
+
             message:
               "Decision deletion encountered an optimistic-concurrency conflict.",
             attribution,
@@ -4450,14 +4456,14 @@ function createRuntime(
     createId:
       input?.createId
       ?? (
-        prefix =>
+        (prefix: string) =>
           `${prefix}_${crypto.randomUUID()}`
       ),
 
     createVersion:
       input?.createVersion
       ?? (
-        prior =>
+        (prior: string | undefined) =>
           prior !== undefined
           && /^\d+$/.test(
             prior,

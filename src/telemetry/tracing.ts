@@ -66,7 +66,6 @@ import type {
   TelemetryEventId,
   TelemetryEventRuntime,
   TelemetrySpanId,
-  TelemetryTraceContext,
   TelemetryTraceId,
 } from "./events";
 
@@ -2450,7 +2449,7 @@ function createRuntime(
     createId:
       input?.createId
       ?? (
-        prefix =>
+        (prefix: string): string =>
           `${prefix}_${crypto.randomUUID()}`
       ),
   });

@@ -63,9 +63,11 @@ import type {
 import {
   assertModelAdapter,
   assertModelRequest,
-  isToolValue,
 } from "./adapter";
 
+import {
+  isToolValue,
+} from "../tools/tool";
 
 /**
  * Stable provider name.

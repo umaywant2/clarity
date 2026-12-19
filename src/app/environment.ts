@@ -303,7 +303,6 @@ export interface Environment {
   readonly NIMMS_RUNTIME_MODE:
     RuntimeMode;
 
-
   // ---------------------------------------------------------
   // Existing / transitional bindings
   // ---------------------------------------------------------
@@ -464,11 +463,32 @@ export interface ValidatedEnvironment {
 export function validateEnvironment(
   env: Environment,
 ): ValidatedEnvironment {
+
+if (typeof env.NIMMS_SERVICE_NAME !== "string") {
+  throw new EnvironmentError(
+    "INVALID_SERVICE_NAME",
+    "NIMMS_SERVICE_NAME must be a string.",
+  );
+}
   const serviceName =
     requireNonEmpty(
       env.NIMMS_SERVICE_NAME,
       "NIMMS_SERVICE_NAME",
     );
+
+if (typeof env.NIMMS_ENVIRONMENT !== "string") {
+  throw new EnvironmentError(
+    "INVALID_DEPLOYMENT_ENVIRONMENT",
+    "NIMMS_ENVIRONMENT must be a string.",
+  );
+}
+
+if (typeof env.NIMMS_RUNTIME_MODE !== "string") {
+  throw new EnvironmentError(
+    "INVALID_RUNTIME_MODE",
+    "NIMMS_RUNTIME_MODE must be a string.",
+  );
+}
 
   const deployment =
     validateDeploymentEnvironment(
@@ -480,11 +500,31 @@ export function validateEnvironment(
       env.NIMMS_RUNTIME_MODE,
     );
 
+if (
+  env.NIMMS_MODEL_ADAPTER !== undefined
+  && typeof env.NIMMS_MODEL_ADAPTER !== "string"
+) {
+  throw new EnvironmentError(
+    "INVALID_MODEL_ADAPTER",
+    "NIMMS_MODEL_ADAPTER must be a string when provided.",
+  );
+}
+
   const modelAdapter =
     normalizeOptionalString(
       env.NIMMS_MODEL_ADAPTER,
     )
     ?? "null";
+
+if (
+  env.NIMMS_PUBLIC_URL !== undefined
+  && typeof env.NIMMS_PUBLIC_URL !== "string"
+) {
+  throw new EnvironmentError(
+    "INVALID_PUBLIC_URL",
+    "NIMMS_PUBLIC_URL must be a string when provided.",
+  );
+}
 
   const publicUrl =
     normalizePublicUrl(

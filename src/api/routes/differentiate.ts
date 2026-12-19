@@ -1550,12 +1550,13 @@ function createCandidate(
     readonly id:
       string;
 
-    readonly type?:
-      string;
+readonly type?:
+  string | undefined;
 
-    readonly label?:
-      string;
-  },
+readonly label?:
+  string | undefined;
+
+},
 ): DifferentiationCandidate {
   return Object.freeze({
     id:

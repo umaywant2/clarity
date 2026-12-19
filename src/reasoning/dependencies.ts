@@ -1515,7 +1515,7 @@ function canonicalCycleKey(
 
   rotations.sort();
 
-  return rotations[0];
+  return rotations[0] ?? "";
 }
 
 

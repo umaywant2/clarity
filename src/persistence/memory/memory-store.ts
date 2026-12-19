@@ -416,7 +416,9 @@ export function createMemoryPersistenceStore(
         status,
         repositories,
         createdAt,
-        disposedAt,
+        ...(disposedAt !== undefined
+          ? { disposedAt }
+          : {}),
       });
 
   const store:
@@ -1214,14 +1216,14 @@ function createRuntime(
     createId:
       input?.createId
       ?? (
-        prefix =>
+        (prefix: string) =>
           `${prefix}_${crypto.randomUUID()}`
       ),
 
     createVersion:
       input?.createVersion
       ?? (
-        prior =>
+        (prior: string | undefined) =>
           prior !== undefined
           && /^\d+$/.test(
             prior,

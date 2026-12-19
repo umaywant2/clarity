@@ -53,7 +53,6 @@ import type {
   MemoryEntryId,
   MemoryEntryKind,
   MemoryEntryStatus,
-  MemoryLedger,
   MemoryLedgerId,
   MemoryLineageReference,
   MemoryProvenance,
@@ -62,7 +61,6 @@ import type {
 } from "./ledger";
 
 import {
-  assertMemoryLedger,
   isMemoryEntryKind,
   isMemoryEntryStatus,
   isMemoryLineageRelation,
@@ -71,7 +69,6 @@ import {
 
 import type {
   MemorySnapshot,
-  MemorySnapshotEntry,
   MemorySnapshotId,
 } from "./snapshots";
 
@@ -3366,22 +3363,37 @@ function canonicalizeMemoryValue(
     );
   }
 
+if (!isOrdinaryRecord(value)) {
+  throw new Error(
+    "Expected an ordinary memory object.",
+  );
+}
+
   return Object.fromEntries(
     Object.keys(
       value,
     )
       .sort()
       .map(
-        key => [
-          key,
-          canonicalizeMemoryValue(
-            value[key],
-          ),
-        ],
-      ),
+         key => {
+           const entry = value[key];
+
+if (entry === undefined) {
+  throw new Error(
+    `Missing memory value for key "${key}".`,
   );
 }
 
+return [
+  key,
+  canonicalizeMemoryValue(
+    entry,
+  ),
+];
+        },
+      ),
+  );
+}
 
 function isMemoryValue(
   value:
@@ -3658,12 +3670,12 @@ function createRuntime(
         new Date()
           .toISOString()),
 
-    createId:
-      input?.createId
-      ?? (
-        prefix =>
-          `${prefix}_${crypto.randomUUID()}`
-      ),
+createId:
+  input?.createId
+  ?? (
+    (prefix: string) =>
+      `${prefix}_${crypto.randomUUID()}`
+  ),
   });
 }
 
@@ -3956,7 +3968,7 @@ function isOrdinaryRecord(
     unknown,
 ): value is Record<
   string,
-  any
+  unknown
 > {
   if (
     value === null

@@ -235,7 +235,9 @@ export function bootstrap(
 function buildApplicationHooks(
   services: BootstrapServices,
 ): ApplicationHooks {
-  const hooks: ApplicationHooks = {};
+  const hooks: {
+  -readonly [K in keyof ApplicationHooks]: ApplicationHooks[K];
+} = {};
 
   if (services.router !== undefined) {
     hooks.fetch = (

@@ -788,17 +788,17 @@ function resolveLocalRef(
     return undefined;
   }
 
-  const segments =
-    ref
-      .slice(
-        2,
-      )
-      .split(
-        "/",
-      )
-      .map(
-        decodeJsonPointerSegment,
-      );
+const segments =
+  ref
+    .slice(
+      2,
+    )
+    .split(
+      "/",
+    )
+    .map(
+      decodeJsonPointerSegment,
+    );
 
   let current:
     JsonValue =
@@ -832,12 +832,12 @@ function resolveLocalRef(
         return undefined;
       }
 
-      const value =
-        current[
-          Number(
-            segment,
-          )
-        ];
+const value: JsonValue | undefined =
+  current[
+    Number(
+      segment,
+    )
+  ];
 
       if (
         value === undefined
@@ -862,11 +862,15 @@ function resolveLocalRef(
       return undefined;
     }
 
-    current =
-      current[
-        segment
-      ];
-  }
+const nextValue: JsonValue | undefined =
+  current[segment];
+
+if (nextValue === undefined) {
+  return undefined;
+}
+
+current = nextValue;
+}
 
   return current;
 }
@@ -2013,11 +2017,11 @@ function isJsonSchemaType(
 ): boolean {
 
   return (
-    JSON_SCHEMA_TYPES
-      as readonly string[]
+    JSON_SCHEMA_TYPES as readonly string[]
   ).includes(
     value,
   );
+
 }
 
 
@@ -2058,16 +2062,24 @@ function stableStringify(
       value,
     )
     .sort()
-    .map(
-      key =>
-        `${JSON.stringify(
-          key,
-        )}:${stableStringify(
-          value[
-            key
-          ],
-        )}`,
-    )
+.map(
+  key => {
+    const entry: JsonValue | undefined =
+      value[key];
+
+    if (entry === undefined) {
+      throw new Error(
+        `Missing JSON value for key "${key}".`,
+      );
+    }
+
+    return `${JSON.stringify(
+      key,
+    )}:${stableStringify(
+      entry,
+    )}`;
+  },
+ )
     .join(
       ",",
     )}}`;

@@ -807,22 +807,20 @@ export function activateSupersession(
     );
   }
 
+  const {
+    revokedAt: _revokedAt,
+    revocationReason: _revocationReason,
+    ...baseInput
+  } = copySupersessionInput(supersession);
+
   return createSupersession({
-    ...copySupersessionInput(
-      supersession,
-    ),
+    ...baseInput,
 
-    status:
-      "effective",
+  status:
+    "effective",
 
-    effectiveAt,
-
-    revokedAt:
-      undefined,
-
-    revocationReason:
-      undefined,
-  });
+  effectiveAt,
+});
 }
 
 
@@ -877,9 +875,6 @@ export function revokeSupersession(
 
     status:
       "revoked",
-
-    effectiveAt:
-      supersession.effectiveAt,
 
     revokedAt,
 

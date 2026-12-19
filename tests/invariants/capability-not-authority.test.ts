@@ -87,7 +87,7 @@ function createTestRuntime():
       },
 
     createId:
-      prefix => {
+      (prefix: string) => {
         sequence +=
           1;
 
@@ -1165,13 +1165,13 @@ describe(
         expect(
           result.status,
         ).toBe(
-          "executed",
+	  "success",
         );
 
         expect(
           result.stage,
         ).toBe(
-          "execution",
+          "completion",
         );
 
         expect(

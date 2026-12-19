@@ -1454,15 +1454,11 @@ export function validateWorkloadAgainstDevice(
     && [
       ...workload.inputs,
       ...workload.outputs,
-    ].some(
-      buffer =>
-        buffer.byteLength
-        > (
-          device.capabilities
-            .maximumBufferBytes
-          as number
-        ),
-    )
+].some(
+  buffer =>
+    buffer.byteLength >
+    (device.capabilities.maximumBufferBytes as number),
+)
   ) {
     return Object.freeze({
       status:

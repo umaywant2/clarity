@@ -49,6 +49,7 @@ import type {
   LineageRecord,
   LineageRepository,
   LineageRepositoryRuntime,
+  LineageRepositoryVersion,
 } from "../src/persistence/lineage-repository";
 
 import {
@@ -140,7 +141,7 @@ function createCheckRuntime():
       },
 
     createId:
-      prefix => {
+      (prefix: string) => {
         idSequence +=
           1;
 
@@ -148,7 +149,7 @@ function createCheckRuntime():
       },
 
     createVersion:
-      prior => {
+      (prior: LineageRepositoryVersion | undefined) => {
         versionSequence +=
           1;
 
@@ -708,6 +709,12 @@ async function runChecks():
   const normalizationVersion =
     normalizationResult.version;
 
+if (normalizationVersion === undefined) {
+  throw new Error(
+    "Normalization lineage version is required.",
+  );
+}
+
   check(
     checks,
     "created lineage is deeply frozen",
@@ -763,8 +770,7 @@ async function runChecks():
     checks,
     "source-role filtering is exact",
     configurationSources.length === 1
-      && configurationSources[0]
-        .entity.id
+      && configurationSources[0]?.entity.id
         === IDS.configuration,
     `configurationSources=${configurationSources.length}`,
   );
@@ -835,14 +841,13 @@ async function runChecks():
   check(
     checks,
     "source query returns only direct matches",
-    sourceQuery.outcome
-      === "queried"
-      && sourceQuery.lineages
-        ?.length === 1
-      && sourceQuery.lineages[0]
-        .lineage.id
-        === normalization.id,
-    `matches=${sourceQuery.lineages?.length ?? 0}`,
+  sourceQuery.outcome
+    === "queried"
+    && sourceQuery.lineages
+      ?.length === 1
+    && sourceQuery.lineages[0]?.lineage.id
+      === normalization.id,
+      `matches=${sourceQuery.lineages?.length ?? 0}`,
   );
 
   const parentQuery =
@@ -860,13 +865,12 @@ async function runChecks():
   check(
     checks,
     "parent query returns explicit children",
-    parentQuery.outcome
-      === "queried"
-      && parentQuery.lineages
-        ?.length === 1
-      && parentQuery.lineages[0]
-        .lineage.id
-        === summary.id,
+  parentQuery.outcome
+    === "queried"
+    && parentQuery.lineages
+      ?.length === 1
+    && parentQuery.lineages[0]?.lineage.id
+      === summary.id,
     `matches=${parentQuery.lineages?.length ?? 0}`,
   );
 
@@ -964,8 +968,9 @@ async function runChecks():
       parentLineageIds:
         normalization.parentLineageIds,
 
-      occurredAt:
-        normalization.occurredAt,
+      ...(normalization.occurredAt !== undefined
+        ? { occurredAt: normalization.occurredAt }
+        : {}),
 
       tags: [
         ...normalization.tags,
@@ -1086,8 +1091,9 @@ async function runChecks():
       parentLineageIds:
         replacement.parentLineageIds,
 
-      occurredAt:
-        replacement.occurredAt,
+      ...(replacement.occurredAt !== undefined
+        ? { occurredAt: replacement.occurredAt }
+        : {}),
 
       tags:
         replacement.tags,

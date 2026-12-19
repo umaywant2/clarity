@@ -32,6 +32,7 @@ import type {
   CreateObservationInput,
   ObservationRecord,
   ObservationRepositoryRuntime,
+  ObservationRepositoryVersion,
   ObservationValue,
   StoredObservation,
 } from "../../src/persistence/observation-repository";
@@ -825,8 +826,8 @@ export function createObservationRepositoryRuntimeFixture():
         return timestamp;
       },
 
-    createId:
-      prefix => {
+        createId:
+      (prefix: string) => {
         idSequence +=
           1;
 
@@ -834,7 +835,7 @@ export function createObservationRepositoryRuntimeFixture():
       },
 
     createVersion:
-      prior => {
+      (prior: ObservationRepositoryVersion | undefined) => {
         versionSequence +=
           1;
 

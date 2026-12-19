@@ -1281,36 +1281,30 @@ function validateCreateInput(
         ?? [],
 
       training: {
-        knowledgeCutoff:
-          input.training
-            ?.knowledgeCutoff,
+        ...(input.training?.knowledgeCutoff !== undefined
+          ? { knowledgeCutoff: input.training.knowledgeCutoff }
+          : {}),
 
-        trainingCompletedAt:
-          input.training
-            ?.trainingCompletedAt,
+        ...(input.training?.trainingCompletedAt !== undefined
+          ? { trainingCompletedAt: input.training.trainingCompletedAt }
+          : {}),
 
-        releasedAt:
-          input.training
-            ?.releasedAt,
+        ...(input.training?.releasedAt !== undefined
+          ? { releasedAt: input.training.releasedAt }
+          : {}),
 
-        trainingDescription:
-          input.training
-            ?.trainingDescription,
+        ...(input.training?.trainingDescription !== undefined
+          ? { trainingDescription: input.training.trainingDescription }
+          : {}),
 
         dataReferences:
-          input.training
-            ?.dataReferences
-          ?? [],
+          input.training?.dataReferences ?? [],
 
         excludedDataReferences:
-          input.training
-            ?.excludedDataReferences
-          ?? [],
+          input.training?.excludedDataReferences ?? [],
 
         limitations:
-          input.training
-            ?.limitations
-          ?? [],
+          input.training?.limitations ?? [],
       },
 
       governingReferences:

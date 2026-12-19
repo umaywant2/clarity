@@ -592,10 +592,6 @@ export function createMcpServer(
   let initialized =
     false;
 
-  let negotiatedProtocolVersion:
-    string
-    | undefined;
-
   const server:
     McpServer = {
     id,
@@ -677,9 +673,6 @@ export function createMcpServer(
 
             initialized =
               true;
-
-            negotiatedProtocolVersion =
-              selectedVersion;
 
             const result:
               McpInitializeResult = {
@@ -987,14 +980,6 @@ export function mapRegistrationToMcpTool(
           sideEffect.mutating,
       );
 
-  const destructive =
-    definition.characteristics
-      .sideEffects
-      .some(
-        sideEffect =>
-          sideEffect.kind === "delete",
-      );
-
   const openWorld =
     definition.characteristics
       .sideEffects
@@ -1029,9 +1014,6 @@ export function mapRegistrationToMcpTool(
 
       readOnlyHint:
         !mutating,
-
-      destructiveHint:
-        destructive,
 
       idempotentHint:
         definition.characteristics
@@ -1875,12 +1857,12 @@ function createRuntime(
         new Date()
           .toISOString()),
 
-    createId:
-      input?.createId
-      ?? (
-        prefix =>
-          `${prefix}_${crypto.randomUUID()}`
-      ),
+createId:
+  input?.createId
+  ?? (
+    (prefix: string) =>
+      `${prefix}_${crypto.randomUUID()}`
+  ),
   });
 }
 
@@ -2266,7 +2248,7 @@ function isOrdinaryRecord(
     unknown,
 ): value is Record<
   string,
-  any
+  unknown
 > {
   if (
     value === null

@@ -821,6 +821,8 @@ export function createOpenLoopCycle<
 
           return freezeStoppedCycle({
             id,
+            type:
+              OPENLOOP_CYCLE_TYPE,
             correlationId:
               input.correlationId,
             status:
@@ -928,6 +930,8 @@ export function createOpenLoopCycle<
 
           return freezeStoppedCycle({
             id,
+            type:
+              OPENLOOP_CYCLE_TYPE,
             correlationId:
               input.correlationId,
             status:
@@ -1024,6 +1028,8 @@ export function createOpenLoopCycle<
 
           return freezeStoppedCycle({
             id,
+            type:
+              OPENLOOP_CYCLE_TYPE,
             correlationId:
               input.correlationId,
             status:
@@ -1471,13 +1477,18 @@ export function isCompletedOpenLoopCycle(
 /**
  * Validate construction.
  */
-function validateOptions(
+function validateOptions<
+  TInput,
+  TPrepared,
+  TOperatorInput,
+  TOperatorOutput
+>(
   value:
     OpenLoopCycleOptions<
-      unknown,
-      unknown,
-      unknown,
-      unknown
+      TInput,
+      TPrepared,
+      TOperatorInput,
+      TOperatorOutput
     >,
 ): void {
   if (

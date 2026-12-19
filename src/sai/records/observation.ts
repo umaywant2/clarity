@@ -771,9 +771,9 @@ export function assertObservationRecord(
       value.source as
         unknown as ObservationSource,
 
-    observedAt:
-      value.observedAt as
-        string | undefined,
+    ...(typeof value.observedAt === "string"
+      ? { observedAt: value.observedAt }
+      : {}),
 
     recordedAt:
       value.recordedAt as string,
@@ -1046,8 +1046,9 @@ function validateObservationInput<
     source:
       input.source,
 
-    observedAt:
-      input.observedAt,
+    ...(input.observedAt !== undefined
+      ? { observedAt: input.observedAt }
+      : {}),
 
     recordedAt:
       input.recordedAt,

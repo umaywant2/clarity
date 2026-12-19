@@ -86,7 +86,7 @@ function createTestRuntime():
       },
 
     createId:
-      prefix => {
+      (prefix: string) => {
         idSequence +=
           1;
 
@@ -296,8 +296,9 @@ function createReplacementInput(
     validFrom:
       current.validFrom,
 
-    validUntil:
-      current.validUntil,
+    ...(current.validUntil !== undefined
+      ? { validUntil: current.validUntil }
+      : {}),
 
     tags: [
       ...current.tags,
@@ -617,7 +618,13 @@ describe(
         mutableValue.available =
           false;
 
-        mutableValue.checks[0].passed =
+        const firstCheck = mutableValue.checks[0];
+
+        if (firstCheck === undefined) {
+          throw new Error("Expected the first mutable check to exist.");
+        }
+
+        firstCheck.passed =
           false;
 
         mutableValue.checks.push({
@@ -1477,9 +1484,17 @@ describe(
           true,
         );
 
+                const firstState = firstQuery.states?.[0];
+
+        if (firstState === undefined) {
+          throw new Error(
+            "Expected the first queried state to exist.",
+          );
+        }
+
         expect(
           Object.isFrozen(
-            firstQuery.states?.[0],
+            firstState,
           ),
         ).toBe(
           true,
@@ -1487,8 +1502,7 @@ describe(
 
         expect(
           Object.isFrozen(
-            firstQuery.states?.[0]
-              .state,
+            firstState.state,
           ),
         ).toBe(
           true,
@@ -1496,8 +1510,7 @@ describe(
 
         expect(
           Reflect.set(
-            firstQuery.states?.[0]
-              .state as StateRecord,
+            firstState.state,
             "status",
             "inactive",
           ),

@@ -2964,12 +2964,12 @@ function createRuntime(
         new Date()
           .toISOString()),
 
-    createId:
-      input?.createId
-      ?? (
-        prefix =>
-          `${prefix}_${crypto.randomUUID()}`
-      ),
+createId:
+  input?.createId
+  ?? (
+    (prefix: string) =>
+      `${prefix}_${crypto.randomUUID()}`
+  ),
   });
 }
 

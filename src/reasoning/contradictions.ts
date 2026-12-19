@@ -2379,19 +2379,27 @@ function canonicalizeValue(
     );
   }
 
+    const record = value as {
+    readonly [key: string]: ReasoningValue;
+  };
+
   return Object.fromEntries(
-    Object.keys(
-      value,
-    )
+    Object.keys(record)
       .sort()
-      .map(
-        key => [
+      .map(key => {
+        const entry = record[key];
+
+        if (entry === undefined) {
+          throw new TypeError(
+            `Missing reasoning value for key: ${key}`,
+          );
+        }
+
+        return [
           key,
-          canonicalizeValue(
-            value[key],
-          ),
-        ],
-      ),
+          canonicalizeValue(entry),
+        ];
+      }),
   );
 }
 

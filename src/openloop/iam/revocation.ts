@@ -1097,11 +1097,10 @@ export function resolveIAMRevocation(
         compareRevocationPriority,
       );
 
-  if (
-    effective.length > 0
-  ) {
-    const selected =
-      effective[0];
+const selected =
+  effective[0];
+
+if (selected !== undefined) {
 
     return Object.freeze({
       status:

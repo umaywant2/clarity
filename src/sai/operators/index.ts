@@ -684,30 +684,15 @@ export function listSaiCanonicalOperators(
  * The generic return type preserves its specialized operator interface.
  */
 export function getSaiCanonicalOperator<
-  TName extends
-    SaiCanonicalOperatorName,
+  TName extends keyof SaiCanonicalOperatorSet,
 >(
   operators:
     SaiCanonicalOperatorSet,
 
   name:
     TName,
-): Extract<
-  SaiCanonicalOperator,
-  {
-    readonly name:
-      TName;
-  }
-> {
-  return operators[
-    name
-  ] as Extract<
-    SaiCanonicalOperator,
-    {
-      readonly name:
-        TName;
-    }
-  >;
+): SaiCanonicalOperatorSet[TName] {
+  return operators[name];
 }
 
 

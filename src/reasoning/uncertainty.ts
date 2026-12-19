@@ -1837,9 +1837,10 @@ function validateUncertaintyValue(
         "uncertaintyValue.parameters",
       );
 
-      validateDistributionParameters(
-        value,
-      );
+      validateDistributionParameters({
+        distribution: value.distribution,
+        parameters: value.parameters,
+      });
 
       if (
         value.unit !== undefined
@@ -1929,8 +1930,13 @@ function validateUncertaintyValue(
  * distribution is a good model of the proposition.
  */
 function validateDistributionParameters(
-  value:
-    ReasoningDistributionUncertainty,
+  value: {
+    readonly distribution:
+      ReasoningUncertaintyDistribution;
+
+    readonly parameters:
+      Readonly<Record<string, number>>;
+  },
 ): void {
   switch (
     value.distribution
@@ -1959,10 +1965,17 @@ function validateDistributionParameters(
         "upper",
       );
 
-      if (
-        value.parameters.lower
-        >= value.parameters.upper
-      ) {
+      const lower = value.parameters.lower;
+      const upper = value.parameters.upper;
+
+      if (lower === undefined || upper === undefined) {
+        throw uncertaintyError(
+          "INVALID_UNCERTAINTY_DISTRIBUTION_PARAMETERS",
+          "Uniform distribution requires both bounds.",
+        );
+      }
+
+if (lower >= upper) {
         throw uncertaintyError(
           "INVALID_UNCERTAINTY_DISTRIBUTION_PARAMETERS",
           "Uniform distribution lower bound must be below its upper bound.",
@@ -2747,9 +2760,16 @@ function requirePositiveParameter(
     name,
   );
 
-  if (
-    parameters[name] <= 0
-  ) {
+  const parameter = parameters[name];
+
+  if (parameter === undefined) {
+    throw uncertaintyError(
+      "INVALID_UNCERTAINTY_DISTRIBUTION_PARAMETERS",
+      `Distribution requires parameter ${name}.`,
+    );
+  }
+
+if (parameter <= 0) {
     throw uncertaintyError(
       "INVALID_UNCERTAINTY_DISTRIBUTION_PARAMETERS",
       `Distribution parameter ${name} must be positive.`,

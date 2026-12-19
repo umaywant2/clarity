@@ -50,7 +50,6 @@
  */
 
 import type {
-  SaiKernelConsequenceLevel,
   SaiKernelRiskAdmission,
 } from "../../sai/kernel";
 
@@ -208,7 +207,7 @@ export interface RiskGateReview {
  */
 export interface RiskGateReviewRule {
   readonly riskLevel?:
-    RiskLevel;
+    Exclude<RiskLevel, "unknown">;
 
   readonly consequenceLevel?:
     RiskConsequenceLevel;
@@ -1557,7 +1556,7 @@ function validatePolicy(
     !isRiskLevel(
       policy.maximumRiskLevel,
     )
-    || policy.maximumRiskLevel
+    || (policy.maximumRiskLevel as string)
     === "unknown"
   ) {
     throw gateError(
@@ -1600,7 +1599,7 @@ function validatePolicy(
     !isRiskLevel(
       policy.blockedDomainLevel,
     )
-    || policy.blockedDomainLevel
+    || (policy.blockedDomainLevel as string)
     === "unknown"
   ) {
     throw gateError(

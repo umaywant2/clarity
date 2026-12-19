@@ -1364,7 +1364,9 @@ function classifyDimension(
           name,
         state:
           "unknown",
-        baseline,
+        ...(baseline !== undefined
+          ? { baseline }
+          : {}),
         unknowns: [
           `missing-current:${name}`,
         ],
@@ -1379,6 +1381,21 @@ function classifyDimension(
       baseline,
       undefined,
     );
+  }
+
+  if (
+    baseline === undefined
+    || current === undefined
+  ) {
+    return createDriftChange({
+      id,
+      source: "dimension",
+      dimension: name,
+      state: "unknown",
+      unknowns: [
+        `undefined-dimension:${name}`,
+      ],
+    });
   }
 
   if (
@@ -2321,9 +2338,8 @@ function validateNumericTolerance(
     if (
       tolerance !== undefined
       && (
-        !Number.isFinite(
-          tolerance,
-        )
+        typeof tolerance !== "number"
+        || !Number.isFinite(tolerance)
         || tolerance < 0
       )
     ) {
@@ -2434,12 +2450,10 @@ function validateDriftChange(
   }
 
   if (
-    value.relativeDelta
-    !== undefined
+    value.relativeDelta !== undefined
     && (
-      !Number.isFinite(
-        value.relativeDelta,
-      )
+      typeof value.relativeDelta !== "number"
+      || !Number.isFinite(value.relativeDelta)
       || value.relativeDelta < 0
     )
   ) {

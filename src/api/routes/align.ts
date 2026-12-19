@@ -1490,9 +1490,9 @@ function createTarget(
     readonly id:
       string;
 
-    readonly type?:
-      string;
-  },
+  readonly type?:
+    string | undefined;
+},
 ): AlignmentTarget {
   return Object.freeze({
     id:

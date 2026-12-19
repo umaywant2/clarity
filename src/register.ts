@@ -207,8 +207,17 @@ async function constantTimeEqual(a: string, b: string): Promise<boolean> {
     crypto.subtle.sign("HMAC", key, enc.encode(b)),
   ]);
   const [va, vb] = [new Uint8Array(sa), new Uint8Array(sb)];
+
+  if (va.length !== vb.length) {
+    return false;
+  }
+
   let diff = 0;
-  for (let i = 0; i < va.length; i++) diff |= va[i] ^ vb[i];
+
+  for (let i = 0; i < va.length; i++) {
+    diff |= (va[i] ?? 0) ^ (vb[i] ?? 0);
+  }
+
   return diff === 0;
 }
 

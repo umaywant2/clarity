@@ -52,9 +52,7 @@ import type {
 } from "../operators/operator";
 
 import type {
-  SaiEpistemicState,
   SaiOperatorName,
-  SaiRecordType,
 } from "../vocabulary";
 
 import {
@@ -118,13 +116,21 @@ export type OperatorResultStatus =
  */
 export const OPERATOR_RESULT_OUTCOMES =
   Object.freeze([
-    "produced",
-    "preserved",
+    "recorded",
+    "aligned",
+    "misaligned",
+    "differentiated",
+    "resolved",
+    "partially-resolved",
+    "branched",
+    "deferred",
+    "stabilized",
+    "conditionally-stabilized",
+    "recalled",
     "inconclusive",
-    "no-result",
     "rejected",
+    "no-result",
   ] as const);
-
 
 export type OperatorResultOutcome =
   typeof OPERATOR_RESULT_OUTCOMES[number];

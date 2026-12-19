@@ -1377,10 +1377,10 @@ function materializeRegistration(
         AuthorizationPrincipalKind;
 
       readonly customKind?:
-        string;
+	string | undefined;
 
       readonly displayName?:
-        string;
+	string | undefined;
 
       readonly roles:
         readonly string[];
@@ -1397,7 +1397,7 @@ function materializeRegistration(
         AuthRegistrationStatus;
 
       readonly disabledReason?:
-        string;
+	string | undefined;
 
       readonly unknowns:
         readonly string[];
@@ -2166,12 +2166,12 @@ function createRuntime(
         new Date()
           .toISOString()),
 
-    createId:
-      input?.createId
-      ?? (
-        prefix =>
-          `${prefix}_${crypto.randomUUID()}`
-      ),
+createId:
+  input?.createId
+  ?? (
+    (prefix: string) =>
+      `${prefix}_${crypto.randomUUID()}`
+  ),
   });
 }
 
@@ -2623,12 +2623,12 @@ function includesString<
   return (
     typeof value === "string"
     && (
-      vocabulary
-      as readonly string[]
+      vocabulary as readonly string[]
     ).includes(
       value,
     )
   );
+
 }
 
 

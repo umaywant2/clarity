@@ -868,11 +868,13 @@ export function createReasoningPlanner(
             dependencies:
               request.dependencies,
 
-            constraintEvaluation:
-              context.constraints,
+            ...(context.constraints !== undefined
+              ? { constraintEvaluation: context.constraints }
+              : {}),
 
-            dependencyAnalysis:
-              context.dependencies,
+            ...(context.dependencies !== undefined
+              ? { dependencyAnalysis: context.dependencies }
+              : {}),
 
             evaluatedSteps:
               evaluated,
@@ -1284,12 +1286,7 @@ function evaluatePlanStep(
 
           reason:
             "plan-step-applicability-not-supported",
-
-          sequence:
-            undefined,
-
           propositionStepIds,
-
           prerequisiteStepIds,
           dependentStepIds,
           evidenceIds,
@@ -1819,9 +1816,6 @@ function createCyclicPlanStep(
     reason:
       "plan-step-dependency-cycle",
 
-    sequence:
-      undefined,
-
     propositionStepIds,
 
     prerequisiteStepIds:
@@ -1932,9 +1926,6 @@ function createUnresolvedPlanStep(
       "unresolved",
 
     reason,
-
-    sequence:
-      undefined,
 
     propositionStepIds,
 
@@ -2480,7 +2471,7 @@ function canonicalPlanCycleKey(
 
   rotations.sort();
 
-  return rotations[0];
+  return rotations[0] ?? "";
 }
 
 
@@ -3084,7 +3075,9 @@ export function getReasoningPlanGoal(
 export function getOrderedReasoningPlanSteps(
   plan:
     ReasoningPlan,
-): readonly ReasoningPlanStep[] {
+): readonly (ReasoningPlanStep & {
+  readonly sequence: number;
+})[] {
   assertReasoningPlan(
     plan,
   );
@@ -4471,8 +4464,98 @@ export type ReasoningPlannerErrorCode =
   | "INVALID_REASONING_PLAN_TIMESTAMP"
   | "INVALID_REASONING_PLAN_FIELD"
   | "INVALID_REASONING_PLAN_NUMBER"
-  | "DUPLICATE_REASONING_PLAN_VALUE";
-
+  | "DUPLICATE_REASONING_PLAN_VALUE"
+  | "INVALID_REASONING_EXECUTION_HANDOFF"
+  | "INVALID_REASONING_EXECUTION_HANDOFF_TYPE"
+  | "INVALID_REASONING_EXECUTION_ELIGIBILITY"
+  | "ELIGIBLE_HANDOFF_WITH_INELIGIBILITY_REASONS"
+  | "INELIGIBLE_HANDOFF_WITHOUT_REASON"
+  | "INVALID_REASONING_EXECUTION_HANDOFF_OPTIONS"
+  | "INVALID_REASONING_EXECUTION_CANDIDATES"
+  | "INVALID_REASONING_EXECUTION_CANDIDATE"
+  | "ELIGIBLE_CANDIDATE_WITH_INELIGIBILITY_REASONS"
+  | "INELIGIBLE_CANDIDATE_WITHOUT_REASON"
+  | "INVALID_REASONING_EXECUTION_REASONS"
+  | "INVALID_REASONING_EXECUTION_REASON"
+  | "INVALID_REASONING_AUTHORIZATION_ASSESSMENT"
+  | "INVALID_REASONING_AUTHORIZATION_ASSESSMENT_TYPE"
+  | "INVALID_REASONING_AUTHORIZATION_OUTCOME"
+  | "INVALID_REASONING_AUTHORIZATION_CONTEXT"
+  | "INVALID_REASONING_AUTHORIZATION_SUBJECT"
+  | "UNKNOWN_AUTHORIZATION_SUBJECT_WITHOUT_UNKNOWN"
+  | "INVALID_REASONING_AUTHORIZATION_REQUIREMENTS"
+  | "INVALID_REASONING_AUTHORIZATION_REQUIREMENT"
+  | "INVALID_REASONING_AUTHORIZATION_REQUIREMENT_KIND"
+  | "CUSTOM_AUTHORIZATION_REQUIREMENT_WITHOUT_KIND"
+  | "NONCUSTOM_AUTHORIZATION_REQUIREMENT_WITH_CUSTOM_KIND"
+  | "INVALID_REASONING_AUTHORIZATION_DECISIONS"
+  | "INVALID_REASONING_AUTHORIZATION_DECISION"
+  | "UNRESOLVED_AUTHORIZATION_DECISION_WITHOUT_STRUCTURE"
+  | "AUTHORIZATION_REQUIREMENT_REFERENCES_UNKNOWN_STEP"
+  | "AUTHORIZATION_DECISION_REFERENCES_UNKNOWN_REQUIREMENT"
+  | "AUTHORIZATION_DECISION_SUBJECT_MISMATCH"
+  | "INVALID_REASONING_AUTHORIZATION_ASSESSMENT_OPTIONS"
+  | "INVALID_REASONING_AUTHORIZATION_RESULTS"
+  | "INVALID_REASONING_AUTHORIZATION_RESULT"
+  | "AUTHORIZED_STEP_NOT_EXECUTION_ELIGIBLE"
+  | "AUTHORIZED_STEP_WITH_UNSATISFIED_REQUIREMENT"
+  | "DENIED_STEP_WITHOUT_DENIED_REQUIREMENT"
+  | "INVALID_REASONING_AUTHORIZATION_PARTITION"
+  | "REASONING_AUTHORIZATION_OUTCOME_MISMATCH"
+  | "AUDIT_EVENT_RECORDED_BEFORE_LOG_CREATION"
+  | "REASONING_AUDIT_SINK_FAILED"
+  | "REASONING_AUDIT_APPEND_EVENT_MISMATCH"
+  | "INVALID_REASONING_AUDIT_LOG"
+  | "INVALID_REASONING_AUDIT_LOG_TYPE"
+  | "INVALID_REASONING_AUDIT_LOG_TIME"
+  | "INVALID_REASONING_AUDIT_LOG_OPTIONS"
+  | "INVALID_REASONING_AUDIT_EVENT_INPUTS"
+  | "INVALID_REASONING_AUDIT_EVENT_INPUT"
+  | "INVALID_REASONING_AUDIT_EVENT_KIND"
+  | "INVALID_REASONING_AUDIT_BOUNDARY"
+  | "CUSTOM_AUDIT_EVENT_WITHOUT_KIND"
+  | "NONCUSTOM_AUDIT_EVENT_WITH_CUSTOM_KIND"
+  | "INVALID_REASONING_AUDIT_PAYLOAD"
+  | "INVALID_REASONING_AUDIT_EVENTS"
+  | "INVALID_REASONING_AUDIT_EVENT"
+  | "INVALID_REASONING_AUDIT_SEQUENCE"
+  | "INVALID_REASONING_AUDIT_LINEAGE"
+  | "INVALID_REASONING_AUDIT_ACTOR"
+  | "AUTHENTICATED_AUDIT_ACTOR_WITHOUT_REFERENCE"
+  | "INVALID_REASONING_AUDIT_SINK"
+  | "INVALID_REASONING_AUDIT_APPEND_RESULT"
+  | "INVALID_REASONING_AUDIT_APPEND_OUTCOME"
+  | "UNRESOLVED_AUDIT_APPEND_WITHOUT_STRUCTURE"
+  | "INVALID_REASONING_RETENTION_ASSESSMENT"
+  | "INVALID_REASONING_RETENTION_ASSESSMENT_TYPE"
+  | "INVALID_REASONING_RETENTION_OUTCOME"
+  | "INVALID_REASONING_RETENTION_POLICY"
+  | "INVALID_REASONING_RETENTION_POLICY_STATUS"
+  | "INVALID_REASONING_RETENTION_POLICY_VALIDITY"
+  | "UNKNOWN_RETENTION_POLICY_WITHOUT_UNKNOWN"
+  | "INVALID_REASONING_RETENTION_RULES"
+  | "INVALID_REASONING_RETENTION_RULE"
+  | "INVALID_REASONING_RETENTION_RULE_STATUS"
+  | "INVALID_REASONING_RETENTION_TRIGGER"
+  | "CUSTOM_RETENTION_TRIGGER_WITHOUT_NAME"
+  | "NONCUSTOM_RETENTION_TRIGGER_WITH_CUSTOM_NAME"
+  | "INVALID_REASONING_RETENTION_SCOPE"
+  | "INVALID_REASONING_RETENTION_PERIOD"
+  | "UNKNOWN_RETENTION_PERIOD_WITHOUT_UNKNOWN"
+  | "INVALID_REASONING_RETENTION_HOLDS"
+  | "INVALID_REASONING_RETENTION_HOLD"
+  | "CUSTOM_RETENTION_HOLD_WITHOUT_KIND"
+  | "NONCUSTOM_RETENTION_HOLD_WITH_CUSTOM_KIND"
+  | "INVALID_REASONING_RETENTION_HOLD_VALIDITY"
+  | "UNKNOWN_RETENTION_HOLD_WITHOUT_UNKNOWN"
+  | "INVALID_REASONING_RETENTION_ASSESSMENT_OPTIONS"
+  | "INVALID_REASONING_RETENTION_RESULTS"
+  | "INVALID_REASONING_RETENTION_RESULT"
+  | "INVALID_REASONING_RETENTION_DISPOSITION"
+  | "HELD_RETENTION_RESULT_WITHOUT_HOLD"
+  | "UNRESOLVED_RETENTION_WITHOUT_STRUCTURE"
+  | "RETENTION_ACTION_ELIGIBLE_BEFORE_EXPIRY"
+  | "INVALID_REASONING_RETENTION_PARTITION";
 
 export interface ReasoningPlannerErrorOptions {
   readonly code:
@@ -7132,7 +7215,15 @@ function assessCandidateAuthorization(
     }
 
     const decision =
-      decisions[0];
+  decisions[0];
+
+if (decision === undefined) {
+  unresolved.push(requirement.id);
+  unknowns.push(
+    `Authorization requirement ${requirement.id} has no supplied decision.`,
+  );
+  continue;
+}
 
     if (
       decision.decision === "approved"
@@ -8712,11 +8803,12 @@ export function createReasoningAuditLog(
     );
   }
 
+  const lastEvent =
+    events.at(-1);
+
   const updatedAt =
-    events.length > 0
-      ? events[
-          events.length - 1
-        ].recordedAt
+    lastEvent !== undefined
+      ? lastEvent.recordedAt
       : createdAt;
 
   const log =
@@ -10565,9 +10657,14 @@ function validateAuditLogSemantics(
   }
 
   const finalEvent =
-    log.events[
-      log.events.length - 1
-    ];
+    log.events.at(-1);
+
+  if (finalEvent === undefined) {
+    throw plannerError(
+      "INVALID_REASONING_AUDIT_LOG_TIME",
+      "Nonempty audit log must contain a final event.",
+    );
+  }
 
   if (
     log.updatedAt
@@ -11925,13 +12022,13 @@ function evaluateAuditEventRetention(
               candidate.rule?.trigger
               ?? "recorded-at",
 
-            customTrigger:
-              candidate.rule
-                ?.customTrigger,
+        ...(candidate.rule?.customTrigger !== undefined
+          ? { customTrigger: candidate.rule.customTrigger }
+          : {}),
 
-            event,
-            log,
-          });
+        event,
+        log,
+      });
 
         if (
           triggerAt === undefined
@@ -12022,23 +12119,19 @@ function evaluateAuditEventRetention(
         candidate,
       ) =>
         Date.parse(
-          candidate.retainUntil
-            as string,
+          candidate.retainUntil as string,
         ) > Date.parse(
-          current.retainUntil
-            as string,
+          current.retainUntil as string,
         )
           ? candidate
           : current,
     );
 
-  const retainUntil =
-    selected.retainUntil
-    as string;
+    const retainUntil =
+      selected.retainUntil as string;
 
-  const triggerAt =
-    selected.triggerAt
-    as string;
+    const triggerAt =
+      selected.triggerAt as string;
 
   const expired =
     Date.parse(

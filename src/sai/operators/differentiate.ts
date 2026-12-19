@@ -736,9 +736,8 @@ export function createDifferentiateOperator(
           id:
             differentiationId,
 
-          type:
-            "differentiation"
-            as const,
+      type:
+        "differentiation" as const,
 
           status,
 
@@ -1445,10 +1444,9 @@ function validateFrame(
         "Differentiation frame references a subject absent from the request.",
         request,
         "input.frame.referenceSubjectId",
-        [
-          value.referenceSubjectId
-          as string,
-        ],
+      [
+        value.referenceSubjectId as string,
+      ],
       );
     }
   }
@@ -1541,11 +1539,10 @@ function validateDimensions(
       );
     }
 
-    for (
-      const subjectId
-      of dimension.subjectIds
-      as readonly string[]
-    ) {
+for (
+  const subjectId
+  of (dimension.subjectIds as readonly string[])
+) {
       if (
         !subjectIds.has(
           subjectId,
@@ -1653,10 +1650,9 @@ function validatePairs(
         "A subject cannot be differentiated from itself.",
         request,
         "input.pairs",
-        [
-          pair.firstSubjectId
-          as string,
-        ],
+      [
+        pair.firstSubjectId as string,
+      ],
       );
     }
 
@@ -1686,10 +1682,8 @@ function validatePairs(
 
     pairKeys.push(
       createPairKey(
-        pair.firstSubjectId
-        as string,
-        pair.secondSubjectId
-        as string,
+        pair.firstSubjectId as string,
+        pair.secondSubjectId as string,
       ),
     );
   }
@@ -2038,31 +2032,27 @@ function validateResultPair(
     );
   }
 
-  if (
-    !subjectIds.has(
-      value.firstSubjectId
-      as string,
-    )
-    || !subjectIds.has(
-      value.secondSubjectId
-      as string,
-    )
-  ) {
-    throw differentiateError(
-      "UNKNOWN_PAIR_SUBJECT",
-      "Differentiation result references an unknown subject.",
-      request,
-      "results.pair",
-    );
-  }
+if (
+  !subjectIds.has(
+    value.firstSubjectId as string,
+  )
+  || !subjectIds.has(
+    value.secondSubjectId as string,
+  )
+) {
+  throw differentiateError(
+    "UNKNOWN_PAIR_SUBJECT",
+    "Differentiation result references an unknown subject.",
+    request,
+    "results.pair",
+  );
+}
 
-  const key =
-    createPairKey(
-      value.firstSubjectId
-      as string,
-      value.secondSubjectId
-      as string,
-    );
+const key =
+  createPairKey(
+    value.firstSubjectId as string,
+    value.secondSubjectId as string,
+  );
 
   if (
     !pairKeys.has(
@@ -2201,17 +2191,26 @@ function createAllPairs(
       < subjects.length;
       secondIndex += 1
     ) {
+      const firstSubject =
+        subjects[firstIndex];
+
+      const secondSubject =
+        subjects[secondIndex];
+
+      if (
+        firstSubject === undefined
+        || secondSubject === undefined
+      ) {
+        continue;
+      }
+
       pairs.push(
         normalizePair({
           firstSubjectId:
-            subjects[
-              firstIndex
-            ].id,
+            firstSubject.id,
 
           secondSubjectId:
-            subjects[
-              secondIndex
-            ].id,
+            secondSubject.id,
         }),
       );
     }

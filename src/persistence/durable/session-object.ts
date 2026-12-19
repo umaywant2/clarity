@@ -1045,10 +1045,13 @@ export function createDurableSessionObject(
         input.status === "closed"
         || input.status === "expired";
 
+      const { closedAt: _closedAt, ...currentWithoutClosedAt } =
+        current;
+
       const record:
         DurableSessionRecord =
         deepFreeze({
-          ...current,
+          ...currentWithoutClosedAt,
 
           revision:
             current.revision + 1,
@@ -1084,12 +1087,8 @@ export function createDurableSessionObject(
                 closedAt:
                   updatedAt,
               }
-            : {
-                closedAt:
-                  undefined,
-              }),
+            : {}),
         });
-
       assertDurableSessionRecord(
         record,
       );
@@ -2377,6 +2376,7 @@ export type DurableSessionErrorCode =
   | "INVALID_DURABLE_SESSION_ATTRIBUTION"
   | "INVALID_DURABLE_SESSION_RUNTIME"
   | "INVALID_DURABLE_SESSION_TIMESTAMP"
+  | "INVALID_DURABLE_SESSION_TIME"
   | "INVALID_DURABLE_SESSION_NUMBER"
   | "INVALID_DURABLE_SESSION_FIELD"
   | "DUPLICATE_DURABLE_SESSION_VALUE";
@@ -2513,7 +2513,7 @@ function createRuntime(
     createId:
       input?.createId
       ?? (
-        prefix =>
+        (prefix: string) =>
           `${prefix}_${crypto.randomUUID()}`
       ),
   });

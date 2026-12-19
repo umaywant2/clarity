@@ -1390,11 +1390,10 @@ function validateCriteria(
       );
     }
 
-    for (
-      const subjectId
-      of criterion.subjectIds
-      as readonly string[]
-    ) {
+for (
+  const subjectId
+  of (criterion.subjectIds as readonly string[])
+) {
       if (
         !subjectIds.has(
           subjectId,

@@ -739,27 +739,22 @@ export function createRiskEscalator(
         if (
           rule.effect === "raise-risk"
         ) {
-          effectiveRisk =
-            maximumRiskLevel(
-              effectiveRisk,
-              rule.targetRiskLevel
-              as Exclude<
-                RiskLevel,
-                "unknown"
-              >,
-            );
+    effectiveRisk =
+      maximumRiskLevel(
+        effectiveRisk,
+        rule.targetRiskLevel as Exclude<RiskLevel, "unknown">,
+      );
         }
 
         if (
           rule.effect
           === "raise-consequence"
         ) {
-          effectiveConsequence =
-            maximumConsequenceLevel(
-              effectiveConsequence,
-              rule.targetConsequenceLevel
-              as RiskConsequenceLevel,
-            );
+    effectiveConsequence =
+      maximumConsequenceLevel(
+        effectiveConsequence,
+        rule.targetConsequenceLevel as RiskConsequenceLevel,
+      );
         }
       }
 
@@ -1632,17 +1627,13 @@ function validateRule(
     "riskEscalationRule.id",
   );
 
-  if (
-    rule.minimumRiskLevel
-    !== undefined
-    && (
-      !isRiskLevel(
-        rule.minimumRiskLevel,
-      )
-      || rule.minimumRiskLevel
-      === "unknown"
-    )
-  ) {
+if (
+  rule.minimumRiskLevel !== undefined
+  && (
+    !isRiskLevel(rule.minimumRiskLevel)
+    || (rule.minimumRiskLevel as string) === "unknown"
+  )
+) {
     throw escalationError(
       "INVALID_RISK_ESCALATION_LEVEL",
       "Rule minimum risk level must be known.",
@@ -1700,7 +1691,7 @@ function validateRule(
       || !isRiskLevel(
         rule.targetRiskLevel,
       )
-      || rule.targetRiskLevel
+      || (rule.targetRiskLevel as string)
       === "unknown"
     ) {
       throw escalationError(

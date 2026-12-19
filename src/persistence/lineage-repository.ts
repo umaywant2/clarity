@@ -1288,8 +1288,9 @@ export function createLineageRepository(
             operation:
               "create",
             lineageId,
-            currentVersion:
-              result.currentVersion,
+            ...(result.currentVersion !== undefined
+             ? { currentVersion: result.currentVersion }
+             : {}),
             message:
               "Lineage creation encountered a repository conflict.",
             attribution,
@@ -1437,8 +1438,10 @@ export function createLineageRepository(
               "replace",
             lineageId:
               input.id,
-            currentVersion:
-              result.currentVersion,
+            ...(result.currentVersion !== undefined
+              ? { currentVersion: result.currentVersion }
+              : {}),
+
             message:
               "Lineage changed before replacement completed.",
             attribution,
@@ -1570,8 +1573,10 @@ export function createLineageRepository(
             operation:
               "delete",
             lineageId,
-            currentVersion:
-              result.currentVersion,
+            ...(result.currentVersion !== undefined
+              ? { currentVersion: result.currentVersion }
+              : {}),
+
             message:
               "Lineage deletion encountered an optimistic-concurrency conflict.",
             attribution,
@@ -4658,14 +4663,14 @@ function createRuntime(
     createId:
       input?.createId
       ?? (
-        prefix =>
+        (prefix: string) =>
           `${prefix}_${crypto.randomUUID()}`
       ),
 
     createVersion:
       input?.createVersion
       ?? (
-        prior =>
+        (prior: string | undefined) =>
           prior !== undefined
           && /^\d+$/.test(
             prior,

@@ -16,7 +16,7 @@
  */
 
 import { McpServer }                    from "@modelcontextprotocol/sdk/server/mcp.js";
-import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { z }                            from "zod";
 
 export interface Env {
@@ -25,9 +25,9 @@ export interface Env {
 }
 
 export interface OAuthContext extends ExecutionContext {
-  props?: {
-    scope?:    string;
-    sub?:      string;
+  props: {
+    scope?: string;
+    sub?: string;
     clientId?: string;
     [key: string]: unknown;
   };
@@ -162,7 +162,9 @@ function extractSignals(text: string): EvalSignals {
   };
 }
 
-function scoreNorm(v: number, min = 0, max = 1) { return Math.max(0, Math.min(1, (v - min) / (max - min))); }
+function scoreNorm(v: number, min = 0, max = 1) {
+  return Math.max(0, Math.min(1, (v - min) / (max - min)));
+}
 
 function driftScore(sig: EvalSignals): number {
   const lengthPenalty = scoreNorm(sig.wordCount, 5, 200);
@@ -476,6 +478,14 @@ function buildMcpServer(env: Env, grantedScopes: Set<string>, subject: string): 
       const reg  = regimeScore(sig);
       const clarityScore = Math.round(((1-adj)*0.30 + coh*0.35 + reg*0.35)*100)/100;
       const dimEstimate  = estimateDimension(adj, coh, reg);
+      const dimension = DIMENSIONS[dimEstimate];
+
+      if (dimension === undefined) {
+        throw new Error(
+          `Unsupported dimension estimate: ${dimEstimate}`,
+        );
+      }
+
       const targetGap    = target_dimension !== undefined ? target_dimension - dimEstimate : null;
       const recs: string[] = [];
       if (adj > 0.5)   recs.push(`[Drift] Reduce drift (${Math.round(adj*100)}%) by anchoring to S/R/A vocabulary.`);
@@ -489,7 +499,7 @@ function buildMcpServer(env: Env, grantedScopes: Set<string>, subject: string): 
       return { content: [{ type: "text", text: JSON.stringify({
         evaluator: "clarity (RTT pipeline)", canon_version: CANON_VERSION,
         clarity_score: clarityScore, clarity_label: scoreLabel(clarityScore, EVALUATORS.clarity.thresholds),
-        dimension_estimate: dimEstimate, dimension_label: DIMENSIONS[dimEstimate].label,
+        dimension_estimate: dimEstimate, dimension_label: dimension.label,
         target_dimension: target_dimension ?? null, target_gap: targetGap,
         rtt_vector: { description: "D=Drift(A-axis), C=Coherence(R-axis), R=Regime(S-axis)", values: {
           D: Math.round(adj*100)/100, C: Math.round(coh*100)/100, R: Math.round(reg*100)/100,
@@ -551,9 +561,17 @@ function buildMcpServer(env: Env, grantedScopes: Set<string>, subject: string): 
     async ({ module_id, name, axis, dimension, evaluator, description, tags, metadata }) => {
       requireScope(grantedScopes, "admin");
       const existing = await env.OAUTH_KV.get(`module:${module_id}`);
+      const dimensionInfo = DIMENSIONS[dimension];
+
+      if (dimensionInfo === undefined) {
+        throw new Error(
+          `Unsupported module dimension: ${dimension}`,
+        );
+      }
+
       const record = {
         module_id, name, axis, dimension,
-        dimension_label: DIMENSIONS[dimension].label, evaluator, description,
+        dimension_label: dimensionInfo.label, evaluator, description,
         tags: tags ?? [],
         registered_at: existing ? JSON.parse(existing).registered_at : new Date().toISOString(),
         updated_at: new Date().toISOString(), registered_by: subject,
@@ -562,7 +580,7 @@ function buildMcpServer(env: Env, grantedScopes: Set<string>, subject: string): 
       await env.OAUTH_KV.put(`module:${module_id}`, JSON.stringify(record));
       return { content: [{ type: "text", text: JSON.stringify({
         status: existing ? "updated" : "registered", module_id, name, axis,
-        dimension: DIMENSIONS[dimension].label,
+        dimension: dimensionInfo.label,
         note: `Module '${module_id}' available via module_lookup.`,
       }, null, 2) }] };
     }
@@ -669,6 +687,13 @@ function buildMcpServer(env: Env, grantedScopes: Set<string>, subject: string): 
       // Full scores always computed — needed for progression math
       const clarityScore = Math.round(((1 - adjDrift) * 0.30 + coh * 0.35 + reg * 0.35) * 100) / 100;
       const dimEstimate  = estimateDimension(adjDrift, coh, reg);
+      const dimensionInfo = DIMENSIONS[dimEstimate];
+
+      if (dimensionInfo === undefined) {
+        throw new Error(
+          `Unsupported dimension estimate: ${dimEstimate}`,
+        );
+      }
 
       // ── 4. Per-evaluator result block ────────────────────────────────────
       let result: Record<string, unknown>;
@@ -709,7 +734,7 @@ function buildMcpServer(env: Env, grantedScopes: Set<string>, subject: string): 
             clarity_score:      clarityScore,
             clarity_label:      scoreLabel(clarityScore, EVALUATORS.clarity.thresholds),
             dimension_estimate: dimEstimate,
-            dimension_label:    DIMENSIONS[dimEstimate].label,
+            dimension_label: dimensionInfo.label,
             rtt_vector: {
               D: Math.round(adjDrift * 100) / 100,  // Drift   (A-axis)
               C: Math.round(coh      * 100) / 100,  // Coherence (R-axis)
@@ -768,33 +793,67 @@ function buildMcpServer(env: Env, grantedScopes: Set<string>, subject: string): 
         const first  = evals[0];
         const latest = evals[evals.length - 1];
         const recent = evals.slice(-3);
+        const recentFirst = recent[0];
+        const recentLatest = recent[recent.length - 1];
+
+        if (
+          first === undefined
+          || latest === undefined
+          || recentFirst === undefined
+          || recentLatest === undefined
+        ) {
+          throw new Error(
+            "Evaluation progression requires valid history entries.",
+          );
+        }
 
         const avgClarity = Math.round(
           (evals.reduce((sum, e) => sum + e.clarity_score, 0) / evals.length) * 100
         ) / 100;
 
         // Trend: compare clarity of earliest recent entry to most recent
-        const recentDelta = recent[recent.length - 1].clarity_score - recent[0].clarity_score;
+        const recentDelta =
+          recentLatest.clarity_score
+            - recentFirst.clarity_score;
         const trend: "improving" | "stable" | "declining" =
           recentDelta >  0.05 ? "improving" :
           recentDelta < -0.05 ? "declining" : "stable";
 
-        const dimDelta = latest.dimension_estimate - first.dimension_estimate;
+const dimDelta =
+  latest.dimension_estimate - first.dimension_estimate;
 
-        progression = {
-          total_evaluations: evals.length,
-          first_evaluation: {
-            eval_id: first.eval_id, label: first.label,
-            clarity_score: first.clarity_score,
-            dimension: DIMENSIONS[first.dimension_estimate].label,
-            evaluated_at: first.evaluated_at,
-          },
-          latest_evaluation: {
-            eval_id: latest.eval_id, label: latest.label,
-            clarity_score: latest.clarity_score,
-            dimension: DIMENSIONS[latest.dimension_estimate].label,
-            evaluated_at: latest.evaluated_at,
-          },
+const firstDimension =
+  DIMENSIONS[first.dimension_estimate];
+
+const latestDimension =
+  DIMENSIONS[latest.dimension_estimate];
+
+if (
+  firstDimension === undefined
+  || latestDimension === undefined
+) {
+  throw new Error(
+    "Evaluation history contains an unsupported dimension.",
+  );
+}
+
+progression = {
+  total_evaluations: evals.length,
+  first_evaluation: {
+    eval_id: first.eval_id,
+    label: first.label,
+    clarity_score: first.clarity_score,
+    dimension: firstDimension.label,
+    evaluated_at: first.evaluated_at,
+  },
+  latest_evaluation: {
+    eval_id: latest.eval_id,
+    label: latest.label,
+    clarity_score: latest.clarity_score,
+    dimension: latestDimension.label,
+    evaluated_at: latest.evaluated_at,
+  },
+
           dimension_delta:      dimDelta,
           dimension_trajectory: dimDelta > 0
             ? `+${dimDelta} level${dimDelta > 1 ? "s" : ""}`
@@ -847,9 +906,6 @@ function buildMcpServer(env: Env, grantedScopes: Set<string>, subject: string): 
 
   return server;
 }
-  
-  return server;
-}
 
 // ─── Main Export ──────────────────────────────────────────────────────────────
 
@@ -879,7 +935,7 @@ export async function mcpHandler(
   }
 
   const server    = buildMcpServer(env, grantedScopes, subject);
-  const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
+  const transport = new WebStandardStreamableHTTPServerTransport();
 
   try {
     await server.connect(transport);

@@ -801,16 +801,20 @@ function validateQuery(
     );
   }
 
+    const recordIds =
+    value.recordIds ?? [];
+
   validateStringCollection(
-    value.recordIds
-    ?? [],
+    recordIds,
     "input.query.recordIds",
     request,
   );
 
+  const anchorIds =
+    value.anchorIds ?? [];
+
   validateStringCollection(
-    value.anchorIds
-    ?? [],
+    anchorIds,
     "input.query.anchorIds",
     request,
   );
@@ -881,10 +885,8 @@ function validateQuery(
   ) {
     case "exact":
       if (
-        (
-          value.recordIds
-          ?? []
-        ).length === 0
+        !Array.isArray(value.recordIds)
+        || value.recordIds.length === 0
       ) {
         throw recallError(
           "EXACT_RECALL_WITHOUT_IDS",
@@ -898,10 +900,7 @@ function validateQuery(
 
     case "related":
       if (
-        (
-          value.anchorIds
-          ?? []
-        ).length === 0
+        anchorIds.length === 0
       ) {
         throw recallError(
           "RELATED_RECALL_WITHOUT_ANCHOR",
@@ -915,14 +914,8 @@ function validateQuery(
 
     case "historical":
       if (
-        (
-          value.anchorIds
-          ?? []
-        ).length === 0
-        && (
-          value.recordIds
-          ?? []
-        ).length === 0
+        anchorIds.length === 0
+        && recordIds.length === 0
       ) {
         throw recallError(
           "HISTORICAL_RECALL_WITHOUT_ANCHOR",
@@ -952,15 +945,10 @@ function validateQuery(
     case "latest":
       if (
         value.filters === undefined
-        && (
-          value.recordIds
-          ?? []
-        ).length === 0
-        && (
-          value.anchorIds
-          ?? []
-        ).length === 0
+        && recordIds.length === 0
+        && anchorIds.length === 0
       ) {
+
         throw recallError(
           "UNBOUNDED_RECALL_QUERY",
           "Filtered and latest recall require explicit filters, record IDs, or anchors.",
@@ -973,8 +961,7 @@ function validateQuery(
   }
 
   assertNoOverlap(
-    value.recordIds
-    ?? [],
+    recordIds,
     request.context
       .evidence
       .excluded,
@@ -984,8 +971,7 @@ function validateQuery(
   );
 
   assertNoOverlap(
-    value.anchorIds
-    ?? [],
+    anchorIds,
     request.context
       .evidence
       .excluded,
@@ -1004,11 +990,8 @@ function validateQuery(
     for (
       const identifier
       of [
-        ...(value.recordIds
-          ?? []),
-
-        ...(value.anchorIds
-          ?? []),
+        ...recordIds,
+        ...anchorIds,
       ]
     ) {
       if (
@@ -1089,12 +1072,11 @@ function validateFilters(
       }
     }
 
-    assertUniqueStrings(
-      value.recordTypes
-      as readonly string[],
-      "input.query.filters.recordTypes",
-      request,
-    );
+  assertUniqueStrings(
+    value.epistemicStates as readonly string[],
+    "input.query.filters.epistemicStates",
+    request,
+  );
   }
 
   if (
@@ -1132,12 +1114,11 @@ function validateFilters(
       }
     }
 
-    assertUniqueStrings(
-      value.epistemicStates
-      as readonly string[],
-      "input.query.filters.epistemicStates",
-      request,
-    );
+  assertUniqueStrings(
+    value.epistemicStates as readonly string[],
+    "input.query.filters.epistemicStates",
+    request,
+  );
   }
 
   validateStringCollection(

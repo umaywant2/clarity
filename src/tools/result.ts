@@ -534,6 +534,9 @@ export function createExecutedToolRequestResult(
   executionResult:
     ToolResult,
 
+  confirmation:
+    ToolConfirmationRecord,
+
   attribution:
     ReasoningAttribution,
 
@@ -587,10 +590,7 @@ export function createExecutedToolRequestResult(
 
       resolvedTool,
 
-      confirmation: {
-        status:
-          "not-required",
-      },
+      confirmation,
 
       executionResult,
 
@@ -990,9 +990,18 @@ export function assertToolRequestResult(
     );
   }
 
-  validateResultConsistency(
-    value,
-  );
+    validateResultConsistency({
+    status: value.status,
+    confirmation: value.confirmation,
+
+    ...(value.resolvedTool !== undefined
+      ? { resolvedTool: value.resolvedTool }
+      : {}),
+
+    ...(value.executionResult !== undefined
+      ? { executionResult: value.executionResult }
+      : {}),
+  });
 }
 
 
@@ -1224,9 +1233,22 @@ function validateCreateInput(
     );
   }
 
-  validateInputConsistency(
-    value,
-  );
+    validateInputConsistency({
+    status: value.status,
+    stage: value.stage,
+
+    ...(value.resolvedTool !== undefined
+      ? { resolvedTool: value.resolvedTool }
+      : {}),
+
+    ...(value.confirmation !== undefined
+      ? { confirmation: value.confirmation }
+      : {}),
+
+    ...(value.executionResult !== undefined
+      ? { executionResult: value.executionResult }
+      : {}),
+  });
 }
 
 
@@ -1234,8 +1256,14 @@ function validateCreateInput(
  * Cross-field input consistency.
  */
 function validateInputConsistency(
-  value:
+  value: Pick<
     CreateToolRequestResultInput,
+    | "status"
+    | "stage"
+    | "resolvedTool"
+    | "confirmation"
+    | "executionResult"
+  >,
 ): void {
   const confirmation =
     value.confirmation?.status
@@ -1311,8 +1339,13 @@ function validateInputConsistency(
  * Cross-field result consistency.
  */
 function validateResultConsistency(
-  value:
+  value: Pick<
     ToolRequestResult,
+    | "status"
+    | "resolvedTool"
+    | "confirmation"
+    | "executionResult"
+  >,
 ): void {
   if (
     value.status === "success"
@@ -1740,7 +1773,7 @@ function createRuntime(
     createId:
       input?.createId
       ?? (
-        prefix =>
+        (prefix: string) =>
           `${prefix}_${crypto.randomUUID()}`
       ),
   });

@@ -1380,23 +1380,23 @@ function createVerificationResult(
       readonly status:
         AuthTokenVerificationStatus;
 
-      readonly claims?:
-        AuthTokenClaims;
+readonly claims?:
+  AuthTokenClaims | undefined;
 
-      readonly diagnostics?:
-        readonly AuthTokenDiagnostic[];
+readonly diagnostics?:
+  readonly AuthTokenDiagnostic[] | undefined;
 
-      readonly evidenceIds?:
-        readonly string[];
+readonly evidenceIds?:
+  readonly string[] | undefined;
 
-      readonly assumptionIds?:
-        readonly string[];
+readonly assumptionIds?:
+  readonly string[] | undefined;
 
-      readonly unknowns?:
-        readonly string[];
+readonly unknowns?:
+  readonly string[] | undefined;
 
-      readonly conflicts?:
-        readonly string[];
+readonly conflicts?:
+  readonly string[] | undefined;
 
       readonly attribution:
         ReasoningAttribution;

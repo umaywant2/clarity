@@ -52,7 +52,6 @@ import {
   objectiveSchema,
   regimeSchema,
   shortIdentifierSchema,
-  structuralNameSchema,
   timestampSchema,
 } from "./common.schema";
 

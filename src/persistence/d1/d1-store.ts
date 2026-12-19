@@ -1687,9 +1687,9 @@ function validateDatabase(
 }
 
 
-function assertD1Success(
+function assertD1Success<Row>(
   result:
-    D1Result,
+    D1Result<Row>,
 
   message:
     string,
@@ -1875,14 +1875,14 @@ function createRuntime(
     createId:
       input?.createId
       ?? (
-        prefix =>
+        (prefix: string) =>
           `${prefix}_${crypto.randomUUID()}`
       ),
 
     createVersion:
       input?.createVersion
       ?? (
-        prior =>
+        (prior: string | undefined) =>
           prior !== undefined
           && /^\d+$/.test(
             prior,

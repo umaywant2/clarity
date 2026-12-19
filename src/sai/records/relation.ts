@@ -690,9 +690,9 @@ export function assertRelationRecord(
       value.epistemicStatus as
         RelationEpistemicStatus,
 
-    confidence:
-      value.confidence as
-        number | undefined,
+    ...(typeof value.confidence === "number"
+      ? { confidence: value.confidence }
+      : {}),
 
     evidence:
       value.evidence as
@@ -993,8 +993,9 @@ function validateRelationInput(
     epistemicStatus:
       input.epistemicStatus,
 
-    confidence:
-      input.confidence,
+    ...(input.confidence !== undefined
+      ? { confidence: input.confidence }
+      : {}),
 
     evidence,
 

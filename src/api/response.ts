@@ -246,11 +246,13 @@ export function ok<T>(
       data,
       correlationId,
     ),
-    {
-      status: 200,
-      correlationId,
-      headers,
-    },
+{
+  status: 200,
+  correlationId,
+  ...(headers !== undefined
+    ? { headers }
+    : {}),
+},
   );
 }
 
@@ -359,13 +361,16 @@ export function applicationErrorResponse(
 
   return jsonResponse(
     body,
-    {
-      status:
-        error.status,
+{
+  status:
+    error.status,
 
-      correlationId,
-      headers,
-    },
+  correlationId,
+
+  ...(headers !== undefined
+    ? { headers }
+    : {}),
+},
   );
 }
 

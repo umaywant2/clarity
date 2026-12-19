@@ -638,8 +638,9 @@ export function createToolRegistry(
             registrationOrder:
               nextRegistrationOrder,
 
-            disabledReason:
-              input.disabledReason,
+            ...(input.disabledReason !== undefined
+              ? { disabledReason: input.disabledReason }
+              : {}),
           });
 
         nextRegistrationOrder +=
@@ -739,9 +740,9 @@ export function createToolRegistry(
               current.registration
                 .registrationOrder,
 
-            disabledReason:
-              current.registration
-                .disabledReason,
+            ...(current.registration.disabledReason !== undefined
+              ? { disabledReason: current.registration.disabledReason }
+              : {}),
           });
 
         registrationsById.set(
@@ -823,10 +824,9 @@ export function createToolRegistry(
               current.registration
                 .registrationOrder,
 
-            disabledReason:
-              input.status === "disabled"
-                ? input.reason
-                : undefined,
+              ...(input.status === "disabled" && input.reason !== undefined
+                ? { disabledReason: input.reason }
+                : {}),
           });
 
         registrationsById.set(
@@ -2289,7 +2289,7 @@ function createRuntime(
     createId:
       input?.createId
       ?? (
-        prefix =>
+        (prefix: string) =>
           `${prefix}_${crypto.randomUUID()}`
       ),
   });

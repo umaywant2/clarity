@@ -927,9 +927,9 @@ export function assertStateRecord(
     effectiveAt:
       value.effectiveAt as string,
 
-    expiresAt:
-      value.expiresAt as
-        string | undefined,
+    ...(typeof value.expiresAt === "string"
+      ? { expiresAt: value.expiresAt }
+      : {}),
 
     stabilizedAt:
       value.stabilizedAt as string,
@@ -1266,8 +1266,9 @@ function validateStateInput(
     effectiveAt:
       input.effectiveAt,
 
-    expiresAt:
-      input.expiresAt,
+    ...(input.expiresAt !== undefined
+      ? { expiresAt: input.expiresAt }
+      : {}),
 
     stabilizedAt:
       input.stabilizedAt,

@@ -34,7 +34,6 @@ import type {
 
 import {
   validateEnvironment,
-  type Environment,
   type ValidatedEnvironment,
 } from "../../app/environment";
 
@@ -211,11 +210,10 @@ async function handleHealth(
    * Bootstrap capabilities answer which application capabilities were
    * actually installed.
    */
-  const environment =
-    validateEnvironment(
-      request.env
-        as Environment,
-    );
+const environment =
+  validateEnvironment(
+    request.env,
+  );
 
   const report =
     createHealthReport(

@@ -48,13 +48,16 @@ import type {
 
 import type {
   SaiOperatorName,
-  SaiRecordType,
 } from "../vocabulary";
 
 import {
   isSaiOperatorName,
   isSaiRecordType,
 } from "../vocabulary";
+
+import type {
+  SaiKernelAdmission,
+} from "../kernel";
 
 
 /**
@@ -101,6 +104,9 @@ export interface CreateOperatorRequestInput<
 
   readonly context:
     SaiOperatorContext;
+
+  readonly admission:
+    SaiKernelAdmission;
 
   readonly input:
     TInput;
@@ -153,6 +159,9 @@ export function createOperatorRequest<
       context:
         input.context,
 
+      admission:
+        input.admission,
+
       input:
         deepFreeze(
           input.input,
@@ -171,10 +180,7 @@ export function createOperatorRequest<
 
                 type:
                   reference.type,
-
-                epistemicStatus:
-                  reference.epistemicStatus,
-              }),
+              })
           ),
         ),
 

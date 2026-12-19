@@ -1040,8 +1040,9 @@ export function createStateRepository(
             operation:
               "create",
             stateId,
-            currentVersion:
-              result.currentVersion,
+            ...(result.currentVersion !== undefined
+              ? { currentVersion: result.currentVersion }
+              : {}),
             message:
               "State creation encountered a repository conflict.",
             attribution,
@@ -1189,8 +1190,9 @@ export function createStateRepository(
               "replace",
             stateId:
               input.id,
-            currentVersion:
-              result.currentVersion,
+            ...(result.currentVersion !== undefined
+              ? { currentVersion: result.currentVersion }
+              : {}),
             message:
               "State changed before replacement completed.",
             attribution,
@@ -1322,8 +1324,9 @@ export function createStateRepository(
             operation:
               "delete",
             stateId,
-            currentVersion:
-              result.currentVersion,
+            ...(result.currentVersion !== undefined
+              ? { currentVersion: result.currentVersion }
+              : {}),
             message:
               "State deletion encountered an optimistic-concurrency conflict.",
             attribution,
@@ -3801,14 +3804,14 @@ function createRuntime(
     createId:
       input?.createId
       ?? (
-        prefix =>
+        (prefix: string) =>
           `${prefix}_${crypto.randomUUID()}`
       ),
 
     createVersion:
       input?.createVersion
       ?? (
-        prior =>
+        (prior: string | undefined) =>
           prior !== undefined
           && /^\d+$/.test(
             prior,

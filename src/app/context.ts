@@ -608,23 +608,33 @@ export function createChildContext(
         ?? parent.evidence.closed,
     },
 
-    authority: {
-      subject:
-        input.authority?.subject
-        ?? parent.authority.subject,
+authority: {
+  subject:
+    input.authority?.subject
+    ?? parent.authority.subject,
 
-      scopes:
-        input.authority?.scopes
-        ?? parent.authority.scopes,
+  scopes:
+    input.authority?.scopes
+    ?? parent.authority.scopes,
 
-      delegationId:
-        input.authority?.delegationId
-        ?? parent.authority.delegationId,
+  ...((input.authority?.delegationId
+    ?? parent.authority.delegationId) !== undefined
+    ? {
+        delegationId:
+          input.authority?.delegationId
+          ?? parent.authority.delegationId,
+      }
+    : {}),
 
-      reviewId:
-        input.authority?.reviewId
-        ?? parent.authority.reviewId,
-    },
+  ...((input.authority?.reviewId
+    ?? parent.authority.reviewId) !== undefined
+    ? {
+        reviewId:
+          input.authority?.reviewId
+          ?? parent.authority.reviewId,
+      }
+    : {}),
+},
 
     consequence: {
       declared:
@@ -652,8 +662,12 @@ export function createChildContext(
       input.labels
       ?? parent.labels,
 
-    sourceTime:
-      input.sourceTime,
+...(input.sourceTime !== undefined
+  ? {
+      sourceTime:
+        input.sourceTime,
+    }
+  : {}),
   });
 }
 

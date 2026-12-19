@@ -42,9 +42,8 @@
  * structurally compatible with this contract.
  */
 export type ApplicationEnvironment = Readonly<
-  Record<string, unknown>
+  import("./environment").Environment
 >;
-
 
 /**
  * Runtime services made available to application handlers.

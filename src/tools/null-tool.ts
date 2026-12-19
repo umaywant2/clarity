@@ -79,6 +79,8 @@ export const NULL_TOOL_RESULT_TYPE =
  * interpretation of that input is performed.
  */
 export interface NullToolOutput {
+  readonly [key: string]: ToolValue;
+
   readonly type:
     typeof NULL_TOOL_RESULT_TYPE;
 

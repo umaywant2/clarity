@@ -1075,21 +1075,18 @@ export function activateIAMIdentity(
     );
   }
 
+  const copied = copyIdentityInput(identity);
+
+  const {
+    suspendedAt: _suspendedAt,
+    suspensionReason: _suspensionReason,
+    ...rest
+  } = copied;
+
   return createIAMIdentity({
-    ...copyIdentityInput(
-      identity,
-    ),
-
-    status:
-      "active",
-
+    ...rest,
+    status: "active",
     effectiveAt,
-
-    suspendedAt:
-      undefined,
-
-    suspensionReason:
-      undefined,
   });
 }
 
@@ -1198,24 +1195,19 @@ export function revokeIAMIdentity(
     );
   }
 
+  const copied = copyIdentityInput(identity);
+
+  const {
+    suspendedAt: _suspendedAt,
+    suspensionReason: _suspensionReason,
+    ...rest
+  } = copied;
+
   return createIAMIdentity({
-    ...copyIdentityInput(
-      identity,
-    ),
-
-    status:
-      "revoked",
-
+    ...rest,
+    status: "revoked",
     revokedAt,
-
-    revocationReason:
-      reason,
-
-    suspendedAt:
-      undefined,
-
-    suspensionReason:
-      undefined,
+    revocationReason: reason,
   });
 }
 

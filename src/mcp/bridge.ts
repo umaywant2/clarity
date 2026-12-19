@@ -57,10 +57,6 @@ import type {
   ToolValue,
 } from "../tools/tool";
 
-import {
-  isToolValue,
-} from "../tools/tool";
-
 import type {
   McpJsonRpcRequest,
   McpJsonRpcResponse,
@@ -819,8 +815,7 @@ export function createMcpBridge(
       }
 
       return jsonResponse(
-        protocolResponse
-          as unknown as ToolValue,
+        protocolResponse as unknown as ToolValue,
         200,
         responseHeaders,
       );
@@ -1006,8 +1001,8 @@ async function readJsonBody(
       new TextDecoder(
         "utf-8",
         {
-          fatal:
-            true,
+          fatal: true,
+          ignoreBOM: false,
         },
       ).decode(
         bytes,
@@ -1829,12 +1824,12 @@ function createRuntime(
         new Date()
           .toISOString()),
 
-    createId:
-      input?.createId
-      ?? (
-        prefix =>
-          `${prefix}_${crypto.randomUUID()}`
-      ),
+createId:
+  input?.createId
+  ?? (
+    (prefix: string) =>
+      `${prefix}_${crypto.randomUUID()}`
+  ),
   });
 }
 

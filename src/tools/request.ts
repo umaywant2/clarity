@@ -1628,10 +1628,10 @@ function createRuntime(
 
     createId:
       input?.createId
-      ?? (
-        prefix =>
-          `${prefix}_${crypto.randomUUID()}`
-      ),
+        ?? (
+          (prefix: string) =>
+            `${prefix}_${crypto.randomUUID()}`
+        ),
   });
 }
 

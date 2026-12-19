@@ -443,10 +443,15 @@ export function mapToolRequestResultToMcp(
       result,
     );
 
-  const text =
-    serializePortableValue(
-      mapped,
-    );
+validatePortableObject(
+  mapped,
+  "mcp.mappedToolResult",
+);
+
+const text =
+  serializePortableValue(
+    mapped,
+  );
 
   const content:
     readonly McpTextContent[] =

@@ -583,11 +583,16 @@ function generateSchemaModule(
       definitions,
     )
   ) {
+const definitionName = definitionNames[key];
+
+if (definitionName === undefined) {
+  throw new Error(
+    `Missing generated type name for definition "${key}".`,
+  );
+}
     sections.push(
       generateNamedDeclaration(
-        definitionNames[
-          key
-        ],
+        definitionName,
         definition,
         context,
       ),
@@ -708,10 +713,16 @@ function generateInterface(
       properties,
     )
   ) {
-    const propertySchema =
-      properties[
-        propertyName
-      ];
+const propertySchema =
+  properties[
+    propertyName
+  ];
+
+if (propertySchema === undefined) {
+  throw new Error(
+    `Missing schema for property "${propertyName}".`,
+  );
+}
 
     const description =
       generateDocumentation(
@@ -780,13 +791,12 @@ function generateInterface(
         4,
       )};`,
     );
-  } else if (
-    properties
-    && Object.keys(
-      properties,
-    ).length === 0
-    && additional !== false
-  ) {
+} else if (
+  properties
+  && Object.keys(
+    properties,
+  ).length === 0
+) {
     lines.push(
       "  readonly [key: string]: unknown;",
     );
@@ -1072,6 +1082,12 @@ function generateInlineObject(
       properties[
         propertyName
       ];
+
+if (propertySchema === undefined) {
+  throw new Error(
+    `Missing schema for property "${propertyName}".`,
+  );
+}
 
     const optional =
       required.has(
@@ -1544,11 +1560,19 @@ function joinUnion(
     return "never";
   }
 
-  if (
-    unique.length === 1
-  ) {
-    return unique[0];
+if (
+  unique.length === 1
+) {
+  const onlyType = unique[0];
+
+  if (onlyType === undefined) {
+    throw new Error(
+      "Expected one type, but none was available.",
+    );
   }
+
+  return onlyType;
+}
 
   return unique
     .map(

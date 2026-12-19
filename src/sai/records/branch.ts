@@ -1397,11 +1397,10 @@ function validateLineage(
     ...(value.mergedIntoBranchId
       !== undefined
       ? [
-          value.mergedIntoBranchId
-          as string,
+          value.mergedIntoBranchId as string,
         ]
       : []),
-  ];
+    ];
 
   if (
     prohibitedSelfReferences

@@ -1112,10 +1112,13 @@ export function getAuthClaim(
       return undefined;
     }
 
-    current =
-      current[
-        segment
-      ];
+const nextValue = current[segment];
+
+if (nextValue === undefined) {
+  return undefined;
+}
+
+current = nextValue;
   }
 
   return clonePortableValue(
@@ -1779,6 +1782,13 @@ function portableValuesEqual(
       )
     );
   }
+
+if (
+  !isOrdinaryRecord(left)
+  || !isOrdinaryRecord(right)
+) {
+  return false;
+}
 
   const leftKeys =
     Object.keys(
@@ -2714,7 +2724,7 @@ function isOrdinaryRecord(
     unknown,
 ): value is Record<
   string,
-  any
+  unknown
 > {
   if (
     value === null

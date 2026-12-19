@@ -66,6 +66,10 @@ import {
   type PartialRegimeContext,
 } from "../../app/context";
 
+import {
+  isRelationEpistemicStatus,
+} from "../../sai/records/relation";
+
 import type {
   Authenticator,
   AuthenticationResult,
@@ -1225,7 +1229,7 @@ function createEndpoint(
       string;
 
     readonly type?:
-      string;
+      string | undefined;
   },
 ): RelationEndpoint {
   return Object.freeze({
@@ -1338,15 +1342,16 @@ function validateRelateResult(
     );
   }
 
-  if (
-    result.relation.epistemicStatus
-    === "observed"
-  ) {
-    throw new RelateRouteConfigurationError(
-      "INVALID_RELATION_EPISTEMIC_STATUS",
-      "RELATE cannot return a relationship as direct observation.",
-    );
-  }
+if (
+  !isRelationEpistemicStatus(
+    result.relation.epistemicStatus,
+  )
+) {
+  throw new RelateRouteConfigurationError(
+    "INVALID_RELATION_EPISTEMIC_STATUS",
+    "RELATE returned an unsupported relation epistemic status.",
+  );
+}
 
   if (
     result.relation.confidence

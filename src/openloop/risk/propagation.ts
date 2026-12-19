@@ -2156,7 +2156,7 @@ function validateRule(
       !isRiskLevel(
         rule.minimumRiskLevel,
       )
-      || rule.minimumRiskLevel
+      || (rule.minimumRiskLevel as string)
       === "unknown"
     )
   ) {
@@ -2186,7 +2186,7 @@ function validateRule(
       !isRiskLevel(
         rule.targetRiskLevel,
       )
-      || rule.targetRiskLevel
+      || (rule.targetRiskLevel as string)
       === "unknown"
     )
   ) {

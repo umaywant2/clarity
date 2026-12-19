@@ -1857,7 +1857,7 @@ function validateGenerationRequest(
   );
 
   if (
-    requestt.toolChoice.mode
+    request.toolChoice.mode
     !== "none"
     && request.tools.length === 0
   ) {
@@ -1868,18 +1868,22 @@ function validateGenerationRequest(
   }
 
   if (
-    request.toolChoice.mode
-    === "specific"
-    && !request.tools.some(
-      tool =>
-        tool.name
-        === request.toolChoice.name,
-    )
+    request.toolChoice.mode === "specific"
   ) {
-    throw adapterError(
-      "LLM_SPECIFIC_TOOL_NOT_DECLARED",
-      "Specific tool choice references an undeclared tool.",
-    );
+    const specificToolName =
+      request.toolChoice.name;
+
+    if (
+      !request.tools.some(
+        tool =>
+          tool.name === specificToolName,
+      )
+    ) {
+      throw adapterError(
+        "LLM_SPECIFIC_TOOL_NOT_DECLARED",
+        "Specific tool choice references an undeclared tool.",
+      );
+    }
   }
 
   if (
@@ -1937,10 +1941,10 @@ function validateMessages(
         message,
       )
     ) {
-      throw adapterError
-        "INVALID_LLM_MESSAGE",
-        "LLM message must be an ordinary object.",
-      );
+    throw adapterError(
+      "INVALID_LLM_MESSAGE",
+      "LLM message must be an ordinary object.",
+    );
     }
 
     validateRequiredString(

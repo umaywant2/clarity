@@ -73,7 +73,7 @@ function createReasonerRuntime():
         "2026-01-01T00:00:00.000Z",
 
     createId:
-      prefix => {
+      (prefix: string) => {
         idSequence +=
           1;
 
@@ -101,7 +101,7 @@ function createUncertaintyRuntime():
         "2026-01-01T00:01:00.000Z",
 
     createId:
-      prefix => {
+      (prefix: string) => {
         idSequence +=
           1;
 
@@ -432,15 +432,23 @@ describe(
           }),
         ]);
 
+        const firstGoal = reasoning.goals[0];
+
+        if (firstGoal === undefined) {
+          throw new Error(
+            "Expected the first reasoning goal to exist.",
+          );
+        }
+
         expect(
-          reasoning.goals[0].state,
+          firstGoal.state,
         ).not.toBe(
           "unsupported",
         );
 
         expect(
           Object.prototype.hasOwnProperty.call(
-            reasoning.goals[0],
+            firstGoal,
             "truth",
           ),
         ).toBe(
@@ -1196,9 +1204,17 @@ describe(
           first.results,
         );
 
+        const secondFirstResult = second.results[0];
+
+        if (secondFirstResult === undefined) {
+          throw new Error(
+            "Expected the first uncertainty result to exist.",
+          );
+        }
+
         expect(
           getExplicitProbability(
-            second.results[0],
+            secondFirstResult,
           ),
         ).toBeUndefined();
 
@@ -1280,9 +1296,17 @@ describe(
           true,
         );
 
+        const firstAnalysisResult = analysis.results[0];
+
+        if (firstAnalysisResult === undefined) {
+          throw new Error(
+            "Expected the first uncertainty analysis result to exist.",
+          );
+        }
+
         expect(
           Object.isFrozen(
-            analysis.results[0],
+            firstAnalysisResult,
           ),
         ).toBe(
           true,
@@ -1290,8 +1314,7 @@ describe(
 
         expect(
           Object.isFrozen(
-            analysis.results[0]
-              .unknowns,
+            firstAnalysisResult.unknowns,
           ),
         ).toBe(
           true,
@@ -1315,7 +1338,7 @@ describe(
 
         expect(
           Reflect.set(
-            analysis.results[0],
+            firstAnalysisResult,
             "outcome",
             "assessed",
           ),
@@ -1325,8 +1348,7 @@ describe(
 
         expect(
           Reflect.set(
-            analysis.results[0]
-              .unknowns,
+            firstAnalysisResult.unknowns,
             0,
             "silently resolved",
           ),
@@ -1335,15 +1357,13 @@ describe(
         );
 
         expect(
-          analysis.results[0]
-            .outcome,
+          firstAnalysisResult.outcome,
         ).toBe(
           "unresolved",
         );
 
         expect(
-          analysis.results[0]
-            .unknowns,
+          firstAnalysisResult.unknowns,
         ).toContain(
           "The uncertainty remains unresolved.",
         );

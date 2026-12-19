@@ -76,7 +76,7 @@ function createTestRuntime():
       },
 
     createId:
-      prefix => {
+      (prefix: string) => {
         idSequence +=
           1;
 
@@ -517,6 +517,14 @@ describe(
           true,
         );
 
+        const firstSource = lineage.sources[0];
+
+        if (firstSource === undefined) {
+          throw new Error(
+            "Expected the first lineage source to exist.",
+          );
+        }
+
         expect(
           Object.isFrozen(
             lineage.sources[0],
@@ -527,7 +535,7 @@ describe(
 
         expect(
           Object.isFrozen(
-            lineage.sources[0].entity,
+            firstSource.entity,
           ),
         ).toBe(
           true,
@@ -535,7 +543,7 @@ describe(
 
         expect(
           Object.isFrozen(
-            lineage.sources[0].evidenceIds,
+            firstSource.evidenceIds,
           ),
         ).toBe(
           true,
@@ -720,6 +728,12 @@ describe(
         const source =
           input.sources[0];
 
+        if (source === undefined) {
+          throw new Error(
+            "Expected the mutable lineage source to exist.",
+          );
+        }
+
         const configuration =
           input.transformation
             .configuration as {
@@ -767,9 +781,16 @@ describe(
           "report",
         ]);
 
+        const storedSource = lineage.sources[0];
+
+        if (storedSource === undefined) {
+          throw new Error(
+            "Expected the stored lineage source to exist.",
+          );
+        }
+
         expect(
-          lineage.sources[0]
-            .evidenceIds,
+          storedSource.evidenceIds,
         ).toEqual([
           "evidence:source-report",
         ]);
@@ -956,9 +977,8 @@ describe(
           replaced.version,
         ).toBeDefined();
 
-        const replacement =
-          replaced.lineage
-            as LineageRecord;
+	const replacement =
+	  replaced.lineage as LineageRecord;
 
         expect(
           replacement,
@@ -1106,9 +1126,8 @@ describe(
           created.lineage,
         ).toBeDefined();
 
-        const original =
-          created.lineage
-            as LineageRecord;
+	const original =
+	  created.lineage as LineageRecord;
 
         const staleReplacement =
           await repository.replace(

@@ -1395,9 +1395,8 @@ function evaluateCriterion(
       criterionId:
         criterion.id,
 
-      status:
-        "indeterminate"
-        as const,
+  status:
+    "indeterminate" as const,
 
       evidenceIds:
         criterion.evidenceIds,

@@ -704,11 +704,11 @@ function compareCriterion(
       readonly criterionId:
         EvaluationCriterionId;
 
-      readonly candidate?:
-        EvaluationCriterionResult;
+readonly candidate?:
+  EvaluationCriterionResult | undefined;
 
-      readonly baseline?:
-        EvaluationCriterionResult;
+readonly baseline?:
+  EvaluationCriterionResult | undefined;
 
       readonly policy:
         BaselineComparisonPolicy;
@@ -2136,12 +2136,12 @@ function createRuntime(
         new Date()
           .toISOString()),
 
-    createId:
-      input?.createId
-      ?? (
-        prefix =>
-          `${prefix}_${crypto.randomUUID()}`
-      ),
+createId:
+  input?.createId
+  ?? (
+    (prefix: string) =>
+      `${prefix}_${crypto.randomUUID()}`
+  ),
   });
 }
 

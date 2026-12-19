@@ -1573,14 +1573,14 @@ export function createInMemoryObservationRepositoryAdapter():
           record.observation.id,
         )
       ) {
-        return {
-          status:
-            "conflict",
+        const currentVersion =
+          records.get(record.observation.id)?.version;
 
-          currentVersion:
-            records.get(
-              record.observation.id,
-            )?.version,
+        return {
+          status: "conflict",
+          ...(currentVersion !== undefined
+            ? { currentVersion }
+            : {}),
         };
       }
 
@@ -2426,17 +2426,26 @@ function validateReplaceInput(
     value,
   );
 
-  validateRequiredString(
-    value.id,
-    "replaceObservationInput.id",
-  );
-
-  validateRequiredString(
-    value.expectedVersion,
-    "replaceObservationInput.expectedVersion",
+if (
+  !("id" in value)
+  || !("expectedVersion" in value)
+) {
+  throw observationError(
+    "INVALID_OBSERVATION_INPUT",
+    "Replacement requires an id and expectedVersion.",
   );
 }
 
+validateRequiredString(
+  value.id,
+  "replaceObservationInput.id",
+);
+
+validateRequiredString(
+  value.expectedVersion,
+  "replaceObservationInput.expectedVersion",
+);
+}
 
 /**
  * Validate query.
@@ -2733,8 +2742,7 @@ function validateSource(
       );
     }
   }
-
-
+}
 
 /**
  * Validate adapter results.
@@ -3869,14 +3877,14 @@ function createRuntime(
     createId:
       input?.createId
       ?? (
-        prefix =>
+        (prefix: string) =>
           `${prefix}_${crypto.randomUUID()}`
       ),
 
     createVersion:
       input?.createVersion
       ?? (
-        prior =>
+        (prior: string | undefined) =>
           prior !== undefined
           && /^\d+$/.test(
             prior,

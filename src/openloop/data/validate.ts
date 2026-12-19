@@ -988,24 +988,20 @@ export function createDataValidation<
           outcome:
             "valid",
 
-          dataId:
-            input.dataId
-            as string,
+    dataId:
+      input.dataId as string,
 
-          data:
-            input.data
-            as TValidated,
-        }
+    data:
+      input.data as TValidated,        }
       : {
           ...common,
 
           outcome:
             input.outcome,
 
-          reason:
-            input.reason
-            as string,
-        };
+    reason:
+      input.reason as string,
+  };
 
   assertDataValidation<
     TValidated

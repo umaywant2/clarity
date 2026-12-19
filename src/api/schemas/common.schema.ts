@@ -762,10 +762,9 @@ export function consequenceWithDefaults(
       boolean;
   },
 ) {
-  const surfaces =
-    Object.freeze([
-      ...defaults.surfaces,
-    ]);
+const surfaces = [
+  ...defaults.surfaces,
+];
 
   return z
     .object({

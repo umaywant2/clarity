@@ -619,17 +619,18 @@ async function checkMigrationSequence(
 
   const ordered =
     allPresent
-    && positions.every(
-      (
-        position,
-        index,
-      ) =>
-        index === 0
-        || position
-          > positions[
-            index - 1
-          ],
-    );
+&& positions.every(
+  (position, index) => {
+    if (index === 0) {
+      return true;
+    }
+
+    const previous = positions[index - 1];
+
+    return previous !== undefined
+      && position > previous;
+  },
+);
 
   record(
     checks,

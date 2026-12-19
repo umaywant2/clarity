@@ -2561,19 +2561,33 @@ function canonicalizeValue(
     );
   }
 
+const record: {
+  readonly [key: string]: ReasoningValue;
+} = value as {
+  readonly [key: string]: ReasoningValue;
+};
+
   return Object.fromEntries(
     Object.keys(
       value,
     )
       .sort()
       .map(
-        key => [
-          key,
-          canonicalizeValue(
-            value[key],
-          ),
-        ],
-      ),
+        key => {
+          const entry = record[key];
+
+          if (entry === undefined) {
+            throw new TypeError(
+              `Missing reasoning value for key: ${key}`,
+            );
+          }
+
+    return [
+      key,
+      canonicalizeValue(entry),
+    ];
+  },
+),
   );
 }
 

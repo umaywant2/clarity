@@ -1411,6 +1411,9 @@ export function getReasoningDerivation(
   ) {
     const step =
       result.steps[index];
+    if (step === undefined) {
+      continue;
+    }
 
     if (
       required.has(
@@ -2305,10 +2308,7 @@ function validateRules(
     );
 
     conclusionIds.push(
-      (
-        rule.conclusion
-        as ReasoningRuleConclusion
-      ).id,
+      (rule.conclusion as ReasoningRuleConclusion).id,
     );
   }
 

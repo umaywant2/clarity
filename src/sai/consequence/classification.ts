@@ -980,9 +980,16 @@ export function raiseConsequenceLevel(
       - 1,
     );
 
-  return SAI_CONSEQUENCE_LEVELS[
-    index
-  ];
+  const escalatedLevel =
+    SAI_CONSEQUENCE_LEVELS[index];
+
+  if (escalatedLevel === undefined) {
+    throw new RangeError(
+      "Consequence escalation produced an invalid level index.",
+    );
+  }
+
+  return escalatedLevel;
 }
 
 
@@ -2888,8 +2895,7 @@ function validateVocabularyCollection<
   TValue extends string,
 >(
   value:
-    readonly TValue[]
-    | undefined,
+    unknown,
 
   guard:
     (

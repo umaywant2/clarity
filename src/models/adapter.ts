@@ -2036,11 +2036,10 @@ function validateCharacteristics(
     }
   }
 
-  assertUniqueStrings(
-    value.capabilities
-      as readonly string[],
-    "modelAdapter.capabilities",
-  );
+   assertUniqueStrings(
+     value.capabilities as readonly string[],
+     "modelAdapter.capabilities",
+   );
 
   if (
     typeof value.deterministic
@@ -2512,7 +2511,7 @@ function createRuntime(
     createId:
       input?.createId
       ?? (
-        prefix =>
+        (prefix: string) =>
           `${prefix}_${crypto.randomUUID()}`
       ),
   });

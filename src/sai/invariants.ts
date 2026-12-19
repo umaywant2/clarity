@@ -377,19 +377,19 @@ export function assertSaiInvariants<
   if (
     rejected.length > 0
   ) {
+    const operator = stringValue(request.operator);
+    const contextId = stringValue(request.context?.id);
     throw new SaiInvariantError({
       requestId:
         request.id,
 
-      operator:
-        stringValue(
-          request.operator,
-        ),
+      ...(operator !== undefined
+        ? { operator }
+        : {}),
 
-      contextId:
-        stringValue(
-          request.context?.id,
-        ),
+      ...(contextId !== undefined
+        ? { contextId }
+        : {}),
 
       failures:
         rejected.slice(
@@ -636,12 +636,9 @@ function createContextIdentityCheck():
         path:
           "request.context.id",
 
-        identifiers:
-          distinct
-            ? undefined
-            : [
-                contextId,
-              ],
+        ...(distinct
+          ? {}
+          : { identifiers: [contextId] }),
       });
     },
   );
@@ -724,12 +721,9 @@ function createCorrelationCheck():
         path:
           "request.context.correlationId",
 
-        identifiers:
-          identityCollision
-            ? [
-                correlationId,
-              ]
-            : undefined,
+        ...(identityCollision
+          ? { identifiers: [correlationId] }
+          : {}),
       });
     },
   );
@@ -782,14 +776,9 @@ function createContextParentCheck():
         path:
           "request.context.parentContextId",
 
-        identifiers:
-          !valid
-          && typeof parent
-          === "string"
-            ? [
-                parent,
-              ]
-            : undefined,
+        ...( !valid && typeof parent === "string"
+          ? { identifiers: [parent] }
+          : {}),
       });
     },
   );
@@ -2703,9 +2692,8 @@ export interface SaiInvariantErrorOptions {
 export class SaiInvariantError
   extends Error {
 
-  readonly code =
-    "SAI_INVARIANT_VIOLATION"
-    as const;
+readonly code =
+  "SAI_INVARIANT_VIOLATION" as const;
 
   readonly requestId:
     string;

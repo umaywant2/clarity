@@ -86,7 +86,8 @@ export const NULL_MODEL_OUTPUT_TYPE =
  * The output deliberately contains no generated answer. Request metadata
  * is echoed only for inspection and correlation.
  */
-export interface NullModelOutput {
+export interface NullModelOutput
+  extends Readonly<Record<string, ModelValue>> {
   readonly type:
     typeof NULL_MODEL_OUTPUT_TYPE;
 

@@ -1089,8 +1089,10 @@ export function createRelationRepository(
               operation:
                 "create",
               relationId,
-              currentVersion:
-                result.currentVersion,
+              ...(result.currentVersion !== undefined
+                ? { currentVersion: result.currentVersion }
+                : {}),
+
               message:
                 "Relation creation encountered a repository conflict.",
               attribution,
@@ -1238,8 +1240,9 @@ export function createRelationRepository(
                 "replace",
               relationId:
                 input.id,
-              currentVersion:
-                result.currentVersion,
+              ...(result.currentVersion !== undefined
+                ? { currentVersion: result.currentVersion }
+                : {}),
               message:
                 "Relation changed before replacement completed.",
               attribution,
@@ -1371,8 +1374,9 @@ export function createRelationRepository(
               operation:
                 "delete",
               relationId,
-              currentVersion:
-                result.currentVersion,
+              ...(result.currentVersion !== undefined
+                ? { currentVersion: result.currentVersion }
+                : {}),
               message:
                 "Relation deletion encountered an optimistic-concurrency conflict.",
               attribution,
@@ -3719,14 +3723,14 @@ function createRuntime(
     createId:
       input?.createId
       ?? (
-        prefix =>
+        (prefix: string) =>
           `${prefix}_${crypto.randomUUID()}`
       ),
 
     createVersion:
       input?.createVersion
       ?? (
-        prior =>
+        (prior: string | undefined) =>
           prior !== undefined
           && /^\d+$/.test(
             prior,

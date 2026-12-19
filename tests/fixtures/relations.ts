@@ -38,6 +38,7 @@ import type {
   RelationEntityReference,
   RelationRecord,
   RelationRepositoryRuntime,
+  RelationRepositoryVersion,
   StoredRelation,
 } from "../../src/persistence/relation-repository";
 
@@ -1494,7 +1495,7 @@ export function createRelationRepositoryRuntimeFixture():
       },
 
     createId:
-      prefix => {
+      (prefix: string) => {
         idSequence +=
           1;
 
@@ -1502,7 +1503,7 @@ export function createRelationRepositoryRuntimeFixture():
       },
 
     createVersion:
-      prior => {
+      (prior: RelationRepositoryVersion | undefined) => {
         versionSequence +=
           1;
 

@@ -60,10 +60,6 @@ import type {
   ToolValue,
 } from "../tools/tool";
 
-import {
-  isToolValue,
-} from "../tools/tool";
-
 
 /**
  * URI scheme used for canonical observation resources.

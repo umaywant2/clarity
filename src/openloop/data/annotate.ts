@@ -1002,8 +1002,9 @@ export function matchesDataAnnotationTarget(
 export function toDataAnnotationResult(
   annotations:
     readonly DataAnnotation[],
-): DataAnnotationResult<
-  DataAnnotation
+): Extract<
+  DataAnnotationResult<DataAnnotation>,
+  { readonly status: "annotated" }
 > {
   validateAnnotationCollection(
     annotations,

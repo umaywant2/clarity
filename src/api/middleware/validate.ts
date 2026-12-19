@@ -43,10 +43,9 @@
  *   parse success       != operational approval
  */
 
-import {
-  z,
-  type ZodIssue,
-  type ZodType,
+import type {
+  ZodIssue,
+  ZodType,
 } from "zod";
 
 import {
@@ -651,13 +650,14 @@ async function parseJsonBody(
     );
   }
 
-  const text =
-    new TextDecoder(
-      "utf-8",
-      {
-        fatal: true,
-      },
-    );
+const text =
+  new TextDecoder(
+    "utf-8",
+    {
+      fatal: true,
+      ignoreBOM: false,
+    },
+  );
 
   let decoded:
     string;
@@ -961,10 +961,8 @@ function formatIssuePath(
   source:
     ValidationSource,
 
-  path:
-    readonly (
-      string | number
-    )[],
+path:
+  readonly PropertyKey[],
 ): string {
   if (
     path.length

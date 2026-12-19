@@ -64,7 +64,6 @@
 
 import type {
   SaiOperatorName,
-  SaiRecordType,
 } from "../vocabulary";
 
 import {
@@ -799,22 +798,20 @@ export function applyTransitionRecord(
     );
   }
 
+  const {
+    decidedAt: _decidedAt,
+    dispositionReason: _dispositionReason,
+    ...baseInput
+  } = copyTransitionInput(transition);
+
   return createTransitionRecord({
-    ...copyTransitionInput(
-      transition,
-    ),
+    ...baseInput,
 
-    status:
-      "applied",
+  status:
+    "applied",
 
-    appliedAt,
-
-    decidedAt:
-      undefined,
-
-    dispositionReason:
-      undefined,
-  });
+  appliedAt,
+});
 }
 
 
@@ -2297,15 +2294,15 @@ function completeUnappliedTransition(
     );
   }
 
+  const {
+    appliedAt: _appliedAt,
+    ...baseInput
+  } = copyTransitionInput(transition);
+
   return createTransitionRecord({
-    ...copyTransitionInput(
-      transition,
-    ),
+    ...baseInput,
 
     status,
-
-    appliedAt:
-      undefined,
 
     decidedAt,
 

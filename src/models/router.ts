@@ -729,8 +729,9 @@ export function createModelRouter(
 
           status,
 
-          disabledReason:
-            input.disabledReason,
+          ...(input.disabledReason !== undefined
+            ? { disabledReason: input.disabledReason }
+            : {}),
 
           registeredAt:
             timestamp,
@@ -801,9 +802,9 @@ export function createModelRouter(
           status:
             current.registration.status,
 
-          disabledReason:
-            current.registration
-              .disabledReason,
+          ...(current.registration.disabledReason !== undefined
+            ? { disabledReason: current.registration.disabledReason }
+            : {}),
 
           registeredAt:
             current.registration
@@ -890,10 +891,9 @@ export function createModelRouter(
           status:
             input.status,
 
-          disabledReason:
-            input.status === "disabled"
-              ? input.reason
-              : undefined,
+          ...(input.status === "disabled" && input.reason !== undefined
+            ? { disabledReason: input.reason }
+            : {}),
 
           registeredAt:
             current.registration
@@ -1294,6 +1294,14 @@ export function createModelRouter(
           });
         }
 
+const selected = eligible[0];
+
+if (selected === undefined) {
+  throw new Error(
+    "Router invariant violated: expected one eligible adapter."
+  );
+}
+
         return selectedRoute({
           routerId:
             id,
@@ -1307,8 +1315,7 @@ export function createModelRouter(
           strategy:
             routing.strategy,
 
-          selected:
-            eligible[0],
+          selected,
 
           eligible,
 
@@ -1318,6 +1325,12 @@ export function createModelRouter(
 
       const first =
         eligible[0];
+
+if (first === undefined) {
+  throw new Error(
+    "Router invariant violated: no eligible adapter."
+  );
+}
 
       const tied =
         eligible.filter(
@@ -2980,7 +2993,7 @@ function createRuntime(
     createId:
       input?.createId
       ?? (
-        prefix =>
+        (prefix: string) =>
           `${prefix}_${crypto.randomUUID()}`
       ),
   });

@@ -37,6 +37,7 @@ import type {
   CreateStateInput,
   StateRecord,
   StateRepositoryRuntime,
+  StateRepositoryVersion,
   StateSubject,
   StoredState,
 } from "../../src/persistence/state-repository";
@@ -1432,7 +1433,7 @@ export function createStateRepositoryRuntimeFixture():
       },
 
     createId:
-      prefix => {
+      (prefix: string) => {
         idSequence +=
           1;
 
@@ -1440,7 +1441,7 @@ export function createStateRepositoryRuntimeFixture():
       },
 
     createVersion:
-      prior => {
+      (prior: StateRepositoryVersion | undefined) => {
         versionSequence +=
           1;
 

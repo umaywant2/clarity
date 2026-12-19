@@ -1647,8 +1647,7 @@ function validateTransitionRequest(
   if (
     !hasEffectiveChanges(
       source,
-      value.changes
-      as RegimeTransitionChanges,
+      value.changes as RegimeTransitionChanges,
     )
   ) {
     throw transitionError(

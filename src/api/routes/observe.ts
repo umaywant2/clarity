@@ -62,10 +62,6 @@ import {
   type PartialRegimeContext,
 } from "../../app/context";
 
-import {
-  createApplicationError,
-} from "../../app/errors";
-
 import type {
   Authenticator,
   AuthenticationResult,
@@ -76,6 +72,10 @@ import type {
   AuthorizationRequirement,
   AuthorizationResult,
 } from "../middleware/authorize";
+
+import {
+  isObservationEpistemicStatus,
+} from "../../sai/records/observation";
 
 import type {
   RegimeMiddleware,
@@ -864,8 +864,12 @@ function createObservationContext(
     labels:
       body.labels,
 
-    sourceTime:
-      body.observed_at,
+...(body.observed_at !== undefined
+  ? {
+      sourceTime:
+        body.observed_at,
+    }
+  : {}),
   });
 }
 
@@ -1055,15 +1059,16 @@ function validateObserveResult(
     );
   }
 
-  if (
-    result.observation.epistemicStatus
-    === "inferred"
-  ) {
-    throw new ObserveRouteConfigurationError(
-      "INVALID_OBSERVATION_EPISTEMIC_STATUS",
-      "OBSERVE cannot return inferred material as an observation.",
-    );
-  }
+if (
+  !isObservationEpistemicStatus(
+    result.observation.epistemicStatus,
+  )
+) {
+  throw new ObserveRouteConfigurationError(
+    "INVALID_OBSERVATION_EPISTEMIC_STATUS",
+    "OBSERVE returned an unsupported observation epistemic status.",
+  );
+}
 
   validateTimestamp(
     result.observation.recordedAt,

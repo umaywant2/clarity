@@ -47,7 +47,6 @@
  */
 
 import type {
-  DataAnnotation,
   DataAnnotationId,
 } from "./annotate";
 
@@ -1120,8 +1119,9 @@ export function matchesDataIndexRecord(
 export function toDataIndexResult(
   records:
     readonly DataIndexRecord[],
-): DataIndexResult<
-  DataIndexRecord
+): Extract<
+  DataIndexResult<DataIndexRecord>,
+  { readonly status: "indexed" }
 > {
   validateRecordCollection(
     records,

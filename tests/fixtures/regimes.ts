@@ -42,18 +42,17 @@
 /**
  * Recursively portable fixture value.
  */
+export interface RegimeFixtureObject {
+  readonly [key: string]: RegimeFixtureValue;
+}
+
 export type RegimeFixtureValue =
   | null
   | boolean
   | number
   | string
   | readonly RegimeFixtureValue[]
-  | Readonly<
-      Record<
-        string,
-        RegimeFixtureValue
-      >
-    >;
+  | RegimeFixtureObject;
 
 
 /**

@@ -61,14 +61,12 @@ import type {
   StateMembers,
   StateRecord,
   StateRegime,
-  StateStatus,
   StateUnresolved,
 } from "../records/state";
 
 import {
   createStateRecord,
   isStateAcceptanceBasis,
-  isStateAcceptanceStatus,
   isStateEpistemicStatus,
 } from "../records/state";
 
@@ -2170,8 +2168,7 @@ function createStateParents(
         candidateId,
 
       relation:
-        "stabilized-from"
-        as const,
+        "stabilized-from" as const,
     }),
 
     ...(parentStateId
@@ -2182,8 +2179,7 @@ function createStateParents(
               parentStateId,
 
             relation:
-              "derived-from"
-              as const,
+              "derived-from" as const,
           }),
         ]
       : []),
@@ -2195,8 +2191,7 @@ function createStateParents(
               branchId,
 
             relation:
-              "branches-from"
-              as const,
+              "branches-from" as const,
           }),
         ]
       : []),

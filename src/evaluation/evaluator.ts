@@ -1213,11 +1213,6 @@ function evaluateCriterion(
       );
     }
 
-    case "exists":
-    case "not-exists":
-      return unreachableCriterionOperator(
-        criterion.operator,
-      );
   }
 }
 
@@ -2615,29 +2610,24 @@ function validateCustomResult(
     );
   }
 
-  validateStringCollection(
-    value.unknowns
-    ?? [],
-    "customCriterionResult.unknowns",
-  );
+const unknowns = value.unknowns ?? [];
+const conflicts = value.conflicts ?? [];
 
-  validateStringCollection(
-    value.conflicts
-    ?? [],
-    "customCriterionResult.conflicts",
-  );
+validateStringCollection(
+  unknowns,
+  "customCriterionResult.unknowns",
+);
 
-  if (
-    value.outcome === "unresolved"
-    && (
-      value.unknowns
-      ?? []
-    ).length === 0
-    && (
-      value.conflicts
-      ?? []
-    ).length === 0
-  ) {
+validateStringCollection(
+  conflicts,
+  "customCriterionResult.conflicts",
+);
+
+if (
+  value.outcome === "unresolved"
+  && unknowns.length === 0
+  && conflicts.length === 0
+) {
     throw evaluationError(
       "UNRESOLVED_CUSTOM_CRITERION_WITHOUT_STRUCTURE",
       "Unresolved custom criterion requires an unknown or conflict.",
@@ -2931,20 +2921,35 @@ function canonicalizeEvaluationValue(
     );
   }
 
+if (!isOrdinaryRecord(value)) {
+  throw new Error(
+    "Expected an ordinary evaluation object.",
+  );
+}
+
   return Object.fromEntries(
     Object.keys(
       value,
     )
       .sort()
-      .map(
-        key => [
-          key,
-          canonicalizeEvaluationValue(
-            value[key],
-          ),
-        ],
+.map(
+  key => {
+    const entry = value[key];
+
+    if (entry === undefined) {
+      throw new Error(
+        `Missing evaluation value for key "${key}".`,
+      );
+    }
+
+    return [
+      key,
+      canonicalizeEvaluationValue(
+        entry,
       ),
-  );
+    ];
+  },
+),  );
 }
 
 
@@ -3128,12 +3133,12 @@ function createRuntime(
         new Date()
           .toISOString()),
 
-    createId:
-      input?.createId
-      ?? (
-        prefix =>
-          `${prefix}_${crypto.randomUUID()}`
-      ),
+createId:
+  input?.createId
+  ?? (
+    (prefix: string) =>
+      `${prefix}_${crypto.randomUUID()}`
+  ),
   });
 }
 
@@ -3303,21 +3308,6 @@ function cloneEvaluationValue(
   );
 }
 
-
-/**
- * Exhaustiveness helper.
- */
-function unreachableCriterionOperator(
-  value:
-    never,
-): never {
-  throw evaluationError(
-    "INVALID_EVALUATION_CRITERION_OPERATOR",
-    `Unsupported criterion operator ${String(
-      value,
-    )}.`,
-  );
-}
 
 
 /**
@@ -3554,7 +3544,7 @@ function isOrdinaryRecord(
     unknown,
 ): value is Record<
   string,
-  any
+  unknown
 > {
   if (
     value === null

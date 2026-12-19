@@ -874,10 +874,13 @@ export function createToolBoundary(
 
       return createExecutedToolRequestResult(
         request,
-        resolvedTool,
-        executionResult,
-        attribution,
-        runtime,
+	resolvedTool,
+	executionResult,
+	handleOptions.confirmation !== undefined
+	  ? createConfirmationRecord(handleOptions.confirmation)
+	  : { status: "not-required" },
+	attribution,
+	runtime,
       );
     },
   };
@@ -1098,6 +1101,16 @@ function resolveToolRequest(
 
   const registration =
     registrations[0];
+
+  if (registration === undefined) {
+    return Object.freeze({
+      status:
+        "unavailable",
+
+      message:
+        "No registration was available for resolution.",
+    });
+  }
 
   const tool =
     registry.getById(
@@ -1766,7 +1779,7 @@ function createRuntime(
     createId:
       input?.createId
       ?? (
-        prefix =>
+        (prefix: string) =>
           `${prefix}_${crypto.randomUUID()}`
       ),
   });

@@ -1441,23 +1441,19 @@ function deriveOccurredAt(
     );
   }
 
-  return sourceEvents
-    .map(
-      event =>
-        event.occurredAt,
-    )
-    .sort(
-      (
-        left,
-        right,
-      ) =>
-        Date.parse(
-          left,
-        )
-        - Date.parse(
-            right,
-          ),
-    )[0];
+  const earliestOccurredAt =
+    sourceEvents
+      .map(
+        event =>
+          event.occurredAt,
+      )
+      .sort(
+        (left, right) =>
+          Date.parse(left) - Date.parse(right),
+      )[0];
+
+return earliestOccurredAt ?? fallback;
+
 }
 
 
@@ -1694,7 +1690,7 @@ function createRuntime(
     createId:
       input?.createId
       ?? (
-        prefix =>
+        (prefix: string): string =>
           `${prefix}_${crypto.randomUUID()}`
       ),
   });

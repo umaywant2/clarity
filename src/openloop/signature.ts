@@ -2095,39 +2095,25 @@ function parseSemanticVersion(
   );
 
   const withoutBuild =
-    value.split(
-      "+",
-      1,
-    )[0];
+    value.split("+", 1)[0] ?? "";
 
   const [
-    core,
+    core = "",
     prereleasePart,
-  ] =
-    withoutBuild.split(
-      "-",
-      2,
-    );
+  ] = withoutBuild.split("-", 2);
 
   const [
-    major,
-    minor,
-    patch,
-  ] =
-    core.split(".")
-      .map(
-        part =>
-          Number.parseInt(
-            part,
-            10,
-          ),
-      );
+    major = 0,
+    minor = 0,
+    patch = 0,
+  ] = core.split(".").map(
+    part => Number.parseInt(part, 10),
+  );
 
   return {
     major,
     minor,
     patch,
-
     prerelease:
       prereleasePart
         ?.split(".")

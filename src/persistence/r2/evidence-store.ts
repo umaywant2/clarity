@@ -768,13 +768,15 @@ export function createEvidenceStore(
             kind:
               input.kind,
 
-            customKind:
-              input.customKind,
+            ...(input.customKind !== undefined
+              ? { customKind: input.customKind }
+              : {}),
 
             objectKey,
 
-            filename:
-              input.filename,
+            ...(input.filename !== undefined
+              ? { filename: input.filename }
+              : {}),
 
             mediaType:
               input.mediaType,
@@ -798,8 +800,9 @@ export function createEvidenceStore(
             description:
               input.description,
 
-            capturedAt:
-              input.capturedAt,
+            ...(input.capturedAt !== undefined
+              ? { capturedAt: input.capturedAt }
+              : {}),
 
             tags:
               input.tags
@@ -1043,9 +1046,12 @@ export function createEvidenceStore(
           "evidence.updatedAt",
         );
 
+        const { capturedAt: _capturedAt, ...currentWithoutCapturedAt } =
+          current;
+
         const record =
           materializeEvidenceRecord({
-            ...current,
+            ...currentWithoutCapturedAt,
 
             status:
               input.status,
@@ -1059,8 +1065,9 @@ export function createEvidenceStore(
             description:
               input.description,
 
-            capturedAt:
-              input.capturedAt,
+            ...(input.capturedAt !== undefined
+              ? { capturedAt: input.capturedAt }
+              : {}),
 
             tags:
               input.tags
@@ -1873,7 +1880,7 @@ function createRuntime(
     createId:
       input?.createId
       ?? (
-        prefix =>
+        (prefix: string) =>
           `${prefix}_${crypto.randomUUID()}`
       ),
 
@@ -2551,9 +2558,7 @@ function validateObjectDescriptor(
 function validateMetadata(
   value:
     unknown,
-): asserts value is Readonly   string
-  >
-> {
+): asserts value is Readonly<Record<string, string>> {
   if (
     !isOrdinaryRecord(
       value,
@@ -3230,15 +3235,14 @@ function includesString<
   value:
     unknown,
 ): value is T[number] {
-  return (
-    typeof value === "string"
-    && (
-      vocabulary
-      as readonly string[]
-    ).includes(
-      value,
-    )
-  );
+return (
+  typeof value === "string"
+  && (
+    vocabulary as readonly string[]
+  ).includes(
+    value,
+  )
+);
 }
 
 

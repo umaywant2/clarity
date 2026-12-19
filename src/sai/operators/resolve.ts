@@ -797,8 +797,7 @@ export function createResolveOperator(
                       candidate.id,
 
                     relation:
-                      "resolved-from"
-                      as const,
+                      "resolved-from" as const,
                   }),
               ),
 
@@ -1354,16 +1353,15 @@ function validateCandidates(
       request,
     );
 
-    assertNoOverlap(
-      candidate.evidenceIds
-      as readonly string[],
-      request.context
-        .evidence
-        .excluded,
-      "Candidate evidence cannot be explicitly excluded.",
-      request,
-      "input.candidates.evidenceIds",
-    );
+  assertNoOverlap(
+    candidate.evidenceIds as readonly string[],
+    request.context
+      .evidence
+      .excluded,
+    "Candidate evidence cannot be explicitly excluded.",
+    request,
+    "input.candidates.evidenceIds",
+  );
 
     identifiers.push(
       candidate.id as string,
@@ -2253,7 +2251,7 @@ function deriveKernelOutcome(
   | "partially-resolved"
   | "branched"
   | "deferred"
-  | "rejected"
+  | "recorded"
   | "inconclusive" {
   if (
     mode === "branch"
@@ -2270,7 +2268,7 @@ function deriveKernelOutcome(
   if (
     mode === "reject"
   ) {
-    return "rejected";
+    return "recorded";
   }
 
   if (

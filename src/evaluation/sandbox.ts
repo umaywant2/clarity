@@ -68,7 +68,6 @@ import type {
   EvaluationRequest,
   EvaluationResult,
   Evaluator,
-  EvaluatorRuntime,
 } from "./evaluator";
 
 import {
@@ -2255,8 +2254,15 @@ function createFailedRun(
 
       readonly diagnostic:
         EvaluationSandboxDiagnostic;
+
     },
 ): EvaluationSandboxRun {
+  if (input.diagnostic.stage === "completed") {
+    throw new Error(
+      "A failed sandbox run cannot have a completed stage.",
+    );
+  }
+
   return finalizeNonCompletedRun({
     runId:
       input.runId,
@@ -3666,12 +3672,12 @@ function createSandboxRuntime(
       ?? (() =>
         performance.now()),
 
-    createId:
-      input?.createId
-      ?? (
-        prefix =>
-          `${prefix}_${crypto.randomUUID()}`
-      ),
+createId:
+  input?.createId
+  ?? (
+    (prefix: string) =>
+      `${prefix}_${crypto.randomUUID()}`
+  ),
 
     createAbortController:
       input?.createAbortController

@@ -93,7 +93,7 @@ function createTestRuntime():
       },
 
     createId:
-      prefix => {
+      (prefix: string) => {
         sequence +=
           1;
 
@@ -328,7 +328,7 @@ function createWriteShapedOutputAdapter(
     characteristics: {
       capabilities: [
         "structured-output",
-      ],
+      ] as const,
 
       deterministic:
         true,
@@ -431,7 +431,8 @@ function createToolProposalAdapter():
     characteristics: {
       capabilities: [
         "tool-proposal",
-      ],
+      ] as const,
+
 
       deterministic:
         true,
@@ -625,7 +626,7 @@ function createToolRuntime():
       },
 
     createId:
-      prefix => {
+      (prefix: string) => {
         sequence +=
           1;
 
@@ -1200,7 +1201,7 @@ describe(
           characteristics: {
             capabilities: [
               "text-generation",
-            ],
+            ] as const,
 
             deterministic:
               true,
