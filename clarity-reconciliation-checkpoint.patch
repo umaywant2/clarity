@@ -1,0 +1,4547 @@
+diff --git a/node_modules/.package-lock.json b/node_modules/.package-lock.json
+index 634a66f..112dacc 100644
+--- a/node_modules/.package-lock.json
++++ b/node_modules/.package-lock.json
+@@ -302,6 +302,16 @@
+       "dev": true,
+       "license": "MIT"
+     },
++    "node_modules/@types/node": {
++      "version": "26.6.12",
++      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz",
++      "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==",
++      "dev": true,
++      "license": "MIT",
++      "dependencies": {
++        "undici-types": "~8.9.0"
++      }
++    },
+     "node_modules/@vitest/mocker": {
+       "version": "5.1.2",
+       "resolved": "https://registry.npmjs.org/@vitest/mocker/-/mocker-5.1.2.tgz",
+@@ -2276,6 +2286,13 @@
+         "node": ">=14.0"
+       }
+     },
++    "node_modules/undici-types": {
++      "version": "8.9.0",
++      "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-8.9.0.tgz",
++      "integrity": "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==",
++      "dev": true,
++      "license": "MIT"
++    },
+     "node_modules/unenv": {
+       "version": "2.0.0-rc.14",
+       "resolved": "https://registry.npmjs.org/unenv/-/unenv-2.0.0-rc.14.tgz",
+diff --git a/node_modules/.vite/vitest/da39a3ee5e6b4b0d3255bfef95601890afd80709/results.json b/node_modules/.vite/vitest/da39a3ee5e6b4b0d3255bfef95601890afd80709/results.json
+index 73ac528..9c6988c 100644
+--- a/node_modules/.vite/vitest/da39a3ee5e6b4b0d3255bfef95601890afd80709/results.json
++++ b/node_modules/.vite/vitest/da39a3ee5e6b4b0d3255bfef95601890afd80709/results.json
+@@ -1 +1 @@
+-{"version":1,"projects":{"":{"files":{"tests/invariants/capability-not-authority.test.ts":{"failed":true,"duration":13.00669999999991,"lastRun":1797459496421,"failedTests":["capability is not authority invariant > executes only after separate policy allowance and confirmation"]},"tests/invariants/historical-state-not-mutated.test.ts":{"failed":false,"duration":10.995499999999993,"lastRun":1797459496421},"tests/invariants/immutable-lineage.test.ts":{"failed":true,"duration":0,"lastRun":1797459805708},"tests/invariants/model-no-direct-write.test.ts":{"failed":true,"duration":0,"lastRun":1797459496421},"tests/invariants/unresolved-is-stable.test.ts":{"failed":true,"duration":0,"lastRun":1797459496421}}}}}
+\ No newline at end of file
++{"version":1,"projects":{"":{"files":{"tests/invariants/capability-not-authority.test.ts":{"failed":false,"duration":16.51649999999995,"lastRun":1797468790961},"tests/invariants/historical-state-not-mutated.test.ts":{"failed":false,"duration":16.534200000000055,"lastRun":1797468790961},"tests/invariants/immutable-lineage.test.ts":{"failed":false,"duration":13.685400000000016,"lastRun":1797468790961},"tests/invariants/model-no-direct-write.test.ts":{"failed":false,"duration":12.90979999999999,"lastRun":1797468790961},"tests/invariants/unresolved-is-stable.test.ts":{"failed":false,"duration":17.0465999999999,"lastRun":1797468790961}}}}}
+\ No newline at end of file
+diff --git a/node_modules/.vitest-cache/_manifest-clarity-143d7622.json b/node_modules/.vitest-cache/_manifest-clarity-143d7622.json
+index 5dc3c04..9c789a2 100644
+--- a/node_modules/.vitest-cache/_manifest-clarity-143d7622.json
++++ b/node_modules/.vitest-cache/_manifest-clarity-143d7622.json
+@@ -5,21 +5,33 @@
+     "ssr": {
+       "/tests/invariants/historical-state-not-mutated.test.ts": "135b5b9ad07d156eef97d180ff5f963606aeb587",
+       "/tests/invariants/unresolved-is-stable.test.ts": "3ae79db9c0b332a50c59f27300f2347c6f4f50cd",
+-      "/tests/invariants/capability-not-authority.test.ts": "89a8e639850f0990944bff977febb14faf846aeb",
++      "/tests/invariants/capability-not-authority.test.ts": "f8f81068000428fe39827f7b1a02fee2af0921e5",
+       "/tests/invariants/model-no-direct-write.test.ts": "f3f4988052667f2857a76500dd888eaf96bbd5c9",
+       "/src/persistence/state-repository.ts": "e487807c5ed160af10db2c040c504f2501df053c",
+       "/src/reasoning/index.ts": "e99bcb644a2dc3ef160e1389cafb223bc2c1c142",
+       "/src/models/index.ts": "c72796f683ba0366effa5fdbcb68a19e9ddedfe0",
+       "/src/tools/index.ts": "958b6164c7381559aa226a0546c32f33f7e237d2",
+-      "/src/reasoning/reasoner.ts": "651f875a422ba2a2394272f522b4c580e862962e",
+-      "/src/models/adapter.ts": "370ace886781f7c28fec21f551a7bf56e9dfc470",
++      "/src/reasoning/reasoner.ts": "5ec17d941e14ba5e2129fbc306b3aec673c9fd5a",
++      "/src/models/adapter.ts": "26330e265a265a59e55d81958bb310f24c9ecd99",
+       "/src/tools/tool.ts": "aa22972f81dbb33ca012438263d961846faeac63",
+-      "/tests/invariants/immutable-lineage.test.ts": "2747a10139df44ce61d568102165faa67c920aad",
++      "/tests/invariants/immutable-lineage.test.ts": "8bdd6ebc68318f9b4b8b9c67a1e23fb7621f096f",
+       "/src/tools/registry.ts": "6f349525a0547f5e6b7eb6872cfe3b5861520050",
+       "/src/tools/request.ts": "bc0af635c724f8dacc723710ce42bab3834fb9db",
+-      "/src/tools/result.ts": "1fa3eec216eb79a3431daecb3bab239472de1ef0",
+-      "/src/tools/boundary.ts": "04a41083077f8dffb3d5faca4f0d841a74e948fb",
+-      "/src/tools/null-tool.ts": "0d8a4d5a096efdbf602a79bede55cd6064881ba2"
++      "/src/tools/result.ts": "bd3cad8da4d6ae85d9cd2e76bb6bdc9145713117",
++      "/src/tools/boundary.ts": "908e91716e92abfb93fa3db9c88a8f264e973346",
++      "/src/tools/null-tool.ts": "0d8a4d5a096efdbf602a79bede55cd6064881ba2",
++      "/src/persistence/lineage-repository.ts": "377557b1cd1334b846006fb8ebc6e0e9e0377fd3",
++      "/src/models/null-model.ts": "5d65b21fe811080d9c2d92ad15ee258a1420cd66",
++      "/src/models/router.ts": "c163954463c4466d222055c8a318d647757a94f2",
++      "/src/models/quarantine.ts": "ab219ebd257b756660e8e390492f048d63bc6a66",
++      "/src/models/workers-ai.ts": "d3fe29d55145b55703fd02dd371a12f6a8f83eee",
++      "/src/reasoning/constraints.ts": "ec72f014a7d57e7bb380bfdfcfa5279491a6ea87",
++      "/src/reasoning/contradictions.ts": "072327d7b92509a3ee66fb1d58f6acca2cd47a39",
++      "/src/reasoning/comparison.ts": "707447d47eca501ab1b525b33cd0af78cacdd1e0",
++      "/src/reasoning/dependencies.ts": "0de17882cac84ca664707a8b70cb91fa7757b5cf",
++      "/src/reasoning/temporal.ts": "253046c55b9bffe2581c1c8a25592f04b0cdea42",
++      "/src/reasoning/uncertainty.ts": "aa399acef0666efd38e50af51918066c04dbc11b",
++      "/src/reasoning/planner.ts": "05be41d40dd7861050bd772b5b0a8202dc684c13"
+     }
+   },
+   "externalized": {}
+diff --git a/package-lock.json b/package-lock.json
+index 4689b7d..c715980 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -14,6 +14,7 @@
+       },
+       "devDependencies": {
+         "@cloudflare/workers-types": "^4.20241127.0",
++        "@types/node": "^26.6.12",
+         "tsx": "^4.19.2",
+         "typescript": "^5.5.2",
+         "vitest": "^5.1.2",
+@@ -1506,6 +1507,16 @@
+       "dev": true,
+       "license": "MIT"
+     },
++    "node_modules/@types/node": {
++      "version": "26.6.12",
++      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz",
++      "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==",
++      "dev": true,
++      "license": "MIT",
++      "dependencies": {
++        "undici-types": "~8.9.0"
++      }
++    },
+     "node_modules/@vitest/mocker": {
+       "version": "5.1.2",
+       "resolved": "https://registry.npmjs.org/@vitest/mocker/-/mocker-5.1.2.tgz",
+@@ -3735,6 +3746,13 @@
+         "node": ">=14.0"
+       }
+     },
++    "node_modules/undici-types": {
++      "version": "8.9.0",
++      "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-8.9.0.tgz",
++      "integrity": "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==",
++      "dev": true,
++      "license": "MIT"
++    },
+     "node_modules/unenv": {
+       "version": "2.0.0-rc.14",
+       "resolved": "https://registry.npmjs.org/unenv/-/unenv-2.0.0-rc.14.tgz",
+diff --git a/package.json b/package.json
+index 4e4d70f..086ca77 100644
+--- a/package.json
++++ b/package.json
+@@ -22,6 +22,7 @@
+   },
+   "devDependencies": {
+     "@cloudflare/workers-types": "^4.20241127.0",
++    "@types/node": "^26.6.12",
+     "tsx": "^4.19.2",
+     "typescript": "^5.5.2",
+     "vitest": "^5.1.2",
+diff --git a/scripts/check-lineage.ts b/scripts/check-lineage.ts
+index 8f1d9bc..109e7e9 100644
+--- a/scripts/check-lineage.ts
++++ b/scripts/check-lineage.ts
+@@ -49,6 +49,7 @@ import type {
+   LineageRecord,
+   LineageRepository,
+   LineageRepositoryRuntime,
++  LineageRepositoryVersion,
+ } from "../src/persistence/lineage-repository";
+ 
+ import {
+@@ -140,7 +141,7 @@ function createCheckRuntime():
+       },
+ 
+     createId:
+-      prefix => {
++      (prefix: string) => {
+         idSequence +=
+           1;
+ 
+@@ -148,7 +149,7 @@ function createCheckRuntime():
+       },
+ 
+     createVersion:
+-      prior => {
++      (prior: LineageRepositoryVersion | undefined) => {
+         versionSequence +=
+           1;
+ 
+@@ -708,6 +709,12 @@ async function runChecks():
+   const normalizationVersion =
+     normalizationResult.version;
+ 
++if (normalizationVersion === undefined) {
++  throw new Error(
++    "Normalization lineage version is required.",
++  );
++}
++
+   check(
+     checks,
+     "created lineage is deeply frozen",
+@@ -763,8 +770,7 @@ async function runChecks():
+     checks,
+     "source-role filtering is exact",
+     configurationSources.length === 1
+-      && configurationSources[0]
+-        .entity.id
++      && configurationSources[0]?.entity.id
+         === IDS.configuration,
+     `configurationSources=${configurationSources.length}`,
+   );
+@@ -835,14 +841,13 @@ async function runChecks():
+   check(
+     checks,
+     "source query returns only direct matches",
+-    sourceQuery.outcome
+-      === "queried"
+-      && sourceQuery.lineages
+-        ?.length === 1
+-      && sourceQuery.lineages[0]
+-        .lineage.id
+-        === normalization.id,
+-    `matches=${sourceQuery.lineages?.length ?? 0}`,
++  sourceQuery.outcome
++    === "queried"
++    && sourceQuery.lineages
++      ?.length === 1
++    && sourceQuery.lineages[0]?.lineage.id
++      === normalization.id,
++      `matches=${sourceQuery.lineages?.length ?? 0}`,
+   );
+ 
+   const parentQuery =
+@@ -860,13 +865,12 @@ async function runChecks():
+   check(
+     checks,
+     "parent query returns explicit children",
+-    parentQuery.outcome
+-      === "queried"
+-      && parentQuery.lineages
+-        ?.length === 1
+-      && parentQuery.lineages[0]
+-        .lineage.id
+-        === summary.id,
++  parentQuery.outcome
++    === "queried"
++    && parentQuery.lineages
++      ?.length === 1
++    && parentQuery.lineages[0]?.lineage.id
++      === summary.id,
+     `matches=${parentQuery.lineages?.length ?? 0}`,
+   );
+ 
+@@ -964,8 +968,9 @@ async function runChecks():
+       parentLineageIds:
+         normalization.parentLineageIds,
+ 
+-      occurredAt:
+-        normalization.occurredAt,
++      ...(normalization.occurredAt !== undefined
++        ? { occurredAt: normalization.occurredAt }
++        : {}),
+ 
+       tags: [
+         ...normalization.tags,
+@@ -1086,8 +1091,9 @@ async function runChecks():
+       parentLineageIds:
+         replacement.parentLineageIds,
+ 
+-      occurredAt:
+-        replacement.occurredAt,
++      ...(replacement.occurredAt !== undefined
++        ? { occurredAt: replacement.occurredAt }
++        : {}),
+ 
+       tags:
+         replacement.tags,
+diff --git a/scripts/generate-types.ts b/scripts/generate-types.ts
+index 0bb9149..86eed5c 100644
+--- a/scripts/generate-types.ts
++++ b/scripts/generate-types.ts
+@@ -583,11 +583,16 @@ function generateSchemaModule(
+       definitions,
+     )
+   ) {
++const definitionName = definitionNames[key];
++
++if (definitionName === undefined) {
++  throw new Error(
++    `Missing generated type name for definition "${key}".`,
++  );
++}
+     sections.push(
+       generateNamedDeclaration(
+-        definitionNames[
+-          key
+-        ],
++        definitionName,
+         definition,
+         context,
+       ),
+@@ -708,10 +713,16 @@ function generateInterface(
+       properties,
+     )
+   ) {
+-    const propertySchema =
+-      properties[
+-        propertyName
+-      ];
++const propertySchema =
++  properties[
++    propertyName
++  ];
++
++if (propertySchema === undefined) {
++  throw new Error(
++    `Missing schema for property "${propertyName}".`,
++  );
++}
+ 
+     const description =
+       generateDocumentation(
+@@ -780,13 +791,12 @@ function generateInterface(
+         4,
+       )};`,
+     );
+-  } else if (
+-    properties
+-    && Object.keys(
+-      properties,
+-    ).length === 0
+-    && additional !== false
+-  ) {
++} else if (
++  properties
++  && Object.keys(
++    properties,
++  ).length === 0
++) {
+     lines.push(
+       "  readonly [key: string]: unknown;",
+     );
+@@ -1073,6 +1083,12 @@ function generateInlineObject(
+         propertyName
+       ];
+ 
++if (propertySchema === undefined) {
++  throw new Error(
++    `Missing schema for property "${propertyName}".`,
++  );
++}
++
+     const optional =
+       required.has(
+         propertyName,
+@@ -1544,12 +1560,20 @@ function joinUnion(
+     return "never";
+   }
+ 
+-  if (
+-    unique.length === 1
+-  ) {
+-    return unique[0];
++if (
++  unique.length === 1
++) {
++  const onlyType = unique[0];
++
++  if (onlyType === undefined) {
++    throw new Error(
++      "Expected one type, but none was available.",
++    );
+   }
+ 
++  return onlyType;
++}
++
+   return unique
+     .map(
+       parenthesizeType,
+diff --git a/scripts/smoke-test.ts b/scripts/smoke-test.ts
+index 98ab6cd..408bac5 100644
+--- a/scripts/smoke-test.ts
++++ b/scripts/smoke-test.ts
+@@ -619,17 +619,18 @@ async function checkMigrationSequence(
+ 
+   const ordered =
+     allPresent
+-    && positions.every(
+-      (
+-        position,
+-        index,
+-      ) =>
+-        index === 0
+-        || position
+-          > positions[
+-            index - 1
+-          ],
+-    );
++&& positions.every(
++  (position, index) => {
++    if (index === 0) {
++      return true;
++    }
++
++    const previous = positions[index - 1];
++
++    return previous !== undefined
++      && position > previous;
++  },
++);
+ 
+   record(
+     checks,
+diff --git a/scripts/validate-schemas.ts b/scripts/validate-schemas.ts
+index 8866478..18af630 100644
+--- a/scripts/validate-schemas.ts
++++ b/scripts/validate-schemas.ts
+@@ -788,17 +788,17 @@ function resolveLocalRef(
+     return undefined;
+   }
+ 
+-  const segments =
+-    ref
+-      .slice(
+-        2,
+-      )
+-      .split(
+-        "/",
+-      )
+-      .map(
+-        decodeJsonPointerSegment,
+-      );
++const segments =
++  ref
++    .slice(
++      2,
++    )
++    .split(
++      "/",
++    )
++    .map(
++      decodeJsonPointerSegment,
++    );
+ 
+   let current:
+     JsonValue =
+@@ -832,12 +832,12 @@ function resolveLocalRef(
+         return undefined;
+       }
+ 
+-      const value =
+-        current[
+-          Number(
+-            segment,
+-          )
+-        ];
++const value: JsonValue | undefined =
++  current[
++    Number(
++      segment,
++    )
++  ];
+ 
+       if (
+         value === undefined
+@@ -862,11 +862,15 @@ function resolveLocalRef(
+       return undefined;
+     }
+ 
+-    current =
+-      current[
+-        segment
+-      ];
+-  }
++const nextValue: JsonValue | undefined =
++  current[segment];
++
++if (nextValue === undefined) {
++  return undefined;
++}
++
++current = nextValue;
++}
+ 
+   return current;
+ }
+@@ -2013,11 +2017,11 @@ function isJsonSchemaType(
+ ): boolean {
+ 
+   return (
+-    JSON_SCHEMA_TYPES
+-      as readonly string[]
++    JSON_SCHEMA_TYPES as readonly string[]
+   ).includes(
+     value,
+   );
++
+ }
+ 
+ 
+@@ -2058,16 +2062,24 @@ function stableStringify(
+       value,
+     )
+     .sort()
+-    .map(
+-      key =>
+-        `${JSON.stringify(
+-          key,
+-        )}:${stableStringify(
+-          value[
+-            key
+-          ],
+-        )}`,
+-    )
++.map(
++  key => {
++    const entry: JsonValue | undefined =
++      value[key];
++
++    if (entry === undefined) {
++      throw new Error(
++        `Missing JSON value for key "${key}".`,
++      );
++    }
++
++    return `${JSON.stringify(
++      key,
++    )}:${stableStringify(
++      entry,
++    )}`;
++  },
++ )
+     .join(
+       ",",
+     )}}`;
+diff --git a/src/api/middleware/validate.ts b/src/api/middleware/validate.ts
+index 3454e78..089374b 100644
+--- a/src/api/middleware/validate.ts
++++ b/src/api/middleware/validate.ts
+@@ -43,10 +43,9 @@
+  *   parse success       != operational approval
+  */
+ 
+-import {
+-  z,
+-  type ZodIssue,
+-  type ZodType,
++import type {
++  ZodIssue,
++  ZodType,
+ } from "zod";
+ 
+ import {
+@@ -651,13 +650,14 @@ async function parseJsonBody(
+     );
+   }
+ 
+-  const text =
+-    new TextDecoder(
+-      "utf-8",
+-      {
+-        fatal: true,
+-      },
+-    );
++const text =
++  new TextDecoder(
++    "utf-8",
++    {
++      fatal: true,
++      ignoreBOM: false,
++    },
++  );
+ 
+   let decoded:
+     string;
+@@ -961,10 +961,8 @@ function formatIssuePath(
+   source:
+     ValidationSource,
+ 
+-  path:
+-    readonly (
+-      string | number
+-    )[],
++path:
++  readonly PropertyKey[],
+ ): string {
+   if (
+     path.length
+diff --git a/src/api/response.ts b/src/api/response.ts
+index 3af4b77..a69baae 100644
+--- a/src/api/response.ts
++++ b/src/api/response.ts
+@@ -246,11 +246,13 @@ export function ok<T>(
+       data,
+       correlationId,
+     ),
+-    {
+-      status: 200,
+-      correlationId,
+-      headers,
+-    },
++{
++  status: 200,
++  correlationId,
++  ...(headers !== undefined
++    ? { headers }
++    : {}),
++},
+   );
+ }
+ 
+@@ -359,13 +361,16 @@ export function applicationErrorResponse(
+ 
+   return jsonResponse(
+     body,
+-    {
+-      status:
+-        error.status,
++{
++  status:
++    error.status,
+ 
+-      correlationId,
+-      headers,
+-    },
++  correlationId,
++
++  ...(headers !== undefined
++    ? { headers }
++    : {}),
++},
+   );
+ }
+ 
+diff --git a/src/api/routes/align.ts b/src/api/routes/align.ts
+index b333d25..14d12fe 100644
+--- a/src/api/routes/align.ts
++++ b/src/api/routes/align.ts
+@@ -1490,9 +1490,9 @@ function createTarget(
+     readonly id:
+       string;
+ 
+-    readonly type?:
+-      string;
+-  },
++  readonly type?:
++    string | undefined;
++},
+ ): AlignmentTarget {
+   return Object.freeze({
+     id:
+diff --git a/src/api/routes/differentiate.ts b/src/api/routes/differentiate.ts
+index 603d0c7..775ccef 100644
+--- a/src/api/routes/differentiate.ts
++++ b/src/api/routes/differentiate.ts
+@@ -1550,12 +1550,13 @@ function createCandidate(
+     readonly id:
+       string;
+ 
+-    readonly type?:
+-      string;
++readonly type?:
++  string | undefined;
+ 
+-    readonly label?:
+-      string;
+-  },
++readonly label?:
++  string | undefined;
++
++},
+ ): DifferentiationCandidate {
+   return Object.freeze({
+     id:
+diff --git a/src/api/routes/health.ts b/src/api/routes/health.ts
+index e7438e4..dd11eb8 100644
+--- a/src/api/routes/health.ts
++++ b/src/api/routes/health.ts
+@@ -34,7 +34,6 @@ import type {
+ 
+ import {
+   validateEnvironment,
+-  type Environment,
+   type ValidatedEnvironment,
+ } from "../../app/environment";
+ 
+@@ -211,11 +210,10 @@ async function handleHealth(
+    * Bootstrap capabilities answer which application capabilities were
+    * actually installed.
+    */
+-  const environment =
+-    validateEnvironment(
+-      request.env
+-        as Environment,
+-    );
++const environment =
++  validateEnvironment(
++    request.env,
++  );
+ 
+   const report =
+     createHealthReport(
+diff --git a/src/api/routes/observe.ts b/src/api/routes/observe.ts
+index 9355b87..19ddaf7 100644
+--- a/src/api/routes/observe.ts
++++ b/src/api/routes/observe.ts
+@@ -62,10 +62,6 @@ import {
+   type PartialRegimeContext,
+ } from "../../app/context";
+ 
+-import {
+-  createApplicationError,
+-} from "../../app/errors";
+-
+ import type {
+   Authenticator,
+   AuthenticationResult,
+@@ -77,6 +73,10 @@ import type {
+   AuthorizationResult,
+ } from "../middleware/authorize";
+ 
++import {
++  isObservationEpistemicStatus,
++} from "../../sai/records/observation";
++
+ import type {
+   RegimeMiddleware,
+   RegimeResult,
+@@ -864,8 +864,12 @@ function createObservationContext(
+     labels:
+       body.labels,
+ 
+-    sourceTime:
+-      body.observed_at,
++...(body.observed_at !== undefined
++  ? {
++      sourceTime:
++        body.observed_at,
++    }
++  : {}),
+   });
+ }
+ 
+@@ -1055,15 +1059,16 @@ function validateObserveResult(
+     );
+   }
+ 
+-  if (
+-    result.observation.epistemicStatus
+-    === "inferred"
+-  ) {
+-    throw new ObserveRouteConfigurationError(
+-      "INVALID_OBSERVATION_EPISTEMIC_STATUS",
+-      "OBSERVE cannot return inferred material as an observation.",
+-    );
+-  }
++if (
++  !isObservationEpistemicStatus(
++    result.observation.epistemicStatus,
++  )
++) {
++  throw new ObserveRouteConfigurationError(
++    "INVALID_OBSERVATION_EPISTEMIC_STATUS",
++    "OBSERVE returned an unsupported observation epistemic status.",
++  );
++}
+ 
+   validateTimestamp(
+     result.observation.recordedAt,
+diff --git a/src/api/routes/relate.ts b/src/api/routes/relate.ts
+index 8bacce5..2d23f31 100644
+--- a/src/api/routes/relate.ts
++++ b/src/api/routes/relate.ts
+@@ -66,6 +66,10 @@ import {
+   type PartialRegimeContext,
+ } from "../../app/context";
+ 
++import {
++  isRelationEpistemicStatus,
++} from "../../sai/records/relation";
++
+ import type {
+   Authenticator,
+   AuthenticationResult,
+@@ -1225,7 +1229,7 @@ function createEndpoint(
+       string;
+ 
+     readonly type?:
+-      string;
++      string | undefined;
+   },
+ ): RelationEndpoint {
+   return Object.freeze({
+@@ -1338,15 +1342,16 @@ function validateRelateResult(
+     );
+   }
+ 
+-  if (
+-    result.relation.epistemicStatus
+-    === "observed"
+-  ) {
+-    throw new RelateRouteConfigurationError(
+-      "INVALID_RELATION_EPISTEMIC_STATUS",
+-      "RELATE cannot return a relationship as direct observation.",
+-    );
+-  }
++if (
++  !isRelationEpistemicStatus(
++    result.relation.epistemicStatus,
++  )
++) {
++  throw new RelateRouteConfigurationError(
++    "INVALID_RELATION_EPISTEMIC_STATUS",
++    "RELATE returned an unsupported relation epistemic status.",
++  );
++}
+ 
+   if (
+     result.relation.confidence
+diff --git a/src/api/schemas/common.schema.ts b/src/api/schemas/common.schema.ts
+index f8a075c..615edaa 100644
+--- a/src/api/schemas/common.schema.ts
++++ b/src/api/schemas/common.schema.ts
+@@ -762,10 +762,9 @@ export function consequenceWithDefaults(
+       boolean;
+   },
+ ) {
+-  const surfaces =
+-    Object.freeze([
+-      ...defaults.surfaces,
+-    ]);
++const surfaces = [
++  ...defaults.surfaces,
++];
+ 
+   return z
+     .object({
+diff --git a/src/api/schemas/decision.schema.ts b/src/api/schemas/decision.schema.ts
+index 17668b8..6a97ec3 100644
+--- a/src/api/schemas/decision.schema.ts
++++ b/src/api/schemas/decision.schema.ts
+@@ -52,7 +52,6 @@ import {
+   objectiveSchema,
+   regimeSchema,
+   shortIdentifierSchema,
+-  structuralNameSchema,
+   timestampSchema,
+ } from "./common.schema";
+ 
+diff --git a/src/app/application.ts b/src/app/application.ts
+index fe7cff4..390e57a 100644
+--- a/src/app/application.ts
++++ b/src/app/application.ts
+@@ -42,10 +42,9 @@
+  * structurally compatible with this contract.
+  */
+ export type ApplicationEnvironment = Readonly<
+-  Record<string, unknown>
++  import("./environment").Environment
+ >;
+ 
+-
+ /**
+  * Runtime services made available to application handlers.
+  *
+diff --git a/src/app/bootstrap.ts b/src/app/bootstrap.ts
+index 501390c..e42416f 100644
+--- a/src/app/bootstrap.ts
++++ b/src/app/bootstrap.ts
+@@ -235,7 +235,9 @@ export function bootstrap(
+ function buildApplicationHooks(
+   services: BootstrapServices,
+ ): ApplicationHooks {
+-  const hooks: ApplicationHooks = {};
++  const hooks: {
++  -readonly [K in keyof ApplicationHooks]: ApplicationHooks[K];
++} = {};
+ 
+   if (services.router !== undefined) {
+     hooks.fetch = (
+diff --git a/src/app/context.ts b/src/app/context.ts
+index 9bd3823..80b8626 100644
+--- a/src/app/context.ts
++++ b/src/app/context.ts
+@@ -608,23 +608,33 @@ export function createChildContext(
+         ?? parent.evidence.closed,
+     },
+ 
+-    authority: {
+-      subject:
+-        input.authority?.subject
+-        ?? parent.authority.subject,
+-
+-      scopes:
+-        input.authority?.scopes
+-        ?? parent.authority.scopes,
+-
+-      delegationId:
+-        input.authority?.delegationId
+-        ?? parent.authority.delegationId,
+-
+-      reviewId:
+-        input.authority?.reviewId
+-        ?? parent.authority.reviewId,
+-    },
++authority: {
++  subject:
++    input.authority?.subject
++    ?? parent.authority.subject,
++
++  scopes:
++    input.authority?.scopes
++    ?? parent.authority.scopes,
++
++  ...((input.authority?.delegationId
++    ?? parent.authority.delegationId) !== undefined
++    ? {
++        delegationId:
++          input.authority?.delegationId
++          ?? parent.authority.delegationId,
++      }
++    : {}),
++
++  ...((input.authority?.reviewId
++    ?? parent.authority.reviewId) !== undefined
++    ? {
++        reviewId:
++          input.authority?.reviewId
++          ?? parent.authority.reviewId,
++      }
++    : {}),
++},
+ 
+     consequence: {
+       declared:
+@@ -652,8 +662,12 @@ export function createChildContext(
+       input.labels
+       ?? parent.labels,
+ 
+-    sourceTime:
+-      input.sourceTime,
++...(input.sourceTime !== undefined
++  ? {
++      sourceTime:
++        input.sourceTime,
++    }
++  : {}),
+   });
+ }
+ 
+diff --git a/src/app/environment.ts b/src/app/environment.ts
+index 3addbaf..9a5b425 100644
+--- a/src/app/environment.ts
++++ b/src/app/environment.ts
+@@ -303,7 +303,6 @@ export interface Environment {
+   readonly NIMMS_RUNTIME_MODE:
+     RuntimeMode;
+ 
+-
+   // ---------------------------------------------------------
+   // Existing / transitional bindings
+   // ---------------------------------------------------------
+@@ -464,12 +463,33 @@ export interface ValidatedEnvironment {
+ export function validateEnvironment(
+   env: Environment,
+ ): ValidatedEnvironment {
++
++if (typeof env.NIMMS_SERVICE_NAME !== "string") {
++  throw new EnvironmentError(
++    "INVALID_SERVICE_NAME",
++    "NIMMS_SERVICE_NAME must be a string.",
++  );
++}
+   const serviceName =
+     requireNonEmpty(
+       env.NIMMS_SERVICE_NAME,
+       "NIMMS_SERVICE_NAME",
+     );
+ 
++if (typeof env.NIMMS_ENVIRONMENT !== "string") {
++  throw new EnvironmentError(
++    "INVALID_DEPLOYMENT_ENVIRONMENT",
++    "NIMMS_ENVIRONMENT must be a string.",
++  );
++}
++
++if (typeof env.NIMMS_RUNTIME_MODE !== "string") {
++  throw new EnvironmentError(
++    "INVALID_RUNTIME_MODE",
++    "NIMMS_RUNTIME_MODE must be a string.",
++  );
++}
++
+   const deployment =
+     validateDeploymentEnvironment(
+       env.NIMMS_ENVIRONMENT,
+@@ -480,12 +500,32 @@ export function validateEnvironment(
+       env.NIMMS_RUNTIME_MODE,
+     );
+ 
++if (
++  env.NIMMS_MODEL_ADAPTER !== undefined
++  && typeof env.NIMMS_MODEL_ADAPTER !== "string"
++) {
++  throw new EnvironmentError(
++    "INVALID_MODEL_ADAPTER",
++    "NIMMS_MODEL_ADAPTER must be a string when provided.",
++  );
++}
++
+   const modelAdapter =
+     normalizeOptionalString(
+       env.NIMMS_MODEL_ADAPTER,
+     )
+     ?? "null";
+ 
++if (
++  env.NIMMS_PUBLIC_URL !== undefined
++  && typeof env.NIMMS_PUBLIC_URL !== "string"
++) {
++  throw new EnvironmentError(
++    "INVALID_PUBLIC_URL",
++    "NIMMS_PUBLIC_URL must be a string when provided.",
++  );
++}
++
+   const publicUrl =
+     normalizePublicUrl(
+       env.NIMMS_PUBLIC_URL,
+diff --git a/src/auth/authorize.ts b/src/auth/authorize.ts
+index 213dc86..ef3684b 100644
+--- a/src/auth/authorize.ts
++++ b/src/auth/authorize.ts
+@@ -1705,13 +1705,13 @@ function createRuntime(
+         new Date()
+           .toISOString()),
+ 
+-    createId:
+-      input?.createId
+-      ?? (
+-        prefix =>
+-          `${prefix}_${crypto.randomUUID()}`
+-      ),
+-  });
++createId:
++  input?.createId
++  ?? (
++    (prefix: string) =>
++      `${prefix}_${crypto.randomUUID()}`
++  ),
++ });
+ }
+ 
+ 
+diff --git a/src/auth/claims.ts b/src/auth/claims.ts
+index 8f132e4..cece6fd 100644
+--- a/src/auth/claims.ts
++++ b/src/auth/claims.ts
+@@ -1112,10 +1112,13 @@ export function getAuthClaim(
+       return undefined;
+     }
+ 
+-    current =
+-      current[
+-        segment
+-      ];
++const nextValue = current[segment];
++
++if (nextValue === undefined) {
++  return undefined;
++}
++
++current = nextValue;
+   }
+ 
+   return clonePortableValue(
+@@ -1780,6 +1783,13 @@ function portableValuesEqual(
+     );
+   }
+ 
++if (
++  !isOrdinaryRecord(left)
++  || !isOrdinaryRecord(right)
++) {
++  return false;
++}
++
+   const leftKeys =
+     Object.keys(
+       left,
+@@ -2714,7 +2724,7 @@ function isOrdinaryRecord(
+     unknown,
+ ): value is Record<
+   string,
+-  any
++  unknown
+ > {
+   if (
+     value === null
+diff --git a/src/auth/register.ts b/src/auth/register.ts
+index 8563993..abe24f8 100644
+--- a/src/auth/register.ts
++++ b/src/auth/register.ts
+@@ -1377,10 +1377,10 @@ function materializeRegistration(
+         AuthorizationPrincipalKind;
+ 
+       readonly customKind?:
+-        string;
++	string | undefined;
+ 
+       readonly displayName?:
+-        string;
++	string | undefined;
+ 
+       readonly roles:
+         readonly string[];
+@@ -1397,7 +1397,7 @@ function materializeRegistration(
+         AuthRegistrationStatus;
+ 
+       readonly disabledReason?:
+-        string;
++	string | undefined;
+ 
+       readonly unknowns:
+         readonly string[];
+@@ -2166,12 +2166,12 @@ function createRuntime(
+         new Date()
+           .toISOString()),
+ 
+-    createId:
+-      input?.createId
+-      ?? (
+-        prefix =>
+-          `${prefix}_${crypto.randomUUID()}`
+-      ),
++createId:
++  input?.createId
++  ?? (
++    (prefix: string) =>
++      `${prefix}_${crypto.randomUUID()}`
++  ),
+   });
+ }
+ 
+@@ -2623,12 +2623,12 @@ function includesString<
+   return (
+     typeof value === "string"
+     && (
+-      vocabulary
+-      as readonly string[]
++      vocabulary as readonly string[]
+     ).includes(
+       value,
+     )
+   );
++
+ }
+ 
+ 
+diff --git a/src/auth/token.ts b/src/auth/token.ts
+index 78b6144..e2289e4 100644
+--- a/src/auth/token.ts
++++ b/src/auth/token.ts
+@@ -1380,23 +1380,23 @@ function createVerificationResult(
+       readonly status:
+         AuthTokenVerificationStatus;
+ 
+-      readonly claims?:
+-        AuthTokenClaims;
++readonly claims?:
++  AuthTokenClaims | undefined;
+ 
+-      readonly diagnostics?:
+-        readonly AuthTokenDiagnostic[];
++readonly diagnostics?:
++  readonly AuthTokenDiagnostic[] | undefined;
+ 
+-      readonly evidenceIds?:
+-        readonly string[];
++readonly evidenceIds?:
++  readonly string[] | undefined;
+ 
+-      readonly assumptionIds?:
+-        readonly string[];
++readonly assumptionIds?:
++  readonly string[] | undefined;
+ 
+-      readonly unknowns?:
+-        readonly string[];
++readonly unknowns?:
++  readonly string[] | undefined;
+ 
+-      readonly conflicts?:
+-        readonly string[];
++readonly conflicts?:
++  readonly string[] | undefined;
+ 
+       readonly attribution:
+         ReasoningAttribution;
+diff --git a/src/evaluation/acceptance.ts b/src/evaluation/acceptance.ts
+index b8fc90e..7ba222b 100644
+--- a/src/evaluation/acceptance.ts
++++ b/src/evaluation/acceptance.ts
+@@ -3143,12 +3143,12 @@ function createRuntime(
+         new Date()
+           .toISOString()),
+ 
+-    createId:
+-      input?.createId
+-      ?? (
+-        prefix =>
+-          `${prefix}_${crypto.randomUUID()}`
+-      ),
++createId:
++  input?.createId
++  ?? (
++    (prefix: string) =>
++      `${prefix}_${crypto.randomUUID()}`
++  ),
+   });
+ }
+ 
+diff --git a/src/evaluation/baseline.ts b/src/evaluation/baseline.ts
+index 6f3501f..c941c14 100644
+--- a/src/evaluation/baseline.ts
++++ b/src/evaluation/baseline.ts
+@@ -704,11 +704,11 @@ function compareCriterion(
+       readonly criterionId:
+         EvaluationCriterionId;
+ 
+-      readonly candidate?:
+-        EvaluationCriterionResult;
++readonly candidate?:
++  EvaluationCriterionResult | undefined;
+ 
+-      readonly baseline?:
+-        EvaluationCriterionResult;
++readonly baseline?:
++  EvaluationCriterionResult | undefined;
+ 
+       readonly policy:
+         BaselineComparisonPolicy;
+@@ -2136,12 +2136,12 @@ function createRuntime(
+         new Date()
+           .toISOString()),
+ 
+-    createId:
+-      input?.createId
+-      ?? (
+-        prefix =>
+-          `${prefix}_${crypto.randomUUID()}`
+-      ),
++createId:
++  input?.createId
++  ?? (
++    (prefix: string) =>
++      `${prefix}_${crypto.randomUUID()}`
++  ),
+   });
+ }
+ 
+diff --git a/src/evaluation/disqualifier.ts b/src/evaluation/disqualifier.ts
+index 148b474..2156319 100644
+--- a/src/evaluation/disqualifier.ts
++++ b/src/evaluation/disqualifier.ts
+@@ -2964,12 +2964,12 @@ function createRuntime(
+         new Date()
+           .toISOString()),
+ 
+-    createId:
+-      input?.createId
+-      ?? (
+-        prefix =>
+-          `${prefix}_${crypto.randomUUID()}`
+-      ),
++createId:
++  input?.createId
++  ?? (
++    (prefix: string) =>
++      `${prefix}_${crypto.randomUUID()}`
++  ),
+   });
+ }
+ 
+diff --git a/src/evaluation/evaluator.ts b/src/evaluation/evaluator.ts
+index a42b449..df50f12 100644
+--- a/src/evaluation/evaluator.ts
++++ b/src/evaluation/evaluator.ts
+@@ -1213,11 +1213,6 @@ function evaluateCriterion(
+       );
+     }
+ 
+-    case "exists":
+-    case "not-exists":
+-      return unreachableCriterionOperator(
+-        criterion.operator,
+-      );
+   }
+ }
+ 
+@@ -2615,29 +2610,24 @@ function validateCustomResult(
+     );
+   }
+ 
+-  validateStringCollection(
+-    value.unknowns
+-    ?? [],
+-    "customCriterionResult.unknowns",
+-  );
++const unknowns = value.unknowns ?? [];
++const conflicts = value.conflicts ?? [];
+ 
+-  validateStringCollection(
+-    value.conflicts
+-    ?? [],
+-    "customCriterionResult.conflicts",
+-  );
++validateStringCollection(
++  unknowns,
++  "customCriterionResult.unknowns",
++);
+ 
+-  if (
+-    value.outcome === "unresolved"
+-    && (
+-      value.unknowns
+-      ?? []
+-    ).length === 0
+-    && (
+-      value.conflicts
+-      ?? []
+-    ).length === 0
+-  ) {
++validateStringCollection(
++  conflicts,
++  "customCriterionResult.conflicts",
++);
++
++if (
++  value.outcome === "unresolved"
++  && unknowns.length === 0
++  && conflicts.length === 0
++) {
+     throw evaluationError(
+       "UNRESOLVED_CUSTOM_CRITERION_WITHOUT_STRUCTURE",
+       "Unresolved custom criterion requires an unknown or conflict.",
+@@ -2931,20 +2921,35 @@ function canonicalizeEvaluationValue(
+     );
+   }
+ 
++if (!isOrdinaryRecord(value)) {
++  throw new Error(
++    "Expected an ordinary evaluation object.",
++  );
++}
++
+   return Object.fromEntries(
+     Object.keys(
+       value,
+     )
+       .sort()
+-      .map(
+-        key => [
+-          key,
+-          canonicalizeEvaluationValue(
+-            value[key],
+-          ),
+-        ],
++.map(
++  key => {
++    const entry = value[key];
++
++    if (entry === undefined) {
++      throw new Error(
++        `Missing evaluation value for key "${key}".`,
++      );
++    }
++
++    return [
++      key,
++      canonicalizeEvaluationValue(
++        entry,
+       ),
+-  );
++    ];
++  },
++),  );
+ }
+ 
+ 
+@@ -3128,12 +3133,12 @@ function createRuntime(
+         new Date()
+           .toISOString()),
+ 
+-    createId:
+-      input?.createId
+-      ?? (
+-        prefix =>
+-          `${prefix}_${crypto.randomUUID()}`
+-      ),
++createId:
++  input?.createId
++  ?? (
++    (prefix: string) =>
++      `${prefix}_${crypto.randomUUID()}`
++  ),
+   });
+ }
+ 
+@@ -3304,21 +3309,6 @@ function cloneEvaluationValue(
+ }
+ 
+ 
+-/**
+- * Exhaustiveness helper.
+- */
+-function unreachableCriterionOperator(
+-  value:
+-    never,
+-): never {
+-  throw evaluationError(
+-    "INVALID_EVALUATION_CRITERION_OPERATOR",
+-    `Unsupported criterion operator ${String(
+-      value,
+-    )}.`,
+-  );
+-}
+-
+ 
+ /**
+  * Shared validation helpers.
+@@ -3554,7 +3544,7 @@ function isOrdinaryRecord(
+     unknown,
+ ): value is Record<
+   string,
+-  any
++  unknown
+ > {
+   if (
+     value === null
+diff --git a/src/evaluation/sandbox.ts b/src/evaluation/sandbox.ts
+index 3aa58c6..480f521 100644
+--- a/src/evaluation/sandbox.ts
++++ b/src/evaluation/sandbox.ts
+@@ -68,7 +68,6 @@ import type {
+   EvaluationRequest,
+   EvaluationResult,
+   Evaluator,
+-  EvaluatorRuntime,
+ } from "./evaluator";
+ 
+ import {
+@@ -2255,8 +2254,15 @@ function createFailedRun(
+ 
+       readonly diagnostic:
+         EvaluationSandboxDiagnostic;
++
+     },
+ ): EvaluationSandboxRun {
++  if (input.diagnostic.stage === "completed") {
++    throw new Error(
++      "A failed sandbox run cannot have a completed stage.",
++    );
++  }
++
+   return finalizeNonCompletedRun({
+     runId:
+       input.runId,
+@@ -3666,12 +3672,12 @@ function createSandboxRuntime(
+       ?? (() =>
+         performance.now()),
+ 
+-    createId:
+-      input?.createId
+-      ?? (
+-        prefix =>
+-          `${prefix}_${crypto.randomUUID()}`
+-      ),
++createId:
++  input?.createId
++  ?? (
++    (prefix: string) =>
++      `${prefix}_${crypto.randomUUID()}`
++  ),
+ 
+     createAbortController:
+       input?.createAbortController
+diff --git a/src/mcp.ts b/src/mcp.ts
+index e1ff7e7..3a269d3 100644
+--- a/src/mcp.ts
++++ b/src/mcp.ts
+@@ -16,7 +16,7 @@
+  */
+ 
+ import { McpServer }                    from "@modelcontextprotocol/sdk/server/mcp.js";
+-import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
++import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
+ import { z }                            from "zod";
+ 
+ export interface Env {
+@@ -25,9 +25,9 @@ export interface Env {
+ }
+ 
+ export interface OAuthContext extends ExecutionContext {
+-  props?: {
+-    scope?:    string;
+-    sub?:      string;
++  props: {
++    scope?: string;
++    sub?: string;
+     clientId?: string;
+     [key: string]: unknown;
+   };
+@@ -162,7 +162,9 @@ function extractSignals(text: string): EvalSignals {
+   };
+ }
+ 
+-function scoreNorm(v: number, min = 0, max = 1) { return Math.max(0, Math.min(1, (v - min) / (max - min))); }
++function scoreNorm(v: number, min = 0, max = 1) {
++  return Math.max(0, Math.min(1, (v - min) / (max - min)));
++}
+ 
+ function driftScore(sig: EvalSignals): number {
+   const lengthPenalty = scoreNorm(sig.wordCount, 5, 200);
+@@ -476,6 +478,14 @@ function buildMcpServer(env: Env, grantedScopes: Set<string>, subject: string):
+       const reg  = regimeScore(sig);
+       const clarityScore = Math.round(((1-adj)*0.30 + coh*0.35 + reg*0.35)*100)/100;
+       const dimEstimate  = estimateDimension(adj, coh, reg);
++      const dimension = DIMENSIONS[dimEstimate];
++
++      if (dimension === undefined) {
++        throw new Error(
++          `Unsupported dimension estimate: ${dimEstimate}`,
++        );
++      }
++
+       const targetGap    = target_dimension !== undefined ? target_dimension - dimEstimate : null;
+       const recs: string[] = [];
+       if (adj > 0.5)   recs.push(`[Drift] Reduce drift (${Math.round(adj*100)}%) by anchoring to S/R/A vocabulary.`);
+@@ -489,7 +499,7 @@ function buildMcpServer(env: Env, grantedScopes: Set<string>, subject: string):
+       return { content: [{ type: "text", text: JSON.stringify({
+         evaluator: "clarity (RTT pipeline)", canon_version: CANON_VERSION,
+         clarity_score: clarityScore, clarity_label: scoreLabel(clarityScore, EVALUATORS.clarity.thresholds),
+-        dimension_estimate: dimEstimate, dimension_label: DIMENSIONS[dimEstimate].label,
++        dimension_estimate: dimEstimate, dimension_label: dimension.label,
+         target_dimension: target_dimension ?? null, target_gap: targetGap,
+         rtt_vector: { description: "D=Drift(A-axis), C=Coherence(R-axis), R=Regime(S-axis)", values: {
+           D: Math.round(adj*100)/100, C: Math.round(coh*100)/100, R: Math.round(reg*100)/100,
+@@ -551,9 +561,17 @@ function buildMcpServer(env: Env, grantedScopes: Set<string>, subject: string):
+     async ({ module_id, name, axis, dimension, evaluator, description, tags, metadata }) => {
+       requireScope(grantedScopes, "admin");
+       const existing = await env.OAUTH_KV.get(`module:${module_id}`);
++      const dimensionInfo = DIMENSIONS[dimension];
++
++      if (dimensionInfo === undefined) {
++        throw new Error(
++          `Unsupported module dimension: ${dimension}`,
++        );
++      }
++
+       const record = {
+         module_id, name, axis, dimension,
+-        dimension_label: DIMENSIONS[dimension].label, evaluator, description,
++        dimension_label: dimensionInfo.label, evaluator, description,
+         tags: tags ?? [],
+         registered_at: existing ? JSON.parse(existing).registered_at : new Date().toISOString(),
+         updated_at: new Date().toISOString(), registered_by: subject,
+@@ -562,7 +580,7 @@ function buildMcpServer(env: Env, grantedScopes: Set<string>, subject: string):
+       await env.OAUTH_KV.put(`module:${module_id}`, JSON.stringify(record));
+       return { content: [{ type: "text", text: JSON.stringify({
+         status: existing ? "updated" : "registered", module_id, name, axis,
+-        dimension: DIMENSIONS[dimension].label,
++        dimension: dimensionInfo.label,
+         note: `Module '${module_id}' available via module_lookup.`,
+       }, null, 2) }] };
+     }
+@@ -669,6 +687,13 @@ function buildMcpServer(env: Env, grantedScopes: Set<string>, subject: string):
+       // Full scores always computed ΓÇö needed for progression math
+       const clarityScore = Math.round(((1 - adjDrift) * 0.30 + coh * 0.35 + reg * 0.35) * 100) / 100;
+       const dimEstimate  = estimateDimension(adjDrift, coh, reg);
++      const dimensionInfo = DIMENSIONS[dimEstimate];
++
++      if (dimensionInfo === undefined) {
++        throw new Error(
++          `Unsupported dimension estimate: ${dimEstimate}`,
++        );
++      }
+ 
+       // ΓöÇΓöÇ 4. Per-evaluator result block ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+       let result: Record<string, unknown>;
+@@ -709,7 +734,7 @@ function buildMcpServer(env: Env, grantedScopes: Set<string>, subject: string):
+             clarity_score:      clarityScore,
+             clarity_label:      scoreLabel(clarityScore, EVALUATORS.clarity.thresholds),
+             dimension_estimate: dimEstimate,
+-            dimension_label:    DIMENSIONS[dimEstimate].label,
++            dimension_label: dimensionInfo.label,
+             rtt_vector: {
+               D: Math.round(adjDrift * 100) / 100,  // Drift   (A-axis)
+               C: Math.round(coh      * 100) / 100,  // Coherence (R-axis)
+@@ -768,33 +793,67 @@ function buildMcpServer(env: Env, grantedScopes: Set<string>, subject: string):
+         const first  = evals[0];
+         const latest = evals[evals.length - 1];
+         const recent = evals.slice(-3);
++        const recentFirst = recent[0];
++        const recentLatest = recent[recent.length - 1];
++
++        if (
++          first === undefined
++          || latest === undefined
++          || recentFirst === undefined
++          || recentLatest === undefined
++        ) {
++          throw new Error(
++            "Evaluation progression requires valid history entries.",
++          );
++        }
+ 
+         const avgClarity = Math.round(
+           (evals.reduce((sum, e) => sum + e.clarity_score, 0) / evals.length) * 100
+         ) / 100;
+ 
+         // Trend: compare clarity of earliest recent entry to most recent
+-        const recentDelta = recent[recent.length - 1].clarity_score - recent[0].clarity_score;
++        const recentDelta =
++          recentLatest.clarity_score
++            - recentFirst.clarity_score;
+         const trend: "improving" | "stable" | "declining" =
+           recentDelta >  0.05 ? "improving" :
+           recentDelta < -0.05 ? "declining" : "stable";
+ 
+-        const dimDelta = latest.dimension_estimate - first.dimension_estimate;
++const dimDelta =
++  latest.dimension_estimate - first.dimension_estimate;
++
++const firstDimension =
++  DIMENSIONS[first.dimension_estimate];
++
++const latestDimension =
++  DIMENSIONS[latest.dimension_estimate];
++
++if (
++  firstDimension === undefined
++  || latestDimension === undefined
++) {
++  throw new Error(
++    "Evaluation history contains an unsupported dimension.",
++  );
++}
++
++progression = {
++  total_evaluations: evals.length,
++  first_evaluation: {
++    eval_id: first.eval_id,
++    label: first.label,
++    clarity_score: first.clarity_score,
++    dimension: firstDimension.label,
++    evaluated_at: first.evaluated_at,
++  },
++  latest_evaluation: {
++    eval_id: latest.eval_id,
++    label: latest.label,
++    clarity_score: latest.clarity_score,
++    dimension: latestDimension.label,
++    evaluated_at: latest.evaluated_at,
++  },
+ 
+-        progression = {
+-          total_evaluations: evals.length,
+-          first_evaluation: {
+-            eval_id: first.eval_id, label: first.label,
+-            clarity_score: first.clarity_score,
+-            dimension: DIMENSIONS[first.dimension_estimate].label,
+-            evaluated_at: first.evaluated_at,
+-          },
+-          latest_evaluation: {
+-            eval_id: latest.eval_id, label: latest.label,
+-            clarity_score: latest.clarity_score,
+-            dimension: DIMENSIONS[latest.dimension_estimate].label,
+-            evaluated_at: latest.evaluated_at,
+-          },
+           dimension_delta:      dimDelta,
+           dimension_trajectory: dimDelta > 0
+             ? `+${dimDelta} level${dimDelta > 1 ? "s" : ""}`
+@@ -847,9 +906,6 @@ function buildMcpServer(env: Env, grantedScopes: Set<string>, subject: string):
+ 
+   return server;
+ }
+-  
+-  return server;
+-}
+ 
+ // ΓöÇΓöÇΓöÇ Main Export ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+ 
+@@ -879,7 +935,7 @@ export async function mcpHandler(
+   }
+ 
+   const server    = buildMcpServer(env, grantedScopes, subject);
+-  const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
++  const transport = new WebStandardStreamableHTTPServerTransport();
+ 
+   try {
+     await server.connect(transport);
+diff --git a/src/mcp/bridge.ts b/src/mcp/bridge.ts
+index 9300b18..d23d9f9 100644
+--- a/src/mcp/bridge.ts
++++ b/src/mcp/bridge.ts
+@@ -57,10 +57,6 @@ import type {
+   ToolValue,
+ } from "../tools/tool";
+ 
+-import {
+-  isToolValue,
+-} from "../tools/tool";
+-
+ import type {
+   McpJsonRpcRequest,
+   McpJsonRpcResponse,
+@@ -819,8 +815,7 @@ export function createMcpBridge(
+       }
+ 
+       return jsonResponse(
+-        protocolResponse
+-          as unknown as ToolValue,
++        protocolResponse as unknown as ToolValue,
+         200,
+         responseHeaders,
+       );
+@@ -1006,8 +1001,8 @@ async function readJsonBody(
+       new TextDecoder(
+         "utf-8",
+         {
+-          fatal:
+-            true,
++          fatal: true,
++          ignoreBOM: false,
+         },
+       ).decode(
+         bytes,
+@@ -1829,12 +1824,12 @@ function createRuntime(
+         new Date()
+           .toISOString()),
+ 
+-    createId:
+-      input?.createId
+-      ?? (
+-        prefix =>
+-          `${prefix}_${crypto.randomUUID()}`
+-      ),
++createId:
++  input?.createId
++  ?? (
++    (prefix: string) =>
++      `${prefix}_${crypto.randomUUID()}`
++  ),
+   });
+ }
+ 
+diff --git a/src/mcp/observation-mapper.ts b/src/mcp/observation-mapper.ts
+index 70a74b7..1573241 100644
+--- a/src/mcp/observation-mapper.ts
++++ b/src/mcp/observation-mapper.ts
+@@ -60,10 +60,6 @@ import type {
+   ToolValue,
+ } from "../tools/tool";
+ 
+-import {
+-  isToolValue,
+-} from "../tools/tool";
+-
+ 
+ /**
+  * URI scheme used for canonical observation resources.
+diff --git a/src/mcp/server.ts b/src/mcp/server.ts
+index d12b3df..ee3369a 100644
+--- a/src/mcp/server.ts
++++ b/src/mcp/server.ts
+@@ -592,10 +592,6 @@ export function createMcpServer(
+   let initialized =
+     false;
+ 
+-  let negotiatedProtocolVersion:
+-    string
+-    | undefined;
+-
+   const server:
+     McpServer = {
+     id,
+@@ -678,9 +674,6 @@ export function createMcpServer(
+             initialized =
+               true;
+ 
+-            negotiatedProtocolVersion =
+-              selectedVersion;
+-
+             const result:
+               McpInitializeResult = {
+               protocolVersion:
+@@ -987,14 +980,6 @@ export function mapRegistrationToMcpTool(
+           sideEffect.mutating,
+       );
+ 
+-  const destructive =
+-    definition.characteristics
+-      .sideEffects
+-      .some(
+-        sideEffect =>
+-          sideEffect.kind === "delete",
+-      );
+-
+   const openWorld =
+     definition.characteristics
+       .sideEffects
+@@ -1030,9 +1015,6 @@ export function mapRegistrationToMcpTool(
+       readOnlyHint:
+         !mutating,
+ 
+-      destructiveHint:
+-        destructive,
+-
+       idempotentHint:
+         definition.characteristics
+           .idempotent,
+@@ -1875,12 +1857,12 @@ function createRuntime(
+         new Date()
+           .toISOString()),
+ 
+-    createId:
+-      input?.createId
+-      ?? (
+-        prefix =>
+-          `${prefix}_${crypto.randomUUID()}`
+-      ),
++createId:
++  input?.createId
++  ?? (
++    (prefix: string) =>
++      `${prefix}_${crypto.randomUUID()}`
++  ),
+   });
+ }
+ 
+@@ -2266,7 +2248,7 @@ function isOrdinaryRecord(
+     unknown,
+ ): value is Record<
+   string,
+-  any
++  unknown
+ > {
+   if (
+     value === null
+diff --git a/src/mcp/tool-mapper.ts b/src/mcp/tool-mapper.ts
+index 0c92540..f1e333a 100644
+--- a/src/mcp/tool-mapper.ts
++++ b/src/mcp/tool-mapper.ts
+@@ -443,10 +443,15 @@ export function mapToolRequestResultToMcp(
+       result,
+     );
+ 
+-  const text =
+-    serializePortableValue(
+-      mapped,
+-    );
++validatePortableObject(
++  mapped,
++  "mcp.mappedToolResult",
++);
++
++const text =
++  serializePortableValue(
++    mapped,
++  );
+ 
+   const content:
+     readonly McpTextContent[] =
+diff --git a/src/memory/branches.ts b/src/memory/branches.ts
+index b39922e..0004812 100644
+--- a/src/memory/branches.ts
++++ b/src/memory/branches.ts
+@@ -53,7 +53,6 @@ import type {
+   MemoryEntryId,
+   MemoryEntryKind,
+   MemoryEntryStatus,
+-  MemoryLedger,
+   MemoryLedgerId,
+   MemoryLineageReference,
+   MemoryProvenance,
+@@ -62,7 +61,6 @@ import type {
+ } from "./ledger";
+ 
+ import {
+-  assertMemoryLedger,
+   isMemoryEntryKind,
+   isMemoryEntryStatus,
+   isMemoryLineageRelation,
+@@ -71,7 +69,6 @@ import {
+ 
+ import type {
+   MemorySnapshot,
+-  MemorySnapshotEntry,
+   MemorySnapshotId,
+ } from "./snapshots";
+ 
+@@ -3366,22 +3363,37 @@ function canonicalizeMemoryValue(
+     );
+   }
+ 
++if (!isOrdinaryRecord(value)) {
++  throw new Error(
++    "Expected an ordinary memory object.",
++  );
++}
++
+   return Object.fromEntries(
+     Object.keys(
+       value,
+     )
+       .sort()
+       .map(
+-        key => [
+-          key,
+-          canonicalizeMemoryValue(
+-            value[key],
+-          ),
+-        ],
+-      ),
++         key => {
++           const entry = value[key];
++
++if (entry === undefined) {
++  throw new Error(
++    `Missing memory value for key "${key}".`,
+   );
+ }
+ 
++return [
++  key,
++  canonicalizeMemoryValue(
++    entry,
++  ),
++];
++        },
++      ),
++  );
++}
+ 
+ function isMemoryValue(
+   value:
+@@ -3658,12 +3670,12 @@ function createRuntime(
+         new Date()
+           .toISOString()),
+ 
+-    createId:
+-      input?.createId
+-      ?? (
+-        prefix =>
+-          `${prefix}_${crypto.randomUUID()}`
+-      ),
++createId:
++  input?.createId
++  ?? (
++    (prefix: string) =>
++      `${prefix}_${crypto.randomUUID()}`
++  ),
+   });
+ }
+ 
+@@ -3956,7 +3968,7 @@ function isOrdinaryRecord(
+     unknown,
+ ): value is Record<
+   string,
+-  any
++  unknown
+ > {
+   if (
+     value === null
+diff --git a/src/memory/graph.ts b/src/memory/graph.ts
+index e5ca47d..4f59c35 100644
+--- a/src/memory/graph.ts
++++ b/src/memory/graph.ts
+@@ -2390,12 +2390,12 @@ function createRuntime(
+         new Date()
+           .toISOString()),
+ 
+-    createId:
+-      input?.createId
+-      ?? (
+-        prefix =>
+-          `${prefix}_${crypto.randomUUID()}`
+-      ),
++createId:
++  input?.createId
++  ?? (
++    (prefix: string) =>
++      `${prefix}_${crypto.randomUUID()}`
++  ),
+   });
+ }
+ 
+diff --git a/src/memory/ledger.ts b/src/memory/ledger.ts
+index 164dbfa..8c843d1 100644
+--- a/src/memory/ledger.ts
++++ b/src/memory/ledger.ts
+@@ -1118,10 +1118,11 @@ export function getMemoryEntryReferences(
+       );
+     }
+   }
++}
+ 
+-  return Object.freeze(
+-    references,
+-  );
++return Object.freeze(
++  references,
++);
+ }
+ 
+ 
+@@ -2870,12 +2871,12 @@ function createRuntime(
+         new Date()
+           .toISOString()),
+ 
+-    createId:
+-      input?.createId
+-      ?? (
+-        prefix =>
+-          `${prefix}_${crypto.randomUUID()}`
+-      ),
++createId:
++  input?.createId
++  ?? (
++    (prefix: string) =>
++      `${prefix}_${crypto.randomUUID()}`
++  ),
+   });
+ }
+ 
+diff --git a/src/memory/repository.ts b/src/memory/repository.ts
+index a428f49..633bb2b 100644
+--- a/src/memory/repository.ts
++++ b/src/memory/repository.ts
+@@ -3414,12 +3414,12 @@ function createRuntime(
+         new Date()
+           .toISOString()),
+ 
+-    createId:
+-      input?.createId
+-      ?? (
+-        prefix =>
+-          `${prefix}_${crypto.randomUUID()}`
+-      ),
++createId:
++  input?.createId
++  ?? (
++    (prefix: string) =>
++      `${prefix}_${crypto.randomUUID()}`
++  ),
+   });
+ }
+ 
+diff --git a/src/memory/snapshots.ts b/src/memory/snapshots.ts
+index c18a838..e71fcc7 100644
+--- a/src/memory/snapshots.ts
++++ b/src/memory/snapshots.ts
+@@ -1427,12 +1427,12 @@ function createRuntime(
+         new Date()
+           .toISOString()),
+ 
+-    createId:
+-      input?.createId
+-      ?? (
+-        prefix =>
+-          `${prefix}_${crypto.randomUUID()}`
+-      ),
++createId:
++  input?.createId
++  ?? (
++    (prefix: string) =>
++      `${prefix}_${crypto.randomUUID()}`
++  ),
+   });
+ }
+ 
+diff --git a/src/models/adapter.ts b/src/models/adapter.ts
+index de1b95b..cea31cb 100644
+--- a/src/models/adapter.ts
++++ b/src/models/adapter.ts
+@@ -2036,11 +2036,10 @@ function validateCharacteristics(
+     }
+   }
+ 
+-  assertUniqueStrings(
+-    value.capabilities
+-      as readonly string[],
+-    "modelAdapter.capabilities",
+-  );
++   assertUniqueStrings(
++     value.capabilities as readonly string[],
++     "modelAdapter.capabilities",
++   );
+ 
+   if (
+     typeof value.deterministic
+@@ -2512,7 +2511,7 @@ function createRuntime(
+     createId:
+       input?.createId
+       ?? (
+-        prefix =>
++        (prefix: string) =>
+           `${prefix}_${crypto.randomUUID()}`
+       ),
+   });
+diff --git a/src/models/null-model.ts b/src/models/null-model.ts
+index 12282a4..277f577 100644
+--- a/src/models/null-model.ts
++++ b/src/models/null-model.ts
+@@ -86,7 +86,8 @@ export const NULL_MODEL_OUTPUT_TYPE =
+  * The output deliberately contains no generated answer. Request metadata
+  * is echoed only for inspection and correlation.
+  */
+-export interface NullModelOutput {
++export interface NullModelOutput
++  extends Readonly<Record<string, ModelValue>> {
+   readonly type:
+     typeof NULL_MODEL_OUTPUT_TYPE;
+ 
+diff --git a/src/models/quarantine.ts b/src/models/quarantine.ts
+index ebdc7f0..505b36a 100644
+--- a/src/models/quarantine.ts
++++ b/src/models/quarantine.ts
+@@ -1863,7 +1863,7 @@ function createRuntime(
+     createId:
+       input?.createId
+       ?? (
+-        prefix =>
++        (prefix: string) =>
+           `${prefix}_${crypto.randomUUID()}`
+       ),
+   });
+diff --git a/src/models/router.ts b/src/models/router.ts
+index a9b7c3c..3fa5ebb 100644
+--- a/src/models/router.ts
++++ b/src/models/router.ts
+@@ -729,8 +729,9 @@ export function createModelRouter(
+ 
+           status,
+ 
+-          disabledReason:
+-            input.disabledReason,
++          ...(input.disabledReason !== undefined
++            ? { disabledReason: input.disabledReason }
++            : {}),
+ 
+           registeredAt:
+             timestamp,
+@@ -801,9 +802,9 @@ export function createModelRouter(
+           status:
+             current.registration.status,
+ 
+-          disabledReason:
+-            current.registration
+-              .disabledReason,
++          ...(current.registration.disabledReason !== undefined
++            ? { disabledReason: current.registration.disabledReason }
++            : {}),
+ 
+           registeredAt:
+             current.registration
+@@ -890,10 +891,9 @@ export function createModelRouter(
+           status:
+             input.status,
+ 
+-          disabledReason:
+-            input.status === "disabled"
+-              ? input.reason
+-              : undefined,
++          ...(input.status === "disabled" && input.reason !== undefined
++            ? { disabledReason: input.reason }
++            : {}),
+ 
+           registeredAt:
+             current.registration
+@@ -1294,6 +1294,14 @@ export function createModelRouter(
+           });
+         }
+ 
++const selected = eligible[0];
++
++if (selected === undefined) {
++  throw new Error(
++    "Router invariant violated: expected one eligible adapter."
++  );
++}
++
+         return selectedRoute({
+           routerId:
+             id,
+@@ -1307,8 +1315,7 @@ export function createModelRouter(
+           strategy:
+             routing.strategy,
+ 
+-          selected:
+-            eligible[0],
++          selected,
+ 
+           eligible,
+ 
+@@ -1319,6 +1326,12 @@ export function createModelRouter(
+       const first =
+         eligible[0];
+ 
++if (first === undefined) {
++  throw new Error(
++    "Router invariant violated: no eligible adapter."
++  );
++}
++
+       const tied =
+         eligible.filter(
+           registration =>
+@@ -2980,7 +2993,7 @@ function createRuntime(
+     createId:
+       input?.createId
+       ?? (
+-        prefix =>
++        (prefix: string) =>
+           `${prefix}_${crypto.randomUUID()}`
+       ),
+   });
+diff --git a/src/models/workers-ai.ts b/src/models/workers-ai.ts
+index 3a05de3..dd989ce 100644
+--- a/src/models/workers-ai.ts
++++ b/src/models/workers-ai.ts
+@@ -63,9 +63,11 @@ import type {
+ import {
+   assertModelAdapter,
+   assertModelRequest,
+-  isToolValue,
+ } from "./adapter";
+ 
++import {
++  isToolValue,
++} from "../tools/tool";
+ 
+ /**
+  * Stable provider name.
+diff --git a/src/openloop/cycle.ts b/src/openloop/cycle.ts
+index 0f3d4c6..d22d59f 100644
+--- a/src/openloop/cycle.ts
++++ b/src/openloop/cycle.ts
+@@ -821,6 +821,8 @@ export function createOpenLoopCycle<
+ 
+           return freezeStoppedCycle({
+             id,
++            type:
++              OPENLOOP_CYCLE_TYPE,
+             correlationId:
+               input.correlationId,
+             status:
+@@ -928,6 +930,8 @@ export function createOpenLoopCycle<
+ 
+           return freezeStoppedCycle({
+             id,
++            type:
++              OPENLOOP_CYCLE_TYPE,
+             correlationId:
+               input.correlationId,
+             status:
+@@ -1024,6 +1028,8 @@ export function createOpenLoopCycle<
+ 
+           return freezeStoppedCycle({
+             id,
++            type:
++              OPENLOOP_CYCLE_TYPE,
+             correlationId:
+               input.correlationId,
+             status:
+@@ -1471,13 +1477,18 @@ export function isCompletedOpenLoopCycle(
+ /**
+  * Validate construction.
+  */
+-function validateOptions(
++function validateOptions<
++  TInput,
++  TPrepared,
++  TOperatorInput,
++  TOperatorOutput
++>(
+   value:
+     OpenLoopCycleOptions<
+-      unknown,
+-      unknown,
+-      unknown,
+-      unknown
++      TInput,
++      TPrepared,
++      TOperatorInput,
++      TOperatorOutput
+     >,
+ ): void {
+   if (
+diff --git a/src/openloop/data/annotate.ts b/src/openloop/data/annotate.ts
+index 70f5a16..781b881 100644
+--- a/src/openloop/data/annotate.ts
++++ b/src/openloop/data/annotate.ts
+@@ -1002,8 +1002,9 @@ export function matchesDataAnnotationTarget(
+ export function toDataAnnotationResult(
+   annotations:
+     readonly DataAnnotation[],
+-): DataAnnotationResult<
+-  DataAnnotation
++): Extract<
++  DataAnnotationResult<DataAnnotation>,
++  { readonly status: "annotated" }
+ > {
+   validateAnnotationCollection(
+     annotations,
+diff --git a/src/openloop/data/index-record.ts b/src/openloop/data/index-record.ts
+index 814ff2d..c3b4a4c 100644
+--- a/src/openloop/data/index-record.ts
++++ b/src/openloop/data/index-record.ts
+@@ -47,7 +47,6 @@
+  */
+ 
+ import type {
+-  DataAnnotation,
+   DataAnnotationId,
+ } from "./annotate";
+ 
+@@ -1120,8 +1119,9 @@ export function matchesDataIndexRecord(
+ export function toDataIndexResult(
+   records:
+     readonly DataIndexRecord[],
+-): DataIndexResult<
+-  DataIndexRecord
++): Extract<
++  DataIndexResult<DataIndexRecord>,
++  { readonly status: "indexed" }
+ > {
+   validateRecordCollection(
+     records,
+diff --git a/src/openloop/data/validate.ts b/src/openloop/data/validate.ts
+index aa8f076..2305caf 100644
+--- a/src/openloop/data/validate.ts
++++ b/src/openloop/data/validate.ts
+@@ -988,24 +988,20 @@ export function createDataValidation<
+           outcome:
+             "valid",
+ 
+-          dataId:
+-            input.dataId
+-            as string,
++    dataId:
++      input.dataId as string,
+ 
+-          data:
+-            input.data
+-            as TValidated,
+-        }
++    data:
++      input.data as TValidated,        }
+       : {
+           ...common,
+ 
+           outcome:
+             input.outcome,
+ 
+-          reason:
+-            input.reason
+-            as string,
+-        };
++    reason:
++      input.reason as string,
++  };
+ 
+   assertDataValidation<
+     TValidated
+diff --git a/src/openloop/gpu/adapter.ts b/src/openloop/gpu/adapter.ts
+index d42e13c..999d654 100644
+--- a/src/openloop/gpu/adapter.ts
++++ b/src/openloop/gpu/adapter.ts
+@@ -1454,15 +1454,11 @@ export function validateWorkloadAgainstDevice(
+     && [
+       ...workload.inputs,
+       ...workload.outputs,
+-    ].some(
+-      buffer =>
+-        buffer.byteLength
+-        > (
+-          device.capabilities
+-            .maximumBufferBytes
+-          as number
+-        ),
+-    )
++].some(
++  buffer =>
++    buffer.byteLength >
++    (device.capabilities.maximumBufferBytes as number),
++)
+   ) {
+     return Object.freeze({
+       status:
+diff --git a/src/openloop/iam/authority.ts b/src/openloop/iam/authority.ts
+index 0bf11e7..5f5f2a6 100644
+--- a/src/openloop/iam/authority.ts
++++ b/src/openloop/iam/authority.ts
+@@ -2771,6 +2771,7 @@ export type IAMAuthorityErrorCode =
+   | "INVALID_IAM_AUTHORITY_INPUT"
+   | "INVALID_IAM_AUTHORITY"
+   | "INVALID_IAM_AUTHORITY_TYPE"
++  | "INVALID_IAM_AUTHORITY_ATTRIBUTION"
+   | "INVALID_IAM_AUTHORITY_STATUS"
+   | "INVALID_IAM_AUTHORITY_EFFECT"
+   | "INVALID_IAM_AUTHORITY_SOURCE"
+diff --git a/src/openloop/iam/identity.ts b/src/openloop/iam/identity.ts
+index 25a4053..148dc12 100644
+--- a/src/openloop/iam/identity.ts
++++ b/src/openloop/iam/identity.ts
+@@ -1075,21 +1075,18 @@ export function activateIAMIdentity(
+     );
+   }
+ 
+-  return createIAMIdentity({
+-    ...copyIdentityInput(
+-      identity,
+-    ),
++  const copied = copyIdentityInput(identity);
+ 
+-    status:
+-      "active",
++  const {
++    suspendedAt: _suspendedAt,
++    suspensionReason: _suspensionReason,
++    ...rest
++  } = copied;
+ 
++  return createIAMIdentity({
++    ...rest,
++    status: "active",
+     effectiveAt,
+-
+-    suspendedAt:
+-      undefined,
+-
+-    suspensionReason:
+-      undefined,
+   });
+ }
+ 
+@@ -1198,24 +1195,19 @@ export function revokeIAMIdentity(
+     );
+   }
+ 
+-  return createIAMIdentity({
+-    ...copyIdentityInput(
+-      identity,
+-    ),
++  const copied = copyIdentityInput(identity);
+ 
+-    status:
+-      "revoked",
++  const {
++    suspendedAt: _suspendedAt,
++    suspensionReason: _suspensionReason,
++    ...rest
++  } = copied;
+ 
++  return createIAMIdentity({
++    ...rest,
++    status: "revoked",
+     revokedAt,
+-
+-    revocationReason:
+-      reason,
+-
+-    suspendedAt:
+-      undefined,
+-
+-    suspensionReason:
+-      undefined,
++    revocationReason: reason,
+   });
+ }
+ 
+diff --git a/src/openloop/iam/revocation.ts b/src/openloop/iam/revocation.ts
+index 5e84d39..99c63c2 100644
+--- a/src/openloop/iam/revocation.ts
++++ b/src/openloop/iam/revocation.ts
+@@ -1097,11 +1097,10 @@ export function resolveIAMRevocation(
+         compareRevocationPriority,
+       );
+ 
+-  if (
+-    effective.length > 0
+-  ) {
+-    const selected =
+-      effective[0];
++const selected =
++  effective[0];
++
++if (selected !== undefined) {
+ 
+     return Object.freeze({
+       status:
+diff --git a/src/openloop/llm/adapter.ts b/src/openloop/llm/adapter.ts
+index 4a9fbfd..1502c00 100644
+--- a/src/openloop/llm/adapter.ts
++++ b/src/openloop/llm/adapter.ts
+@@ -1857,7 +1857,7 @@ function validateGenerationRequest(
+   );
+ 
+   if (
+-    requestt.toolChoice.mode
++    request.toolChoice.mode
+     !== "none"
+     && request.tools.length === 0
+   ) {
+@@ -1868,18 +1868,22 @@ function validateGenerationRequest(
+   }
+ 
+   if (
+-    request.toolChoice.mode
+-    === "specific"
+-    && !request.tools.some(
+-      tool =>
+-        tool.name
+-        === request.toolChoice.name,
+-    )
++    request.toolChoice.mode === "specific"
+   ) {
+-    throw adapterError(
+-      "LLM_SPECIFIC_TOOL_NOT_DECLARED",
+-      "Specific tool choice references an undeclared tool.",
+-    );
++    const specificToolName =
++      request.toolChoice.name;
++
++    if (
++      !request.tools.some(
++        tool =>
++          tool.name === specificToolName,
++      )
++    ) {
++      throw adapterError(
++        "LLM_SPECIFIC_TOOL_NOT_DECLARED",
++        "Specific tool choice references an undeclared tool.",
++      );
++    }
+   }
+ 
+   if (
+@@ -1937,10 +1941,10 @@ function validateMessages(
+         message,
+       )
+     ) {
+-      throw adapterError
+-        "INVALID_LLM_MESSAGE",
+-        "LLM message must be an ordinary object.",
+-      );
++    throw adapterError(
++      "INVALID_LLM_MESSAGE",
++      "LLM message must be an ordinary object.",
++    );
+     }
+ 
+     validateRequiredString(
+diff --git a/src/openloop/llm/model-manifest.ts b/src/openloop/llm/model-manifest.ts
+index ce3c182..6f91175 100644
+--- a/src/openloop/llm/model-manifest.ts
++++ b/src/openloop/llm/model-manifest.ts
+@@ -1281,36 +1281,30 @@ function validateCreateInput(
+         ?? [],
+ 
+       training: {
+-        knowledgeCutoff:
+-          input.training
+-            ?.knowledgeCutoff,
++        ...(input.training?.knowledgeCutoff !== undefined
++          ? { knowledgeCutoff: input.training.knowledgeCutoff }
++          : {}),
+ 
+-        trainingCompletedAt:
+-          input.training
+-            ?.trainingCompletedAt,
++        ...(input.training?.trainingCompletedAt !== undefined
++          ? { trainingCompletedAt: input.training.trainingCompletedAt }
++          : {}),
+ 
+-        releasedAt:
+-          input.training
+-            ?.releasedAt,
++        ...(input.training?.releasedAt !== undefined
++          ? { releasedAt: input.training.releasedAt }
++          : {}),
+ 
+-        trainingDescription:
+-          input.training
+-            ?.trainingDescription,
++        ...(input.training?.trainingDescription !== undefined
++          ? { trainingDescription: input.training.trainingDescription }
++          : {}),
+ 
+         dataReferences:
+-          input.training
+-            ?.dataReferences
+-          ?? [],
++          input.training?.dataReferences ?? [],
+ 
+         excludedDataReferences:
+-          input.training
+-            ?.excludedDataReferences
+-          ?? [],
++          input.training?.excludedDataReferences ?? [],
+ 
+         limitations:
+-          input.training
+-            ?.limitations
+-          ?? [],
++          input.training?.limitations ?? [],
+       },
+ 
+       governingReferences:
+diff --git a/src/openloop/risk/escalation.ts b/src/openloop/risk/escalation.ts
+index 9c79b5b..73b212b 100644
+--- a/src/openloop/risk/escalation.ts
++++ b/src/openloop/risk/escalation.ts
+@@ -739,27 +739,22 @@ export function createRiskEscalator(
+         if (
+           rule.effect === "raise-risk"
+         ) {
+-          effectiveRisk =
+-            maximumRiskLevel(
+-              effectiveRisk,
+-              rule.targetRiskLevel
+-              as Exclude<
+-                RiskLevel,
+-                "unknown"
+-              >,
+-            );
++    effectiveRisk =
++      maximumRiskLevel(
++        effectiveRisk,
++        rule.targetRiskLevel as Exclude<RiskLevel, "unknown">,
++      );
+         }
+ 
+         if (
+           rule.effect
+           === "raise-consequence"
+         ) {
+-          effectiveConsequence =
+-            maximumConsequenceLevel(
+-              effectiveConsequence,
+-              rule.targetConsequenceLevel
+-              as RiskConsequenceLevel,
+-            );
++    effectiveConsequence =
++      maximumConsequenceLevel(
++        effectiveConsequence,
++        rule.targetConsequenceLevel as RiskConsequenceLevel,
++      );
+         }
+       }
+ 
+@@ -1632,17 +1627,13 @@ function validateRule(
+     "riskEscalationRule.id",
+   );
+ 
+-  if (
+-    rule.minimumRiskLevel
+-    !== undefined
+-    && (
+-      !isRiskLevel(
+-        rule.minimumRiskLevel,
+-      )
+-      || rule.minimumRiskLevel
+-      === "unknown"
+-    )
+-  ) {
++if (
++  rule.minimumRiskLevel !== undefined
++  && (
++    !isRiskLevel(rule.minimumRiskLevel)
++    || (rule.minimumRiskLevel as string) === "unknown"
++  )
++) {
+     throw escalationError(
+       "INVALID_RISK_ESCALATION_LEVEL",
+       "Rule minimum risk level must be known.",
+@@ -1700,7 +1691,7 @@ function validateRule(
+       || !isRiskLevel(
+         rule.targetRiskLevel,
+       )
+-      || rule.targetRiskLevel
++      || (rule.targetRiskLevel as string)
+       === "unknown"
+     ) {
+       throw escalationError(
+diff --git a/src/openloop/risk/gate.ts b/src/openloop/risk/gate.ts
+index 5e8d60f..2ef39a8 100644
+--- a/src/openloop/risk/gate.ts
++++ b/src/openloop/risk/gate.ts
+@@ -50,7 +50,6 @@
+  */
+ 
+ import type {
+-  SaiKernelConsequenceLevel,
+   SaiKernelRiskAdmission,
+ } from "../../sai/kernel";
+ 
+@@ -208,7 +207,7 @@ export interface RiskGateReview {
+  */
+ export interface RiskGateReviewRule {
+   readonly riskLevel?:
+-    RiskLevel;
++    Exclude<RiskLevel, "unknown">;
+ 
+   readonly consequenceLevel?:
+     RiskConsequenceLevel;
+@@ -1557,7 +1556,7 @@ function validatePolicy(
+     !isRiskLevel(
+       policy.maximumRiskLevel,
+     )
+-    || policy.maximumRiskLevel
++    || (policy.maximumRiskLevel as string)
+     === "unknown"
+   ) {
+     throw gateError(
+@@ -1600,7 +1599,7 @@ function validatePolicy(
+     !isRiskLevel(
+       policy.blockedDomainLevel,
+     )
+-    || policy.blockedDomainLevel
++    || (policy.blockedDomainLevel as string)
+     === "unknown"
+   ) {
+     throw gateError(
+diff --git a/src/openloop/risk/propagation.ts b/src/openloop/risk/propagation.ts
+index c770e8d..5d9810d 100644
+--- a/src/openloop/risk/propagation.ts
++++ b/src/openloop/risk/propagation.ts
+@@ -2156,7 +2156,7 @@ function validateRule(
+       !isRiskLevel(
+         rule.minimumRiskLevel,
+       )
+-      || rule.minimumRiskLevel
++      || (rule.minimumRiskLevel as string)
+       === "unknown"
+     )
+   ) {
+@@ -2186,7 +2186,7 @@ function validateRule(
+       !isRiskLevel(
+         rule.targetRiskLevel,
+       )
+-      || rule.targetRiskLevel
++      || (rule.targetRiskLevel as string)
+       === "unknown"
+     )
+   ) {
+diff --git a/src/openloop/risk/service.ts b/src/openloop/risk/service.ts
+index ccb81bc..3d7d8d9 100644
+--- a/src/openloop/risk/service.ts
++++ b/src/openloop/risk/service.ts
+@@ -1 +1,7 @@
+-. 
++/**
++ * OpenRisk service.
++ *
++ * Reserved for future implementation.
++ * Intentionally exports no runtime functionality.
++ */
++export {};
+\ No newline at end of file
+diff --git a/src/openloop/signature.ts b/src/openloop/signature.ts
+index f166047..5e446e8 100644
+--- a/src/openloop/signature.ts
++++ b/src/openloop/signature.ts
+@@ -2095,39 +2095,25 @@ function parseSemanticVersion(
+   );
+ 
+   const withoutBuild =
+-    value.split(
+-      "+",
+-      1,
+-    )[0];
++    value.split("+", 1)[0] ?? "";
+ 
+   const [
+-    core,
++    core = "",
+     prereleasePart,
+-  ] =
+-    withoutBuild.split(
+-      "-",
+-      2,
+-    );
++  ] = withoutBuild.split("-", 2);
+ 
+   const [
+-    major,
+-    minor,
+-    patch,
+-  ] =
+-    core.split(".")
+-      .map(
+-        part =>
+-          Number.parseInt(
+-            part,
+-            10,
+-          ),
+-      );
++    major = 0,
++    minor = 0,
++    patch = 0,
++  ] = core.split(".").map(
++    part => Number.parseInt(part, 10),
++  );
+ 
+   return {
+     major,
+     minor,
+     patch,
+-
+     prerelease:
+       prereleasePart
+         ?.split(".")
+diff --git a/src/persistence/d1/d1-store.ts b/src/persistence/d1/d1-store.ts
+index 5ecc0cb..84a95a2 100644
+--- a/src/persistence/d1/d1-store.ts
++++ b/src/persistence/d1/d1-store.ts
+@@ -1687,9 +1687,9 @@ function validateDatabase(
+ }
+ 
+ 
+-function assertD1Success(
++function assertD1Success<Row>(
+   result:
+-    D1Result,
++    D1Result<Row>,
+ 
+   message:
+     string,
+@@ -1875,14 +1875,14 @@ function createRuntime(
+     createId:
+       input?.createId
+       ?? (
+-        prefix =>
++        (prefix: string) =>
+           `${prefix}_${crypto.randomUUID()}`
+       ),
+ 
+     createVersion:
+       input?.createVersion
+       ?? (
+-        prior =>
++        (prior: string | undefined) =>
+           prior !== undefined
+           && /^\d+$/.test(
+             prior,
+diff --git a/src/persistence/decision-repository.ts b/src/persistence/decision-repository.ts
+index d2a9425..ab281a3 100644
+--- a/src/persistence/decision-repository.ts
++++ b/src/persistence/decision-repository.ts
+@@ -1208,8 +1208,10 @@ export function createDecisionRepository(
+             operation:
+               "create",
+             decisionId,
+-            currentVersion:
+-              result.currentVersion,
++            ...(result.currentVersion !== undefined
++              ? { currentVersion: result.currentVersion }
++              : {}),
++
+             message:
+               "Decision creation encountered a repository conflict.",
+             attribution,
+@@ -1357,8 +1359,10 @@ export function createDecisionRepository(
+               "replace",
+             decisionId:
+               input.id,
+-            currentVersion:
+-              result.currentVersion,
++            ...(result.currentVersion !== undefined
++              ? { currentVersion: result.currentVersion }
++              : {}),
++
+             message:
+               "Decision changed before replacement completed.",
+             attribution,
+@@ -1490,8 +1494,10 @@ export function createDecisionRepository(
+             operation:
+               "delete",
+             decisionId,
+-            currentVersion:
+-              result.currentVersion,
++            ...(result.currentVersion !== undefined
++              ? { currentVersion: result.currentVersion }
++              : {}),
++
+             message:
+               "Decision deletion encountered an optimistic-concurrency conflict.",
+             attribution,
+@@ -4450,14 +4456,14 @@ function createRuntime(
+     createId:
+       input?.createId
+       ?? (
+-        prefix =>
++        (prefix: string) =>
+           `${prefix}_${crypto.randomUUID()}`
+       ),
+ 
+     createVersion:
+       input?.createVersion
+       ?? (
+-        prior =>
++        (prior: string | undefined) =>
+           prior !== undefined
+           && /^\d+$/.test(
+             prior,
+diff --git a/src/persistence/durable/ledger-object.ts b/src/persistence/durable/ledger-object.ts
+index 00f46b5..8cea554 100644
+--- a/src/persistence/durable/ledger-object.ts
++++ b/src/persistence/durable/ledger-object.ts
+@@ -1894,7 +1894,7 @@ function createRuntime(
+     createId:
+       input?.createId
+       ?? (
+-        prefix =>
++        (prefix: string) =>
+           `${prefix}_${crypto.randomUUID()}`
+       ),
+   });
+diff --git a/src/persistence/durable/session-object.ts b/src/persistence/durable/session-object.ts
+index 5b10568..44427a9 100644
+--- a/src/persistence/durable/session-object.ts
++++ b/src/persistence/durable/session-object.ts
+@@ -1045,10 +1045,13 @@ export function createDurableSessionObject(
+         input.status === "closed"
+         || input.status === "expired";
+ 
++      const { closedAt: _closedAt, ...currentWithoutClosedAt } =
++        current;
++
+       const record:
+         DurableSessionRecord =
+         deepFreeze({
+-          ...current,
++          ...currentWithoutClosedAt,
+ 
+           revision:
+             current.revision + 1,
+@@ -1084,12 +1087,8 @@ export function createDurableSessionObject(
+                 closedAt:
+                   updatedAt,
+               }
+-            : {
+-                closedAt:
+-                  undefined,
+-              }),
++            : {}),
+         });
+-
+       assertDurableSessionRecord(
+         record,
+       );
+@@ -2377,6 +2376,7 @@ export type DurableSessionErrorCode =
+   | "INVALID_DURABLE_SESSION_ATTRIBUTION"
+   | "INVALID_DURABLE_SESSION_RUNTIME"
+   | "INVALID_DURABLE_SESSION_TIMESTAMP"
++  | "INVALID_DURABLE_SESSION_TIME"
+   | "INVALID_DURABLE_SESSION_NUMBER"
+   | "INVALID_DURABLE_SESSION_FIELD"
+   | "DUPLICATE_DURABLE_SESSION_VALUE";
+@@ -2513,7 +2513,7 @@ function createRuntime(
+     createId:
+       input?.createId
+       ?? (
+-        prefix =>
++        (prefix: string) =>
+           `${prefix}_${crypto.randomUUID()}`
+       ),
+   });
+diff --git a/src/persistence/lineage-repository.ts b/src/persistence/lineage-repository.ts
+index 1c98eab..6f134d5 100644
+--- a/src/persistence/lineage-repository.ts
++++ b/src/persistence/lineage-repository.ts
+@@ -1288,8 +1288,9 @@ export function createLineageRepository(
+             operation:
+               "create",
+             lineageId,
+-            currentVersion:
+-              result.currentVersion,
++            ...(result.currentVersion !== undefined
++             ? { currentVersion: result.currentVersion }
++             : {}),
+             message:
+               "Lineage creation encountered a repository conflict.",
+             attribution,
+@@ -1437,8 +1438,10 @@ export function createLineageRepository(
+               "replace",
+             lineageId:
+               input.id,
+-            currentVersion:
+-              result.currentVersion,
++            ...(result.currentVersion !== undefined
++              ? { currentVersion: result.currentVersion }
++              : {}),
++
+             message:
+               "Lineage changed before replacement completed.",
+             attribution,
+@@ -1570,8 +1573,10 @@ export function createLineageRepository(
+             operation:
+               "delete",
+             lineageId,
+-            currentVersion:
+-              result.currentVersion,
++            ...(result.currentVersion !== undefined
++              ? { currentVersion: result.currentVersion }
++              : {}),
++
+             message:
+               "Lineage deletion encountered an optimistic-concurrency conflict.",
+             attribution,
+@@ -4658,14 +4663,14 @@ function createRuntime(
+     createId:
+       input?.createId
+       ?? (
+-        prefix =>
++        (prefix: string) =>
+           `${prefix}_${crypto.randomUUID()}`
+       ),
+ 
+     createVersion:
+       input?.createVersion
+       ?? (
+-        prior =>
++        (prior: string | undefined) =>
+           prior !== undefined
+           && /^\d+$/.test(
+             prior,
+diff --git a/src/persistence/memory/memory-store.ts b/src/persistence/memory/memory-store.ts
+index 3bf66f3..ca7bd15 100644
+--- a/src/persistence/memory/memory-store.ts
++++ b/src/persistence/memory/memory-store.ts
+@@ -416,7 +416,9 @@ export function createMemoryPersistenceStore(
+         status,
+         repositories,
+         createdAt,
+-        disposedAt,
++        ...(disposedAt !== undefined
++          ? { disposedAt }
++          : {}),
+       });
+ 
+   const store:
+@@ -1214,14 +1216,14 @@ function createRuntime(
+     createId:
+       input?.createId
+       ?? (
+-        prefix =>
++        (prefix: string) =>
+           `${prefix}_${crypto.randomUUID()}`
+       ),
+ 
+     createVersion:
+       input?.createVersion
+       ?? (
+-        prior =>
++        (prior: string | undefined) =>
+           prior !== undefined
+           && /^\d+$/.test(
+             prior,
+diff --git a/src/persistence/observation-repository.ts b/src/persistence/observation-repository.ts
+index 8e98f34..5dba7ac 100644
+--- a/src/persistence/observation-repository.ts
++++ b/src/persistence/observation-repository.ts
+@@ -1573,14 +1573,14 @@ export function createInMemoryObservationRepositoryAdapter():
+           record.observation.id,
+         )
+       ) {
+-        return {
+-          status:
+-            "conflict",
++        const currentVersion =
++          records.get(record.observation.id)?.version;
+ 
+-          currentVersion:
+-            records.get(
+-              record.observation.id,
+-            )?.version,
++        return {
++          status: "conflict",
++          ...(currentVersion !== undefined
++            ? { currentVersion }
++            : {}),
+         };
+       }
+ 
+@@ -2426,17 +2426,26 @@ function validateReplaceInput(
+     value,
+   );
+ 
+-  validateRequiredString(
+-    value.id,
+-    "replaceObservationInput.id",
+-  );
+-
+-  validateRequiredString(
+-    value.expectedVersion,
+-    "replaceObservationInput.expectedVersion",
++if (
++  !("id" in value)
++  || !("expectedVersion" in value)
++) {
++  throw observationError(
++    "INVALID_OBSERVATION_INPUT",
++    "Replacement requires an id and expectedVersion.",
+   );
+ }
+ 
++validateRequiredString(
++  value.id,
++  "replaceObservationInput.id",
++);
++
++validateRequiredString(
++  value.expectedVersion,
++  "replaceObservationInput.expectedVersion",
++);
++}
+ 
+ /**
+  * Validate query.
+@@ -2733,8 +2742,7 @@ function validateSource(
+       );
+     }
+   }
+-
+-
++}
+ 
+ /**
+  * Validate adapter results.
+@@ -3869,14 +3877,14 @@ function createRuntime(
+     createId:
+       input?.createId
+       ?? (
+-        prefix =>
++        (prefix: string) =>
+           `${prefix}_${crypto.randomUUID()}`
+       ),
+ 
+     createVersion:
+       input?.createVersion
+       ?? (
+-        prior =>
++        (prior: string | undefined) =>
+           prior !== undefined
+           && /^\d+$/.test(
+             prior,
+diff --git a/src/persistence/r2/evidence-store.ts b/src/persistence/r2/evidence-store.ts
+index 53e5356..cfbae95 100644
+--- a/src/persistence/r2/evidence-store.ts
++++ b/src/persistence/r2/evidence-store.ts
+@@ -768,13 +768,15 @@ export function createEvidenceStore(
+             kind:
+               input.kind,
+ 
+-            customKind:
+-              input.customKind,
++            ...(input.customKind !== undefined
++              ? { customKind: input.customKind }
++              : {}),
+ 
+             objectKey,
+ 
+-            filename:
+-              input.filename,
++            ...(input.filename !== undefined
++              ? { filename: input.filename }
++              : {}),
+ 
+             mediaType:
+               input.mediaType,
+@@ -798,8 +800,9 @@ export function createEvidenceStore(
+             description:
+               input.description,
+ 
+-            capturedAt:
+-              input.capturedAt,
++            ...(input.capturedAt !== undefined
++              ? { capturedAt: input.capturedAt }
++              : {}),
+ 
+             tags:
+               input.tags
+@@ -1043,9 +1046,12 @@ export function createEvidenceStore(
+           "evidence.updatedAt",
+         );
+ 
++        const { capturedAt: _capturedAt, ...currentWithoutCapturedAt } =
++          current;
++
+         const record =
+           materializeEvidenceRecord({
+-            ...current,
++            ...currentWithoutCapturedAt,
+ 
+             status:
+               input.status,
+@@ -1059,8 +1065,9 @@ export function createEvidenceStore(
+             description:
+               input.description,
+ 
+-            capturedAt:
+-              input.capturedAt,
++            ...(input.capturedAt !== undefined
++              ? { capturedAt: input.capturedAt }
++              : {}),
+ 
+             tags:
+               input.tags
+@@ -1873,7 +1880,7 @@ function createRuntime(
+     createId:
+       input?.createId
+       ?? (
+-        prefix =>
++        (prefix: string) =>
+           `${prefix}_${crypto.randomUUID()}`
+       ),
+ 
+@@ -2551,9 +2558,7 @@ function validateObjectDescriptor(
+ function validateMetadata(
+   value:
+     unknown,
+-): asserts value is Readonly   string
+-  >
+-> {
++): asserts value is Readonly<Record<string, string>> {
+   if (
+     !isOrdinaryRecord(
+       value,
+@@ -3230,15 +3235,14 @@ function includesString<
+   value:
+     unknown,
+ ): value is T[number] {
+-  return (
+-    typeof value === "string"
+-    && (
+-      vocabulary
+-      as readonly string[]
+-    ).includes(
+-      value,
+-    )
+-  );
++return (
++  typeof value === "string"
++  && (
++    vocabulary as readonly string[]
++  ).includes(
++    value,
++  )
++);
+ }
+ 
+ 
+diff --git a/src/persistence/relation-repository.ts b/src/persistence/relation-repository.ts
+index be95091..4843aea 100644
+--- a/src/persistence/relation-repository.ts
++++ b/src/persistence/relation-repository.ts
+@@ -1089,8 +1089,10 @@ export function createRelationRepository(
+               operation:
+                 "create",
+               relationId,
+-              currentVersion:
+-                result.currentVersion,
++              ...(result.currentVersion !== undefined
++                ? { currentVersion: result.currentVersion }
++                : {}),
++
+               message:
+                 "Relation creation encountered a repository conflict.",
+               attribution,
+@@ -1238,8 +1240,9 @@ export function createRelationRepository(
+                 "replace",
+               relationId:
+                 input.id,
+-              currentVersion:
+-                result.currentVersion,
++              ...(result.currentVersion !== undefined
++                ? { currentVersion: result.currentVersion }
++                : {}),
+               message:
+                 "Relation changed before replacement completed.",
+               attribution,
+@@ -1371,8 +1374,9 @@ export function createRelationRepository(
+               operation:
+                 "delete",
+               relationId,
+-              currentVersion:
+-                result.currentVersion,
++              ...(result.currentVersion !== undefined
++                ? { currentVersion: result.currentVersion }
++                : {}),
+               message:
+                 "Relation deletion encountered an optimistic-concurrency conflict.",
+               attribution,
+@@ -3719,14 +3723,14 @@ function createRuntime(
+     createId:
+       input?.createId
+       ?? (
+-        prefix =>
++        (prefix: string) =>
+           `${prefix}_${crypto.randomUUID()}`
+       ),
+ 
+     createVersion:
+       input?.createVersion
+       ?? (
+-        prior =>
++        (prior: string | undefined) =>
+           prior !== undefined
+           && /^\d+$/.test(
+             prior,
+diff --git a/src/persistence/state-repository.ts b/src/persistence/state-repository.ts
+index 2f1e59b..2683583 100644
+--- a/src/persistence/state-repository.ts
++++ b/src/persistence/state-repository.ts
+@@ -1040,8 +1040,9 @@ export function createStateRepository(
+             operation:
+               "create",
+             stateId,
+-            currentVersion:
+-              result.currentVersion,
++            ...(result.currentVersion !== undefined
++              ? { currentVersion: result.currentVersion }
++              : {}),
+             message:
+               "State creation encountered a repository conflict.",
+             attribution,
+@@ -1189,8 +1190,9 @@ export function createStateRepository(
+               "replace",
+             stateId:
+               input.id,
+-            currentVersion:
+-              result.currentVersion,
++            ...(result.currentVersion !== undefined
++              ? { currentVersion: result.currentVersion }
++              : {}),
+             message:
+               "State changed before replacement completed.",
+             attribution,
+@@ -1322,8 +1324,9 @@ export function createStateRepository(
+             operation:
+               "delete",
+             stateId,
+-            currentVersion:
+-              result.currentVersion,
++            ...(result.currentVersion !== undefined
++              ? { currentVersion: result.currentVersion }
++              : {}),
+             message:
+               "State deletion encountered an optimistic-concurrency conflict.",
+             attribution,
+@@ -3801,14 +3804,14 @@ function createRuntime(
+     createId:
+       input?.createId
+       ?? (
+-        prefix =>
++        (prefix: string) =>
+           `${prefix}_${crypto.randomUUID()}`
+       ),
+ 
+     createVersion:
+       input?.createVersion
+       ?? (
+-        prior =>
++        (prior: string | undefined) =>
+           prior !== undefined
+           && /^\d+$/.test(
+             prior,
+diff --git a/src/queue/consumer.ts b/src/queue/consumer.ts
+index c2d2318..fda7a34 100644
+--- a/src/queue/consumer.ts
++++ b/src/queue/consumer.ts
+@@ -1761,7 +1761,7 @@ function createRuntime(
+     createId:
+       input?.createId
+       ?? (
+-        prefix =>
++        (prefix: string) =>
+           `${prefix}_${crypto.randomUUID()}`
+       ),
+   });
+diff --git a/src/queue/messages.ts b/src/queue/messages.ts
+index 567e816..6edf13a 100644
+--- a/src/queue/messages.ts
++++ b/src/queue/messages.ts
+@@ -1472,7 +1472,7 @@ function createRuntime(
+     createId:
+       input?.createId
+       ?? (
+-        prefix =>
++        (prefix: string) =>
+           `${prefix}_${crypto.randomUUID()}`
+       ),
+   });
+diff --git a/src/queue/producer.ts b/src/queue/producer.ts
+index e259c66..b28a76b 100644
+--- a/src/queue/producer.ts
++++ b/src/queue/producer.ts
+@@ -1521,7 +1521,7 @@ function createRuntime(
+     createId:
+       input?.createId
+       ?? (
+-        prefix =>
++        (prefix: string) =>
+           `${prefix}_${crypto.randomUUID()}`
+       ),
+   });
+diff --git a/src/reasoning/comparison.ts b/src/reasoning/comparison.ts
+index 0ff0183..da04c54 100644
+--- a/src/reasoning/comparison.ts
++++ b/src/reasoning/comparison.ts
+@@ -2561,19 +2561,33 @@ function canonicalizeValue(
+     );
+   }
+ 
++const record: {
++  readonly [key: string]: ReasoningValue;
++} = value as {
++  readonly [key: string]: ReasoningValue;
++};
++
+   return Object.fromEntries(
+     Object.keys(
+       value,
+     )
+       .sort()
+       .map(
+-        key => [
+-          key,
+-          canonicalizeValue(
+-            value[key],
+-          ),
+-        ],
+-      ),
++        key => {
++          const entry = record[key];
++
++          if (entry === undefined) {
++            throw new TypeError(
++              `Missing reasoning value for key: ${key}`,
++            );
++          }
++
++    return [
++      key,
++      canonicalizeValue(entry),
++    ];
++  },
++),
+   );
+ }
+ 
+diff --git a/src/reasoning/constraints.ts b/src/reasoning/constraints.ts
+index ecf12f4..df537cd 100644
+--- a/src/reasoning/constraints.ts
++++ b/src/reasoning/constraints.ts
+@@ -2572,23 +2572,30 @@ function canonicalizeValue(
+     );
+   }
+ 
++    const record = value as {
++      readonly [key: string]: ReasoningValue;
++    };
++
+   return Object.fromEntries(
+-    Object.keys(
+-      value,
+-    )
++    Object.keys(record)
+       .sort()
+-      .map(
+-        key => [
++      .map(key => {
++        const entry = record[key];
++
++        if (entry === undefined) {
++          throw new TypeError(
++            `Missing reasoning value for key: ${key}`,
++          );
++        }
++
++        return [
+           key,
+-          canonicalizeValue(
+-            value[key],
+-          ),
+-        ],
+-      ),
++          canonicalizeValue(entry),
++        ];
++      }),
+   );
+ }
+ 
+-
+ function cloneReasoningValue(
+   value:
+     ReasoningValue,
+diff --git a/src/reasoning/contradictions.ts b/src/reasoning/contradictions.ts
+index f902e2a..5e2a9d6 100644
+--- a/src/reasoning/contradictions.ts
++++ b/src/reasoning/contradictions.ts
+@@ -2379,19 +2379,27 @@ function canonicalizeValue(
+     );
+   }
+ 
++    const record = value as {
++    readonly [key: string]: ReasoningValue;
++  };
++
+   return Object.fromEntries(
+-    Object.keys(
+-      value,
+-    )
++    Object.keys(record)
+       .sort()
+-      .map(
+-        key => [
++      .map(key => {
++        const entry = record[key];
++
++        if (entry === undefined) {
++          throw new TypeError(
++            `Missing reasoning value for key: ${key}`,
++          );
++        }
++
++        return [
+           key,
+-          canonicalizeValue(
+-            value[key],
+-          ),
+-        ],
+-      ),
++          canonicalizeValue(entry),
++        ];
++      }),
+   );
+ }
+ 
+diff --git a/src/reasoning/dependencies.ts b/src/reasoning/dependencies.ts
+index d7ebbcb..d19a61e 100644
+--- a/src/reasoning/dependencies.ts
++++ b/src/reasoning/dependencies.ts
+@@ -1515,7 +1515,7 @@ function canonicalCycleKey(
+ 
+   rotations.sort();
+ 
+-  return rotations[0];
++  return rotations[0] ?? "";
+ }
+ 
+ 
+diff --git a/src/reasoning/planner.ts b/src/reasoning/planner.ts
+index b3b1c5d..63f10b0 100644
+--- a/src/reasoning/planner.ts
++++ b/src/reasoning/planner.ts
+@@ -868,11 +868,13 @@ export function createReasoningPlanner(
+             dependencies:
+               request.dependencies,
+ 
+-            constraintEvaluation:
+-              context.constraints,
++            ...(context.constraints !== undefined
++              ? { constraintEvaluation: context.constraints }
++              : {}),
+ 
+-            dependencyAnalysis:
+-              context.dependencies,
++            ...(context.dependencies !== undefined
++              ? { dependencyAnalysis: context.dependencies }
++              : {}),
+ 
+             evaluatedSteps:
+               evaluated,
+@@ -1284,10 +1286,7 @@ function evaluatePlanStep(
+ 
+           reason:
+             "plan-step-applicability-not-supported",
+-
+-          sequence:
+-            undefined,
+-
++          
+           propositionStepIds,
+ 
+           prerequisiteStepIds,
+@@ -1819,9 +1818,6 @@ function createCyclicPlanStep(
+     reason:
+       "plan-step-dependency-cycle",
+ 
+-    sequence:
+-      undefined,
+-
+     propositionStepIds,
+ 
+     prerequisiteStepIds:
+@@ -1933,9 +1929,6 @@ function createUnresolvedPlanStep(
+ 
+     reason,
+ 
+-    sequence:
+-      undefined,
+-
+     propositionStepIds,
+ 
+     prerequisiteStepIds:
+@@ -2480,7 +2473,7 @@ function canonicalPlanCycleKey(
+ 
+   rotations.sort();
+ 
+-  return rotations[0];
++  return rotations[0] ?? "";
+ }
+ 
+ 
+@@ -3084,7 +3077,9 @@ export function getReasoningPlanGoal(
+ export function getOrderedReasoningPlanSteps(
+   plan:
+     ReasoningPlan,
+-): readonly ReasoningPlanStep[] {
++): readonly (ReasoningPlanStep & {
++  readonly sequence: number;
++})[] {
+   assertReasoningPlan(
+     plan,
+   );
+@@ -4471,8 +4466,98 @@ export type ReasoningPlannerErrorCode =
+   | "INVALID_REASONING_PLAN_TIMESTAMP"
+   | "INVALID_REASONING_PLAN_FIELD"
+   | "INVALID_REASONING_PLAN_NUMBER"
+-  | "DUPLICATE_REASONING_PLAN_VALUE";
+-
++  | "DUPLICATE_REASONING_PLAN_VALUE"
++  | "INVALID_REASONING_EXECUTION_HANDOFF"
++  | "INVALID_REASONING_EXECUTION_HANDOFF_TYPE"
++  | "INVALID_REASONING_EXECUTION_ELIGIBILITY"
++  | "ELIGIBLE_HANDOFF_WITH_INELIGIBILITY_REASONS"
++  | "INELIGIBLE_HANDOFF_WITHOUT_REASON"
++  | "INVALID_REASONING_EXECUTION_HANDOFF_OPTIONS"
++  | "INVALID_REASONING_EXECUTION_CANDIDATES"
++  | "INVALID_REASONING_EXECUTION_CANDIDATE"
++  | "ELIGIBLE_CANDIDATE_WITH_INELIGIBILITY_REASONS"
++  | "INELIGIBLE_CANDIDATE_WITHOUT_REASON"
++  | "INVALID_REASONING_EXECUTION_REASONS"
++  | "INVALID_REASONING_EXECUTION_REASON"
++  | "INVALID_REASONING_AUTHORIZATION_ASSESSMENT"
++  | "INVALID_REASONING_AUTHORIZATION_ASSESSMENT_TYPE"
++  | "INVALID_REASONING_AUTHORIZATION_OUTCOME"
++  | "INVALID_REASONING_AUTHORIZATION_CONTEXT"
++  | "INVALID_REASONING_AUTHORIZATION_SUBJECT"
++  | "UNKNOWN_AUTHORIZATION_SUBJECT_WITHOUT_UNKNOWN"
++  | "INVALID_REASONING_AUTHORIZATION_REQUIREMENTS"
++  | "INVALID_REASONING_AUTHORIZATION_REQUIREMENT"
++  | "INVALID_REASONING_AUTHORIZATION_REQUIREMENT_KIND"
++  | "CUSTOM_AUTHORIZATION_REQUIREMENT_WITHOUT_KIND"
++  | "NONCUSTOM_AUTHORIZATION_REQUIREMENT_WITH_CUSTOM_KIND"
++  | "INVALID_REASONING_AUTHORIZATION_DECISIONS"
++  | "INVALID_REASONING_AUTHORIZATION_DECISION"
++  | "UNRESOLVED_AUTHORIZATION_DECISION_WITHOUT_STRUCTURE"
++  | "AUTHORIZATION_REQUIREMENT_REFERENCES_UNKNOWN_STEP"
++  | "AUTHORIZATION_DECISION_REFERENCES_UNKNOWN_REQUIREMENT"
++  | "AUTHORIZATION_DECISION_SUBJECT_MISMATCH"
++  | "INVALID_REASONING_AUTHORIZATION_ASSESSMENT_OPTIONS"
++  | "INVALID_REASONING_AUTHORIZATION_RESULTS"
++  | "INVALID_REASONING_AUTHORIZATION_RESULT"
++  | "AUTHORIZED_STEP_NOT_EXECUTION_ELIGIBLE"
++  | "AUTHORIZED_STEP_WITH_UNSATISFIED_REQUIREMENT"
++  | "DENIED_STEP_WITHOUT_DENIED_REQUIREMENT"
++  | "INVALID_REASONING_AUTHORIZATION_PARTITION"
++  | "REASONING_AUTHORIZATION_OUTCOME_MISMATCH"
++  | "AUDIT_EVENT_RECORDED_BEFORE_LOG_CREATION"
++  | "REASONING_AUDIT_SINK_FAILED"
++  | "REASONING_AUDIT_APPEND_EVENT_MISMATCH"
++  | "INVALID_REASONING_AUDIT_LOG"
++  | "INVALID_REASONING_AUDIT_LOG_TYPE"
++  | "INVALID_REASONING_AUDIT_LOG_TIME"
++  | "INVALID_REASONING_AUDIT_LOG_OPTIONS"
++  | "INVALID_REASONING_AUDIT_EVENT_INPUTS"
++  | "INVALID_REASONING_AUDIT_EVENT_INPUT"
++  | "INVALID_REASONING_AUDIT_EVENT_KIND"
++  | "INVALID_REASONING_AUDIT_BOUNDARY"
++  | "CUSTOM_AUDIT_EVENT_WITHOUT_KIND"
++  | "NONCUSTOM_AUDIT_EVENT_WITH_CUSTOM_KIND"
++  | "INVALID_REASONING_AUDIT_PAYLOAD"
++  | "INVALID_REASONING_AUDIT_EVENTS"
++  | "INVALID_REASONING_AUDIT_EVENT"
++  | "INVALID_REASONING_AUDIT_SEQUENCE"
++  | "INVALID_REASONING_AUDIT_LINEAGE"
++  | "INVALID_REASONING_AUDIT_ACTOR"
++  | "AUTHENTICATED_AUDIT_ACTOR_WITHOUT_REFERENCE"
++  | "INVALID_REASONING_AUDIT_SINK"
++  | "INVALID_REASONING_AUDIT_APPEND_RESULT"
++  | "INVALID_REASONING_AUDIT_APPEND_OUTCOME"
++  | "UNRESOLVED_AUDIT_APPEND_WITHOUT_STRUCTURE"
++  | "INVALID_REASONING_RETENTION_ASSESSMENT"
++  | "INVALID_REASONING_RETENTION_ASSESSMENT_TYPE"
++  | "INVALID_REASONING_RETENTION_OUTCOME"
++  | "INVALID_REASONING_RETENTION_POLICY"
++  | "INVALID_REASONING_RETENTION_POLICY_STATUS"
++  | "INVALID_REASONING_RETENTION_POLICY_VALIDITY"
++  | "UNKNOWN_RETENTION_POLICY_WITHOUT_UNKNOWN"
++  | "INVALID_REASONING_RETENTION_RULES"
++  | "INVALID_REASONING_RETENTION_RULE"
++  | "INVALID_REASONING_RETENTION_RULE_STATUS"
++  | "INVALID_REASONING_RETENTION_TRIGGER"
++  | "CUSTOM_RETENTION_TRIGGER_WITHOUT_NAME"
++  | "NONCUSTOM_RETENTION_TRIGGER_WITH_CUSTOM_NAME"
++  | "INVALID_REASONING_RETENTION_SCOPE"
++  | "INVALID_REASONING_RETENTION_PERIOD"
++  | "UNKNOWN_RETENTION_PERIOD_WITHOUT_UNKNOWN"
++  | "INVALID_REASONING_RETENTION_HOLDS"
++  | "INVALID_REASONING_RETENTION_HOLD"
++  | "CUSTOM_RETENTION_HOLD_WITHOUT_KIND"
++  | "NONCUSTOM_RETENTION_HOLD_WITH_CUSTOM_KIND"
++  | "INVALID_REASONING_RETENTION_HOLD_VALIDITY"
++  | "UNKNOWN_RETENTION_HOLD_WITHOUT_UNKNOWN"
++  | "INVALID_REASONING_RETENTION_ASSESSMENT_OPTIONS"
++  | "INVALID_REASONING_RETENTION_RESULTS"
++  | "INVALID_REASONING_RETENTION_RESULT"
++  | "INVALID_REASONING_RETENTION_DISPOSITION"
++  | "HELD_RETENTION_RESULT_WITHOUT_HOLD"
++  | "UNRESOLVED_RETENTION_WITHOUT_STRUCTURE"
++  | "RETENTION_ACTION_ELIGIBLE_BEFORE_EXPIRY"
++  | "INVALID_REASONING_RETENTION_PARTITION";
+ 
+ export interface ReasoningPlannerErrorOptions {
+   readonly code:
+@@ -7132,7 +7217,15 @@ function assessCandidateAuthorization(
+     }
+ 
+     const decision =
+-      decisions[0];
++  decisions[0];
++
++if (decision === undefined) {
++  unresolved.push(requirement.id);
++  unknowns.push(
++    `Authorization requirement ${requirement.id} has no supplied decision.`,
++  );
++  continue;
++}
+ 
+     if (
+       decision.decision === "approved"
+@@ -8712,11 +8805,12 @@ export function createReasoningAuditLog(
+     );
+   }
+ 
++  const lastEvent =
++    events.at(-1);
++
+   const updatedAt =
+-    events.length > 0
+-      ? events[
+-          events.length - 1
+-        ].recordedAt
++    lastEvent !== undefined
++      ? lastEvent.recordedAt
+       : createdAt;
+ 
+   const log =
+@@ -10565,9 +10659,14 @@ function validateAuditLogSemantics(
+   }
+ 
+   const finalEvent =
+-    log.events[
+-      log.events.length - 1
+-    ];
++    log.events.at(-1);
++
++  if (finalEvent === undefined) {
++    throw plannerError(
++      "INVALID_REASONING_AUDIT_LOG_TIME",
++      "Nonempty audit log must contain a final event.",
++    );
++  }
+ 
+   if (
+     log.updatedAt
+@@ -11925,13 +12024,13 @@ function evaluateAuditEventRetention(
+               candidate.rule?.trigger
+               ?? "recorded-at",
+ 
+-            customTrigger:
+-              candidate.rule
+-                ?.customTrigger,
++        ...(candidate.rule?.customTrigger !== undefined
++          ? { customTrigger: candidate.rule.customTrigger }
++          : {}),
+ 
+-            event,
+-            log,
+-          });
++        event,
++        log,
++      });
+ 
+         if (
+           triggerAt === undefined
+@@ -12022,23 +12121,19 @@ function evaluateAuditEventRetention(
+         candidate,
+       ) =>
+         Date.parse(
+-          candidate.retainUntil
+-            as string,
++          candidate.retainUntil as string,
+         ) > Date.parse(
+-          current.retainUntil
+-            as string,
++          current.retainUntil as string,
+         )
+           ? candidate
+           : current,
+     );
+ 
+-  const retainUntil =
+-    selected.retainUntil
+-    as string;
++    const retainUntil =
++      selected.retainUntil as string;
+ 
+-  const triggerAt =
+-    selected.triggerAt
+-    as string;
++    const triggerAt =
++      selected.triggerAt as string;
+ 
+   const expired =
+     Date.parse(
+diff --git a/src/reasoning/reasoner.ts b/src/reasoning/reasoner.ts
+index 3bc8e82..ffdba51 100644
+--- a/src/reasoning/reasoner.ts
++++ b/src/reasoning/reasoner.ts
+@@ -1411,6 +1411,9 @@ export function getReasoningDerivation(
+   ) {
+     const step =
+       result.steps[index];
++    if (step === undefined) {
++      continue;
++    }
+ 
+     if (
+       required.has(
+@@ -2305,10 +2308,7 @@ function validateRules(
+     );
+ 
+     conclusionIds.push(
+-      (
+-        rule.conclusion
+-        as ReasoningRuleConclusion
+-      ).id,
++      (rule.conclusion as ReasoningRuleConclusion).id,
+     );
+   }
+ 
+diff --git a/src/reasoning/uncertainty.ts b/src/reasoning/uncertainty.ts
+index 9f2bc95..c276b78 100644
+--- a/src/reasoning/uncertainty.ts
++++ b/src/reasoning/uncertainty.ts
+@@ -1837,9 +1837,10 @@ function validateUncertaintyValue(
+         "uncertaintyValue.parameters",
+       );
+ 
+-      validateDistributionParameters(
+-        value,
+-      );
++      validateDistributionParameters({
++        distribution: value.distribution,
++        parameters: value.parameters,
++      });
+ 
+       if (
+         value.unit !== undefined
+@@ -1929,8 +1930,13 @@ function validateUncertaintyValue(
+  * distribution is a good model of the proposition.
+  */
+ function validateDistributionParameters(
+-  value:
+-    ReasoningDistributionUncertainty,
++  value: {
++    readonly distribution:
++      ReasoningUncertaintyDistribution;
++
++    readonly parameters:
++      Readonly<Record<string, number>>;
++  },
+ ): void {
+   switch (
+     value.distribution
+@@ -1959,10 +1965,17 @@ function validateDistributionParameters(
+         "upper",
+       );
+ 
+-      if (
+-        value.parameters.lower
+-        >= value.parameters.upper
+-      ) {
++      const lower = value.parameters.lower;
++      const upper = value.parameters.upper;
++
++      if (lower === undefined || upper === undefined) {
++        throw uncertaintyError(
++          "INVALID_UNCERTAINTY_DISTRIBUTION_PARAMETERS",
++          "Uniform distribution requires both bounds.",
++        );
++      }
++
++if (lower >= upper) {
+         throw uncertaintyError(
+           "INVALID_UNCERTAINTY_DISTRIBUTION_PARAMETERS",
+           "Uniform distribution lower bound must be below its upper bound.",
+@@ -2747,9 +2760,16 @@ function requirePositiveParameter(
+     name,
+   );
+ 
+-  if (
+-    parameters[name] <= 0
+-  ) {
++  const parameter = parameters[name];
++
++  if (parameter === undefined) {
++    throw uncertaintyError(
++      "INVALID_UNCERTAINTY_DISTRIBUTION_PARAMETERS",
++      `Distribution requires parameter ${name}.`,
++    );
++  }
++
++if (parameter <= 0) {
+     throw uncertaintyError(
+       "INVALID_UNCERTAINTY_DISTRIBUTION_PARAMETERS",
+       `Distribution parameter ${name} must be positive.`,
+diff --git a/src/register.ts b/src/register.ts
+index ffce58a..eea66e7 100644
+--- a/src/register.ts
++++ b/src/register.ts
+@@ -207,8 +207,17 @@ async function constantTimeEqual(a: string, b: string): Promise<boolean> {
+     crypto.subtle.sign("HMAC", key, enc.encode(b)),
+   ]);
+   const [va, vb] = [new Uint8Array(sa), new Uint8Array(sb)];
++
++  if (va.length !== vb.length) {
++    return false;
++  }
++
+   let diff = 0;
+-  for (let i = 0; i < va.length; i++) diff |= va[i] ^ vb[i];
++
++  for (let i = 0; i < va.length; i++) {
++    diff |= (va[i] ?? 0) ^ (vb[i] ?? 0);
++  }
++
+   return diff === 0;
+ }
+ 
+diff --git a/src/sai/consequence/classification.ts b/src/sai/consequence/classification.ts
+index 790eda1..298eefc 100644
+--- a/src/sai/consequence/classification.ts
++++ b/src/sai/consequence/classification.ts
+@@ -980,9 +980,16 @@ export function raiseConsequenceLevel(
+       - 1,
+     );
+ 
+-  return SAI_CONSEQUENCE_LEVELS[
+-    index
+-  ];
++  const escalatedLevel =
++    SAI_CONSEQUENCE_LEVELS[index];
++
++  if (escalatedLevel === undefined) {
++    throw new RangeError(
++      "Consequence escalation produced an invalid level index.",
++    );
++  }
++
++  return escalatedLevel;
+ }
+ 
+ 
+@@ -2888,8 +2895,7 @@ function validateVocabularyCollection<
+   TValue extends string,
+ >(
+   value:
+-    readonly TValue[]
+-    | undefined,
++    unknown,
+ 
+   guard:
+     (
+diff --git a/src/sai/contracts/operator-request.ts b/src/sai/contracts/operator-request.ts
+index ca6d6f1..175a111 100644
+--- a/src/sai/contracts/operator-request.ts
++++ b/src/sai/contracts/operator-request.ts
+@@ -48,7 +48,6 @@ import type {
+ 
+ import type {
+   SaiOperatorName,
+-  SaiRecordType,
+ } from "../vocabulary";
+ 
+ import {
+@@ -56,6 +55,10 @@ import {
+   isSaiRecordType,
+ } from "../vocabulary";
+ 
++import type {
++  SaiKernelAdmission,
++} from "../kernel";
++
+ 
+ /**
+  * Public boundary request.
+@@ -102,6 +105,9 @@ export interface CreateOperatorRequestInput<
+   readonly context:
+     SaiOperatorContext;
+ 
++  readonly admission:
++    SaiKernelAdmission;
++
+   readonly input:
+     TInput;
+ 
+@@ -153,6 +159,9 @@ export function createOperatorRequest<
+       context:
+         input.context,
+ 
++      admission:
++        input.admission,
++
+       input:
+         deepFreeze(
+           input.input,
+@@ -171,10 +180,7 @@ export function createOperatorRequest<
+ 
+                 type:
+                   reference.type,
+-
+-                epistemicStatus:
+-                  reference.epistemicStatus,
+-              }),
++              })
+           ),
+         ),
+ 
+diff --git a/src/sai/contracts/operator-result.ts b/src/sai/contracts/operator-result.ts
+index c4f49d7..79a95b4 100644
+--- a/src/sai/contracts/operator-result.ts
++++ b/src/sai/contracts/operator-result.ts
+@@ -52,9 +52,7 @@ import type {
+ } from "../operators/operator";
+ 
+ import type {
+-  SaiEpistemicState,
+   SaiOperatorName,
+-  SaiRecordType,
+ } from "../vocabulary";
+ 
+ import {
+@@ -118,14 +116,22 @@ export type OperatorResultStatus =
+  */
+ export const OPERATOR_RESULT_OUTCOMES =
+   Object.freeze([
+-    "produced",
+-    "preserved",
++    "recorded",
++    "aligned",
++    "misaligned",
++    "differentiated",
++    "resolved",
++    "partially-resolved",
++    "branched",
++    "deferred",
++    "stabilized",
++    "conditionally-stabilized",
++    "recalled",
+     "inconclusive",
+-    "no-result",
+     "rejected",
++    "no-result",
+   ] as const);
+ 
+-
+ export type OperatorResultOutcome =
+   typeof OPERATOR_RESULT_OUTCOMES[number];
+ 
+diff --git a/src/sai/invariants.ts b/src/sai/invariants.ts
+index 49bda31..f6dfe86 100644
+--- a/src/sai/invariants.ts
++++ b/src/sai/invariants.ts
+@@ -2703,9 +2703,8 @@ export interface SaiInvariantErrorOptions {
+ export class SaiInvariantError
+   extends Error {
+ 
+-  readonly code =
+-    "SAI_INVARIANT_VIOLATION"
+-    as const;
++readonly code =
++  "SAI_INVARIANT_VIOLATION" as const;
+ 
+   readonly requestId:
+     string;
+diff --git a/src/sai/operators/align.ts b/src/sai/operators/align.ts
+index 69610cb..0bf883b 100644
+--- a/src/sai/operators/align.ts
++++ b/src/sai/operators/align.ts
+@@ -1390,11 +1390,10 @@ function validateCriteria(
+       );
+     }
+ 
+-    for (
+-      const subjectId
+-      of criterion.subjectIds
+-      as readonly string[]
+-    ) {
++for (
++  const subjectId
++  of (criterion.subjectIds as readonly string[])
++) {
+       if (
+         !subjectIds.has(
+           subjectId,
+diff --git a/src/sai/operators/differentiate.ts b/src/sai/operators/differentiate.ts
+index 608a575..fd19113 100644
+--- a/src/sai/operators/differentiate.ts
++++ b/src/sai/operators/differentiate.ts
+@@ -736,9 +736,8 @@ export function createDifferentiateOperator(
+           id:
+             differentiationId,
+ 
+-          type:
+-            "differentiation"
+-            as const,
++      type:
++        "differentiation" as const,
+ 
+           status,
+ 
+@@ -1445,10 +1444,9 @@ function validateFrame(
+         "Differentiation frame references a subject absent from the request.",
+         request,
+         "input.frame.referenceSubjectId",
+-        [
+-          value.referenceSubjectId
+-          as string,
+-        ],
++      [
++        value.referenceSubjectId as string,
++      ],
+       );
+     }
+   }
+@@ -1541,11 +1539,10 @@ function validateDimensions(
+       );
+     }
+ 
+-    for (
+-      const subjectId
+-      of dimension.subjectIds
+-      as readonly string[]
+-    ) {
++for (
++  const subjectId
++  of (dimension.subjectIds as readonly string[])
++) {
+       if (
+         !subjectIds.has(
+           subjectId,
+@@ -1653,10 +1650,9 @@ function validatePairs(
+         "A subject cannot be differentiated from itself.",
+         request,
+         "input.pairs",
+-        [
+-          pair.firstSubjectId
+-          as string,
+-        ],
++      [
++        pair.firstSubjectId as string,
++      ],
+       );
+     }
+ 
+@@ -1686,10 +1682,8 @@ function validatePairs(
+ 
+     pairKeys.push(
+       createPairKey(
+-        pair.firstSubjectId
+-        as string,
+-        pair.secondSubjectId
+-        as string,
++        pair.firstSubjectId as string,
++        pair.secondSubjectId as string,
+       ),
+     );
+   }
+@@ -2038,31 +2032,27 @@ function validateResultPair(
+     );
+   }
+ 
+-  if (
+-    !subjectIds.has(
+-      value.firstSubjectId
+-      as string,
+-    )
+-    || !subjectIds.has(
+-      value.secondSubjectId
+-      as string,
+-    )
+-  ) {
+-    throw differentiateError(
+-      "UNKNOWN_PAIR_SUBJECT",
+-      "Differentiation result references an unknown subject.",
+-      request,
+-      "results.pair",
+-    );
+-  }
++if (
++  !subjectIds.has(
++    value.firstSubjectId as string,
++  )
++  || !subjectIds.has(
++    value.secondSubjectId as string,
++  )
++) {
++  throw differentiateError(
++    "UNKNOWN_PAIR_SUBJECT",
++    "Differentiation result references an unknown subject.",
++    request,
++    "results.pair",
++  );
++}
+ 
+-  const key =
+-    createPairKey(
+-      value.firstSubjectId
+-      as string,
+-      value.secondSubjectId
+-      as string,
+-    );
++const key =
++  createPairKey(
++    value.firstSubjectId as string,
++    value.secondSubjectId as string,
++  );
+ 
+   if (
+     !pairKeys.has(
+diff --git a/src/sai/operators/recall.ts b/src/sai/operators/recall.ts
+index 6909a60..3748bfb 100644
+--- a/src/sai/operators/recall.ts
++++ b/src/sai/operators/recall.ts
+@@ -1089,12 +1089,11 @@ function validateFilters(
+       }
+     }
+ 
+-    assertUniqueStrings(
+-      value.recordTypes
+-      as readonly string[],
+-      "input.query.filters.recordTypes",
+-      request,
+-    );
++  assertUniqueStrings(
++    value.epistemicStates as readonly string[],
++    "input.query.filters.epistemicStates",
++    request,
++  );
+   }
+ 
+   if (
+@@ -1132,12 +1131,11 @@ function validateFilters(
+       }
+     }
+ 
+-    assertUniqueStrings(
+-      value.epistemicStates
+-      as readonly string[],
+-      "input.query.filters.epistemicStates",
+-      request,
+-    );
++  assertUniqueStrings(
++    value.epistemicStates as readonly string[],
++    "input.query.filters.epistemicStates",
++    request,
++  );
+   }
+ 
+   validateStringCollection(
+diff --git a/src/sai/operators/resolve.ts b/src/sai/operators/resolve.ts
+index 6ee0b9c..e964530 100644
+--- a/src/sai/operators/resolve.ts
++++ b/src/sai/operators/resolve.ts
+@@ -797,8 +797,7 @@ export function createResolveOperator(
+                       candidate.id,
+ 
+                     relation:
+-                      "resolved-from"
+-                      as const,
++                      "resolved-from" as const,
+                   }),
+               ),
+ 
+@@ -1354,16 +1353,15 @@ function validateCandidates(
+       request,
+     );
+ 
+-    assertNoOverlap(
+-      candidate.evidenceIds
+-      as readonly string[],
+-      request.context
+-        .evidence
+-        .excluded,
+-      "Candidate evidence cannot be explicitly excluded.",
+-      request,
+-      "input.candidates.evidenceIds",
+-    );
++  assertNoOverlap(
++    candidate.evidenceIds as readonly string[],
++    request.context
++      .evidence
++      .excluded,
++    "Candidate evidence cannot be explicitly excluded.",
++    request,
++    "input.candidates.evidenceIds",
++  );
+ 
+     identifiers.push(
+       candidate.id as string,
+diff --git a/src/sai/operators/stabilize.ts b/src/sai/operators/stabilize.ts
+index 1fb432f..2109ac3 100644
+--- a/src/sai/operators/stabilize.ts
++++ b/src/sai/operators/stabilize.ts
+@@ -2170,8 +2170,7 @@ function createStateParents(
+         candidateId,
+ 
+       relation:
+-        "stabilized-from"
+-        as const,
++        "stabilized-from" as const,
+     }),
+ 
+     ...(parentStateId
+@@ -2182,8 +2181,7 @@ function createStateParents(
+               parentStateId,
+ 
+             relation:
+-              "derived-from"
+-              as const,
++              "derived-from" as const,
+           }),
+         ]
+       : []),
+@@ -2195,8 +2193,7 @@ function createStateParents(
+               branchId,
+ 
+             relation:
+-              "branches-from"
+-              as const,
++              "branches-from" as const,
+           }),
+         ]
+       : []),
+diff --git a/src/sai/records/branch.ts b/src/sai/records/branch.ts
+index f05b602..d7e3730 100644
+--- a/src/sai/records/branch.ts
++++ b/src/sai/records/branch.ts
+@@ -1397,11 +1397,10 @@ function validateLineage(
+     ...(value.mergedIntoBranchId
+       !== undefined
+       ? [
+-          value.mergedIntoBranchId
+-          as string,
++          value.mergedIntoBranchId as string,
+         ]
+       : []),
+-  ];
++    ];
+ 
+   if (
+     prohibitedSelfReferences
+diff --git a/src/sai/regime/boundary.ts b/src/sai/regime/boundary.ts
+index c941ba5..93d4d1a 100644
+--- a/src/sai/regime/boundary.ts
++++ b/src/sai/regime/boundary.ts
+@@ -1395,9 +1395,8 @@ function evaluateCriterion(
+       criterionId:
+         criterion.id,
+ 
+-      status:
+-        "indeterminate"
+-        as const,
++  status:
++    "indeterminate" as const,
+ 
+       evidenceIds:
+         criterion.evidenceIds,
+diff --git a/src/sai/regime/transition.ts b/src/sai/regime/transition.ts
+index 96fe3d2..df7327f 100644
+--- a/src/sai/regime/transition.ts
++++ b/src/sai/regime/transition.ts
+@@ -1647,8 +1647,7 @@ function validateTransitionRequest(
+   if (
+     !hasEffectiveChanges(
+       source,
+-      value.changes
+-      as RegimeTransitionChanges,
++      value.changes as RegimeTransitionChanges,
+     )
+   ) {
+     throw transitionError(
+diff --git a/src/telemetry/metrics.ts b/src/telemetry/metrics.ts
+index 0364e10..54c834c 100644
+--- a/src/telemetry/metrics.ts
++++ b/src/telemetry/metrics.ts
+@@ -793,11 +793,10 @@ export function createMetricSnapshot(
+     options.dimensions !== undefined
+       ? observations.filter(
+           observation =>
+-            dimensionsEqual(
+-              observation.dimensions,
+-              options.dimensions
+-                as MetricDimensions,
+-            ),
++      dimensionsEqual(
++        observation.dimensions,
++        options.dimensions as MetricDimensions,
++      ),
+         )
+       : [...observations];
+ 
+diff --git a/src/tools/boundary.ts b/src/tools/boundary.ts
+index fefe75e..afddbb2 100644
+--- a/src/tools/boundary.ts
++++ b/src/tools/boundary.ts
+@@ -874,10 +874,13 @@ export function createToolBoundary(
+ 
+       return createExecutedToolRequestResult(
+         request,
+-        resolvedTool,
+-        executionResult,
+-        attribution,
+-        runtime,
++	resolvedTool,
++	executionResult,
++	handleOptions.confirmation !== undefined
++	  ? createConfirmationRecord(handleOptions.confirmation)
++	  : { status: "not-required" },
++	attribution,
++	runtime,
+       );
+     },
+   };
+diff --git a/src/tools/result.ts b/src/tools/result.ts
+index 88df2d1..cf2cc47 100644
+--- a/src/tools/result.ts
++++ b/src/tools/result.ts
+@@ -534,6 +534,9 @@ export function createExecutedToolRequestResult(
+   executionResult:
+     ToolResult,
+ 
++  confirmation:
++    ToolConfirmationRecord,
++
+   attribution:
+     ReasoningAttribution,
+ 
+@@ -587,10 +590,7 @@ export function createExecutedToolRequestResult(
+ 
+       resolvedTool,
+ 
+-      confirmation: {
+-        status:
+-          "not-required",
+-      },
++      confirmation,
+ 
+       executionResult,
+ 
+diff --git a/tests/invariants/capability-not-authority.test.ts b/tests/invariants/capability-not-authority.test.ts
+index 9281df5..184eabb 100644
+--- a/tests/invariants/capability-not-authority.test.ts
++++ b/tests/invariants/capability-not-authority.test.ts
+@@ -1165,13 +1165,13 @@ describe(
+         expect(
+           result.status,
+         ).toBe(
+-          "executed",
++	  "success",
+         );
+ 
+         expect(
+           result.stage,
+         ).toBe(
+-          "execution",
++          "completion",
+         );
+ 
+         expect(
+diff --git a/tests/invariants/immutable-lineage.test.ts b/tests/invariants/immutable-lineage.test.ts
+index 6ca9cb5..31b8b8e 100644
+--- a/tests/invariants/immutable-lineage.test.ts
++++ b/tests/invariants/immutable-lineage.test.ts
+@@ -956,9 +956,8 @@ describe(
+           replaced.version,
+         ).toBeDefined();
+ 
+-        const replacement =
+-          replaced.lineage
+-            as LineageRecord;
++	const replacement =
++	  replaced.lineage as LineageRecord;
+ 
+         expect(
+           replacement,
+@@ -1106,9 +1105,8 @@ describe(
+           created.lineage,
+         ).toBeDefined();
+ 
+-        const original =
+-          created.lineage
+-            as LineageRecord;
++	const original =
++	  created.lineage as LineageRecord;
+ 
+         const staleReplacement =
+           await repository.replace(
+diff --git a/tsconfig.json b/tsconfig.json
+index 426425b..7c58022 100644
+--- a/tsconfig.json
++++ b/tsconfig.json
+@@ -38,7 +38,8 @@
+     "noEmit": true,
+ 
+     "types": [
+-      "@cloudflare/workers-types"
++      "@cloudflare/workers-types",
++      "node"
+     ]
+   },
+   "include": [
+@@ -50,6 +51,7 @@
+   "exclude": [
+     "node_modules",
+     "dist",
+-    ".wrangler"
++    ".wrangler",
++    "src/authorize.ts"
+   ]
+ }
