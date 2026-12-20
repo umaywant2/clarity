@@ -1,3 +1,5 @@
+<img width="1024" height="682" alt="docs_Operation_Christmas_Clarity_" src="https://github.com/user-attachments/assets/2f549d9a-d646-476f-a232-ab2522a9910b" />
+
 # Clarity / SAI Christmas Prototype
 ## Collaborative Development and Release Workflow
 
