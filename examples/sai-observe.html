@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <meta name="author" content="Nawder Loswin">
+  <meta name="publisher" content="TriadicFrameworks">
+
+  <meta name="description"
+        content="An educational Structural Artificial Intelligence prototype demonstrating observation, attribution, epistemic status, and lineage.">
+
+  <title>Clarity | SAI Educational Prototype 0.1</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      --background: #0b1120;
+      --surface: #151f32;
+      --surface-light: #1d2b43;
+      --border: #34445f;
+
+      --text: #edf3fc;
+      --muted: #b8c8dd;
+
+      --accent: #7dd3fc;
+      --accent-hover: #bae6fd;
+
+      --success: #86efac;
+      --warning: #fcd34d;
+
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+
+      font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+      line-height: 1.65;
+    }
+
+    .container {
+      width: min(100% - 32px, 900px);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 64px 0 40px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 12px 0;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.2;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.45rem;
+    }
+
+    h3 {
+      color: var(--accent);
+    }
+
+    p {
+      color: var(--muted);
+    }
+
+    .subtitle {
+      max-width: 650px;
+      margin: 16px auto;
+      font-size: 1.1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      margin-top: 12px;
+
+      border: 1px solid var(--border);
+      border-radius: 999px;
+
+      color: var(--success);
+      font-size: 0.85rem;
+    }
+
+    main {
+      padding-bottom: 64px;
+    }
+
+    section {
+      margin-bottom: 24px;
+      padding: 28px;
+
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .statement {
+      padding: 20px;
+      margin: 20px 0;
+
+      background: var(--surface-light);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .detail {
+      padding: 14px;
+      background: var(--surface-light);
+      border-radius: 8px;
+    }
+
+    .detail strong {
+      display: block;
+      color: var(--accent);
+      font-size: 0.85rem;
+    }
+
+    button {
+      display: inline-block;
+
+      padding: 14px 24px;
+
+      background: var(--accent);
+      color: #07111e;
+
+      border: 0;
+      border-radius: 8px;
+
+      font: inherit;
+      font-weight: 700;
+
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: var(--accent-hover);
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--warning);
+      outline-offset: 4px;
+    }
+
+    .status {
+      margin-top: 20px;
+      padding: 12px 16px;
+
+      background: var(--surface-light);
+      border-radius: 8px;
+
+      font-family: ui-monospace, monospace;
+      font-size: 0.9rem;
+
+      overflow-wrap: anywhere;
+    }
+
+    pre {
+      padding: 20px;
+      margin-top: 16px;
+
+      background: #080e19;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+
+      color: #d8e8fa;
+
+      font-family:
+        ui-monospace,
+        SFMono-Regular,
+        Consolas,
+        monospace;
+
+      font-size: 0.85rem;
+      line-height: 1.6;
+
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      overflow-x: auto;
+    }
+
+    .lesson {
+      border-left: 4px solid var(--success);
+    }
+
+    .notice {
+      border-left: 4px solid var(--warning);
+    }
+
+    ul {
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+    footer {
+      padding: 30px 0 48px;
+      border-top: 1px solid var(--border);
+
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    footer p {
+      margin: 8px 0;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding-top: 40px;
+      }
+
+      section {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header>
+      <div class="eyebrow">
+        TriadicFrameworks · Clarity
+      </div>
+
+      <h1>
+        Structural Artificial Intelligence
+      </h1>
+
+      <p class="subtitle">
+        A small, working educational example of
+        structural observation, attribution,
+        epistemic awareness, and continuity.
+      </p>
+
+      <div class="badge">
+        Educational Prototype 0.1
+      </div>
+    </header>
+
+    <main>
+
+      <!-- INTRODUCTION -->
+
+      <section aria-labelledby="introduction-title">
+
+        <h2 id="introduction-title">
+          Welcome to Clarity
+        </h2>
+
+        <p>
+          Structural Artificial Intelligence (SAI)
+          provides explicit contracts for examining
+          information, preserving structural relationships,
+          and distinguishing declarations from
+          established knowledge.
+        </p>
+
+        <p>
+          This prototype demonstrates one canonical
+          SAI operation:
+          <strong>OBSERVE</strong>.
+        </p>
+
+        <p>
+          No commercial AI model is required.
+          The example runs locally in your browser
+          using the SAI kernel and OBSERVE operator.
+        </p>
+
+      </section>
+
+      <!-- EXPERIMENT -->
+
+      <section aria-labelledby="experiment-title">
+
+        <h2 id="experiment-title">
+          Experiment 01: Learning to OBSERVE
+        </h2>
+
+        <p>
+          Consider the following statement:
+        </p>
+
+        <div class="statement">
+          "The sky is blue."
+        </div>
+
+        <p>
+          A student has supplied this statement.
+          SAI will record it as a declaration.
+        </p>
+
+        <p>
+          The operation does not independently verify
+          whether the statement is true.
+        </p>
+
+        <div class="details">
+
+          <div class="detail">
+            <strong>Operator</strong>
+            OBSERVE
+          </div>
+
+          <div class="detail">
+            <strong>Source</strong>
+            Human
+          </div>
+
+          <div class="detail">
+            <strong>Epistemic status</strong>
+            Declared
+          </div>
+
+          <div class="detail">
+            <strong>Persistence</strong>
+            None
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          id="run-observe">
+          Run OBSERVE
+        </button>
+
+        <div
+          id="sai-status"
+          class="status"
+          role="status"
+          aria-live="polite">
+          Ready to observe.
+        </div>
+
+        <pre
+          id="sai-result"
+          aria-label="SAI observation result"
+          tabindex="0">The observation result will appear here.</pre>
+
+      </section>
+
+      <!-- LEARNING -->
+
+      <section
+        class="lesson"
+        aria-labelledby="lesson-title">
+
+        <h2 id="lesson-title">
+          What Did SAI Actually Do?
+        </h2>
+
+        <p>
+          When OBSERVE executes successfully,
+          it constructs an attributable
+          observation record.
+        </p>
+
+        <ul>
+          <li>
+            Preserves the original statement.
+          </li>
+
+          <li>
+            Identifies the declared source.
+          </li>
+
+          <li>
+            Identifies the observer.
+          </li>
+
+          <li>
+            Preserves the epistemic status.
+          </li>
+
+          <li>
+            Records the operation and context
+            through structural lineage.
+          </li>
+
+          <li>
+            Reports whether the observation
+            was persisted.
+          </li>
+        </ul>
+
+        <h3>
+          The Essential Distinction
+        </h3>
+
+        <p>
+          <strong>
+            Recording information does not
+            establish its truth.
+          </strong>
+        </p>
+
+        <p>
+          A declaration remains a declaration
+          unless additional evidence and
+          appropriate evaluation support
+          a different conclusion.
+        </p>
+
+        <p>
+          This distinction is foundational
+          to responsible structural reasoning.
+        </p>
+
+      </section>
+
+      <!-- BOUNDARIES -->
+
+      <section
+        class="notice"
+        aria-labelledby="boundaries-title">
+
+        <h2 id="boundaries-title">
+          Educational Boundaries
+        </h2>
+
+        <p>
+          This is an early educational prototype,
+          not a production authorization system.
+        </p>
+
+        <ul>
+          <li>
+            Authority and risk admissions are
+            synthetic educational fixtures.
+          </li>
+
+          <li>
+            No real OpenIAM or OpenRisk approval
+            is represented.
+          </li>
+
+          <li>
+            Only the predefined OBSERVE
+            operation is demonstrated.
+          </li>
+
+          <li>
+            No external consequential actions
+            are performed.
+          </li>
+
+          <li>
+            Observation records are not
+            persisted by this demonstration.
+          </li>
+
+          <li>
+            Full AACCC conformance is
+            not claimed.
+          </li>
+        </ul>
+
+        <p>
+          The prototype is intended for
+          learning, inspection, and local
+          experimentation.
+        </p>
+
+      </section>
+
+      <!-- SOURCE -->
+
+      <section aria-labelledby="source-title">
+
+        <h2 id="source-title">
+          Explore the Source
+        </h2>
+
+        <p>
+          The SAI example is designed to be
+          inspectable and reusable.
+        </p>
+
+        <p>
+          Students and developers can examine
+          the kernel, operator contracts,
+          and educational example in the
+          public Clarity repository.
+        </p>
+
+        <p>
+          <a
+            href="https://github.com/umaywant2/clarity"
+            target="_blank"
+            rel="noopener noreferrer">
+            Explore Clarity on GitHub
+          </a>
+        </p>
+
+        <p>
+          Local execution uses TypeScript
+          and the existing SAI implementation.
+        </p>
+
+      </section>
+
+    </main>
+
+    <footer>
+
+      <p>
+        <strong>
+          Clarity · Structural Artificial Intelligence
+        </strong>
+      </p>
+
+      <p>
+        An educational example from TriadicFrameworks.
+      </p>
+
+      <p>
+        Created by Nawder Loswin.
+      </p>
+
+      <p>
+        RTT = 1 · Coherence = Declared ·
+        Drift = Bounded · Paradox = Structural
+      </p>
+
+      <p>
+        Educational Prototype 0.1 · Christmas 2026
+      </p>
+
+    </footer>
+
+  </div>
+
+  <!-- Genuine SAI browser bundle -->
+  <script
+    type="module"
+    src="./sai-observe-browser.js">
+  </script>
+
+</body>
+</html>
