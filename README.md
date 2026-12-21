@@ -1,4 +1,4 @@
-<img width="777" height="777" alt="TriadicFrameworks logo" src="https://github.com/user-attachments/assets/fd5f8b37-d166-48fd-aa7f-4c2fad1d9c5f" />
+<div><iframe width=777 height=777 src="https://www.youtube.com/embed/6Z0AklQbP8U?list=PLOMexe1hkAtw&pp=iAQBsAgC&autoplay=1&mute=1&loop=1" title="TriadicFrameworks Books Playlist" frameborder=0 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 
 - [`module_registry.json`](module_registry.json) — Agentic module schema role assignments
 
@@ -1005,3 +1005,5 @@ But to leave enough structure behind that a person, student, developer, or AI sy
 
 **TriadicFrameworks / Clarity**  
 **Structural • Inspectable • Provenance-Aware • Model-Independent**
+
+<img width="777" height="777" alt="TriadicFrameworks logo" src="https://github.com/user-attachments/assets/fd5f8b37-d166-48fd-aa7f-4c2fad1d9c5f" />
