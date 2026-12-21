@@ -2,6 +2,7 @@
 
 # Clarity / SAI Christmas Prototype
 ## Collaborative Development and Release Workflow
+Online example: https://dev.nimms.com/ai/
 
 ### 1. Our Mission
 
