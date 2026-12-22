@@ -1276,27 +1276,26 @@ function printResults(
 /**
  * Execute.
  */
-try {
-  printResults(
-    await runChecks(),
-  );
-} catch (
-  error:
-    unknown
-) {
-  console.error(
-    "FAILED  check-lineage",
-  );
+async function execute(): Promise<void> {
+  try {
+    printResults(
+      await runChecks(),
+    );
+  } catch (
+    error: unknown
+  ) {
+    console.error(
+      "FAILED  check-lineage",
+    );
 
-  console.error(
-    error instanceof Error
-      ? error.stack
-        ?? error.message
-      : String(
-          error,
-        ),
-  );
+    console.error(
+      error instanceof Error
+        ? error.stack ?? error.message
+        : String(error),
+    );
 
-  process.exitCode =
-    1;
+    process.exitCode = 1;
+  }
 }
+
+void execute();

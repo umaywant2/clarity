@@ -2133,4 +2133,7 @@ async function fileExists(
 /**
  * Execute.
  */
-await main();
+void main().catch((error: unknown) => {
+  console.error("Schema validation failed:", error);
+  process.exitCode = 1;
+});

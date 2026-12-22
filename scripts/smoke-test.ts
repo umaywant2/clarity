@@ -1187,25 +1187,22 @@ void repositoryRelative;
 /**
  * Execute.
  */
-try {
-  await main();
-} catch (
-  error:
-    unknown
-) {
-  console.error(
-    "FAILED  smoke-test",
-  );
+async function execute(): Promise<void> {
+  try {
+    await main();
+  } catch (error: unknown) {
+    console.error(
+      "FAILED  smoke-test",
+    );
 
-  console.error(
-    error instanceof Error
-      ? error.stack
-        ?? error.message
-      : String(
-          error,
-        ),
-  );
+    console.error(
+      error instanceof Error
+        ? error.stack ?? error.message
+        : String(error),
+    );
 
-  process.exitCode =
-    1;
+    process.exitCode = 1;
+  }
 }
+
+void execute();

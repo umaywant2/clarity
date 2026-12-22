@@ -2187,4 +2187,7 @@ async function fileExists(
 /**
  * Execute.
  */
-await main();
+void main().catch((error: unknown) => {
+  console.error("Registry validation failed:", error);
+  process.exitCode = 1;
+});
